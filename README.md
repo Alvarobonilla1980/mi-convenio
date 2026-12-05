@@ -6,6 +6,7 @@ Cada trabajador elige tipo de centro, puesto y fecha de entrada en la empresa (o
 
 - Tabla salarial 2026 de centros especiales de empleo (pendiente de publicación en el DOGV).
 - Chatbot sin IA que funciona sin conexión: corrige faltas, calcula el grado de parentesco, tiene en cuenta distancias y cita siempre el artículo.
+- Búsqueda inteligente opcional (botón «Activar»): un modelo pequeño (multilingual-e5-small) que funciona dentro del móvil y entiende preguntas dichas con tus palabras. Se descarga una vez (unos 130 MB) desde Hugging Face y luego va sin conexión. No redacta: te lleva a la respuesta del asistente y a los artículos del convenio.
 - Buscador en el texto completo del convenio y teléfonos de contacto de UGT.
 - No envía datos a ningún sitio: todo se guarda en el propio móvil.
 
@@ -23,6 +24,7 @@ Se abre a pantalla completa con su icono y funciona sin conexión. Cuando se pub
 - `index.html`: la app completa (incluye el texto del convenio).
 - `manifest.webmanifest`: nombre, colores e iconos de la app.
 - `sw.js`: funcionamiento sin conexión.
+- `vectores.bin`: índice precalculado de la búsqueda inteligente (temas del asistente y fragmentos del convenio).
 - `icon-*.png`, `apple-touch-icon.png`: iconos.
 
 Herramienta orientativa: ante cualquier duda manda el texto oficial del convenio y la Comisión Paritaria.
