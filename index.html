@@ -133,6 +133,7 @@ details[open] .chev{transform:rotate(90deg)}
 .aih{display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:700;color:var(--ac)}.aih .ic{width:16px;height:16px;flex:none}
 .aians{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);margin-bottom:4px}.aians p{margin:0 0 6px}.aians p:last-child{margin:0}
 .srow{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;background:none;border:0;border-bottom:1px solid var(--ln);font:inherit;color:inherit}.srow:last-child{border:0}.srow b{color:var(--ac);min-width:4.2em}.srow span{display:grid;gap:3px;font-weight:700}.srow em{font-style:normal;font-weight:500;font-size:13.5px;color:var(--mu)}
+.upd{display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(72px + var(--st));z-index:60;width:min(92vw,520px);align-items:center;gap:10px;background:var(--nv);color:#fff;border-radius:18px;padding:10px 12px 10px 16px;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14.5px;font-weight:700}.upd.on{display:flex}.upd span{flex:1}.upd .pill{background:var(--yl);color:var(--yli)}
 .sug{display:flex;flex-wrap:wrap;gap:6px}
 .sug button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);font-weight:700;font-size:14px}
 .botb{display:flex;align-items:center;gap:10px;margin:4px 0 8px;color:var(--mu);font-size:14px}
@@ -260,6 +261,7 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
 </section>
 </main>
 
+<div class="upd" id="upd" role="status"><span>Hay una versión nueva de la app.</span><button class="pill" id="updb">Actualizar</button></div>
 <div class="compose"><div class="wrap">
   <div class="chips" id="sug"></div>
   <form class="ask" id="ask"><input id="q" autocomplete="off" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta"><button class="send" aria-label="Enviar"><svg class="ic"><use href="#i-send"/></svg></button></form>
@@ -868,7 +870,12 @@ function route(){
 addEventListener('hashchange',route);
 
 /* ---------- App instalable (PWA) ---------- */
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('#upd').classList.add('on')});
+}
+$('#updb').addEventListener('click',()=>location.reload());
 {
  const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  let hid=false;try{hid=localStorage.getItem('miconvenio-inst')==='no'}catch(e){}

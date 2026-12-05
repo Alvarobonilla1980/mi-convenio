@@ -1,6 +1,6 @@
 // Mi Convenio: funciona sin conexión.
-// La página se pide primero a la red (para recibir actualizaciones) y, si no hay conexión, se usa la copia guardada.
-const CACHE = 'miconvenio-v5';
+// La página se pide primero a la red sin pasar por la caché del navegador (para recibir siempre la última versión); si no hay conexión, se usa la copia guardada.
+const CACHE = 'miconvenio-v6';
 // Programa de la búsqueda inteligente (versión fija): se guarda aparte y no se borra al actualizar.
 const LIB = 'miconvenio-ia-lib';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
@@ -16,7 +16,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(k => k.put('./index.html', c)); return r; })
+    e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; const c = r.clone(); caches.open(CACHE).then(k => k.put('./index.html', c)); return r; })
       .catch(() => caches.match('./index.html')));
     return;
   }
