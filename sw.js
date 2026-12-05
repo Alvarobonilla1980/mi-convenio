@@ -1,6 +1,6 @@
 // Mi Convenio: funciona sin conexión.
 // La página se pide primero a la red (para recibir actualizaciones) y, si no hay conexión, se usa la copia guardada.
-const CACHE = 'miconvenio-v3';
+const CACHE = 'miconvenio-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

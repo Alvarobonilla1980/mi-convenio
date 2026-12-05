@@ -391,7 +391,7 @@ function calc(){
 /* ---------- Pluses ---------- */
 function pluses(R){
  const L=[
- {t:'Antigüedad (trienios)',v:`${R.tri} ${R.tri===1?'trienio':'trienios'}`,d:`Cobras la cantidad por trienio que marque la tabla salarial de tu categoría, desde la nómina del mes en que vence. El próximo vence dentro de ${cu(R,(R.tri+1)*36)}.${R.g==='A'||R.g==='D'?' Ojo: en 2014 se suspendió durante 12 meses la generación de trienios (salvo colegios y CEE); desde el 1-1-2021 vuelve a contar la fecha de ingreso, sin efectos retroactivos, así que tu empresa puede tener una fecha de vencimiento distinta.':''}`,c:C(28)},
+ {t:'Antigüedad (trienios)',v:`${R.tri} ${R.tri===1?'trienio':'trienios'}`,d:`Cobras la cantidad por trienio que marque la tabla salarial de tu categoría, desde la nómina del mes en que vence. El próximo vence dentro de ${cu(R,(R.tri+1)*36)}.${(R.g==='A'||R.g==='D')&&antes2015(R)?' Durante 2014 se dejaron de generar trienios 12 meses (salvo en colegios y CEE), así que los que te vencieron entre 2014 y 2020 se retrasaron un año. Desde el 1-1-2021 se vuelve a contar desde tu fecha de entrada, como hace esta app, pero sin pagar con efecto retroactivo lo que se dejó de cobrar.':''}`,c:C(28)},
  {t:'Pagas extraordinarias',v:'2 pagas',d:'Cada una igual a una mensualidad de salario base más antigüedad. Se pagan antes del 1 de julio y del 23 de diciembre. Se pueden prorratear en 12 meses si hay acuerdo.',c:C(29)},
  {t:'Nocturnidad',v:'+25 %',d:'Las horas entre las 22:00 y las 6:00 se pagan con un 25 % más sobre el salario ordinario.',c:C(34)+C(45)},
  {t:'Plus de festividad',v:'Por cada 8 h',d:'Por trabajar en domingo o festivo cobras el plus de la tabla salarial (por módulo de 8 h; por hora, el importe entre 8) y además recuperas el descanso.',c:C(35)},
@@ -413,7 +413,20 @@ function pluses(R){
 }
 const pd8=s=>{const[y,m,d]=String(s).split('-').map(Number);return y&&m&&d?{y,m,d}:null};
 const fdate=(ing,m)=>{const a=pd8(ing);if(!a)return'';const dt=new Date(a.y,a.m-1+m,1);const last=new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate();dt.setDate(Math.min(a.d,last));return dt.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})};
-const cu=(R,m)=>fmtM(Math.max(0,m-R.mt))+(R.ing?` (el ${fdate(R.ing,m)})`:'');
+// Tiempo que falta hasta cumplir m meses de antigüedad. Con fecha de entrada se cuenta al día.
+const ddate=(ing,m)=>{const a=pd8(ing);const dt=new Date(a.y,a.m-1+m,1);dt.setDate(Math.min(a.d,new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate()));return dt};
+const antes2015=R=>{if(R.ing)return R.ing<'2015-01-01';const n=new Date();return R.mt>(n.getFullYear()-2015)*12+n.getMonth()};
+function falta(R,m){
+ if(!R.ing)return fmtM(Math.max(0,m-R.mt));
+ const t=ddate(R.ing,m),n=new Date();n.setHours(0,0,0,0);
+ if(t<=n)return 'hoy';
+ let mm=(t.getFullYear()-n.getFullYear())*12+(t.getMonth()-n.getMonth());if(t.getDate()<n.getDate())mm--;
+ const base=new Date(n.getFullYear(),n.getMonth()+mm,1);base.setDate(Math.min(n.getDate(),new Date(base.getFullYear(),base.getMonth()+1,0).getDate()));
+ const d=Math.round((t-base)/864e5),y=Math.floor(mm/12),r=mm%12;
+ const L=[y?`${y} ${y===1?'año':'años'}`:'',r?`${r} ${r===1?'mes':'meses'}`:'',d?`${d} ${d===1?'día':'días'}`:''].filter(Boolean);
+ return L.length>1?L.slice(0,-1).join(', ')+' y '+L.at(-1):L[0];
+}
+const cu=(R,m)=>{const f=falta(R,m);return f==='hoy'?'hoy':f+(R.ing?` (el ${fdate(R.ing,m)})`:'')};
 function fromIng(ing){const a=pd8(ing);if(!a)return null;const n=new Date();let m=(n.getFullYear()-a.y)*12+(n.getMonth()+1-a.m);if(n.getDate()<a.d)m--;return Math.max(0,m)}
 const fmtM=m=>{const a=Math.floor(m/12),r=m%12;return [a?`${a} ${a===1?'año':'años'}`:'',r?`${r} ${r===1?'mes':'meses'}`:''].filter(Boolean).join(' y ')||'0 meses'};
 
@@ -467,7 +480,7 @@ function resumen(R){
  const L=[
  {t:'Tu jornada',v:'',d:R.jor[0],c:R.jor[1].map(n=>C(n)).join('')},
  {t:'Baja por enfermedad (IT)',v:R.it.v,d:R.it.d,c:R.it.c},
- {t:'Trienios',v:`${R.tri}`,d:`Llevas ${fmtM(R.mt)} en la empresa. Próximo trienio dentro de ${cu(R,(R.tri+1)*36)}.`,c:C(28)},
+ {t:'Trienios',v:`${R.tri}`,d:`Llevas ${fmtM(R.mt)} en la empresa. Próximo trienio dentro de ${cu(R,(R.tri+1)*36)}. Cuenta desde tu fecha de entrada; no cuentan la excedencia voluntaria ni la de 1 año con reserva (sí los 2 primeros años de excedencia por cuidado de familiar o de hijo). Si fuiste temporal o eres fijo/a discontinuo/a, cuenta todo el tiempo desde que entraste.`,c:C(28)+C(54)+C(52)+C(8)+C(10)},
  {t:'Periodo de prueba',v:`${R.p.pr} ${R.p.pr===1?'mes':'meses'}`,d:'Para tu grupo profesional. No se aplica si ya hiciste esas funciones antes en la empresa.',c:C(12)}];
  if(R.p.up){const[to,y]=R.p.up,f=y*12-R.mt;L.push({t:'Ascenso por antigüedad'+tg(f<=0,'Te corresponde','En camino'),v:`${y} años`,d:f<=0?`Con ${y} años en el puesto te corresponde pasar a ${to}.`:`Pasas a ${to} a los ${y} años en el puesto: te faltan ${fmtM(f)}.`,c:`<button class="cite" data-a="AI">Anexo I</button>`})}
  const pj=R.an>=15;let pd=pj?'Al jubilarte cobras 3 mensualidades (la tercera, en centros concertados con Igualdad, si la Conselleria aporta los fondos).':`Necesitas 15 años de antigüedad al jubilarte: te faltan ${cu(R,180)}.`;
@@ -511,7 +524,7 @@ function render(){
  $('#tiles').innerHTML=
   tile('#vacaciones','sun','','Vacaciones',R.big,esc(R.bigs),'','y')+
   (R.sal?tile('#dinero','euro','g','Sueldo al mes',eur(R.sal.mes).replace(',00',''),'base + antigüedad, bruto'):tile('#inicio','clock','','Jornada',shortJor(),'de promedio'))+
-  tile('#dinero','trend','g','Trienios',String(R.tri),`próximo en ${fmtM(R.prox)}`,`<div class="bar" aria-hidden="true"><i style="width:${pr}%"></i></div>`)+
+  tile('#dinero','trend','g','Trienios',String(R.tri),`próximo en ${falta(R,(R.tri+1)*36)}`,`<div class="bar" aria-hidden="true"><i style="width:${pr}%"></i></div>`)+
   tile('#inicio','plus','r','Si estás de baja',String(R.it.k),esc(R.it.ks));
  const fi=resumen(R);fi.forEach(x=>{if(x.t==='Tu jornada')x.v=shortJor()});
  $('#ficha').innerHTML=list(fi);
