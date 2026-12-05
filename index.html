@@ -208,10 +208,10 @@ const SALNOTE='Tabla salarial de centros especiales de empleo 2026, con efectos 
 const eur=n=>{try{return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'})+' €'}catch(e){return n.toFixed(2).replace('.',',')+' €'}};
 
 /* ---------- Estado ---------- */
-let S={tipo:'cdo',pto:'Cuidador/a / auxiliar ocupacional',anos:5,meses:0};
+let S={tipo:'cem',pto:'Operario/a',anos:5,meses:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('miconvenio')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('miconvenio',JSON.stringify(S))}catch(e){}};
-const tipo=()=>TIPOS.find(t=>t.id===S.tipo)||TIPOS[2];
+const tipo=()=>TIPOS.find(t=>t.id===S.tipo)||TIPOS[6];
 const puestos=()=>LISTS[tipo().g].flatMap(([,l])=>l);
 const pto=()=>puestos().find(p=>p.n===S.pto)||puestos()[0];
 
