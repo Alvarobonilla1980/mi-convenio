@@ -178,6 +178,10 @@ mark{background:#ffe08a;color:#2a2000;border-radius:3px;padding:0 2px}
 .fm .or{text-align:center;color:var(--mu);font-size:13px;font-weight:700}
 .go{min-height:54px;border-radius:16px;background:var(--nv2);color:#fff;font-weight:800;font-size:16px;text-align:center;margin-top:4px}
 .credit{display:flex;align-items:center;gap:12px;margin-top:24px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);flex-wrap:wrap}.credit>div{flex:1;display:grid;min-width:140px}.credit>div span{font-size:13px;color:var(--mu)}.credit b{font-size:16px}
+.pxr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln)}.pxr:last-child{border:0}.pxr .rt{flex:1;display:grid;font-weight:700}.pxr .rt em{font-style:normal;font-weight:500;font-size:13px;color:var(--mu)}.pxr b{white-space:nowrap}.pxr .x{width:32px;height:32px;font-size:18px}
+.pxadd{margin-top:10px;background:var(--acs);color:var(--ac)}.pxc{margin-top:-4px}.ck{display:flex!important;align-items:center;gap:10px;font-weight:600}.fm .ck input{width:22px;height:22px;min-height:0;flex:none}.pxe{color:#c0392b;font-size:14px;font-weight:600;min-height:0}.pxe:empty{display:none}
+details.tbl{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:0 14px;box-shadow:var(--sh)}details.tbl summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--ac)}
+.tw{overflow-x:auto;margin:0 -14px;padding:0 14px}table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:right;padding:7px 5px;white-space:nowrap;border-bottom:1px solid var(--ln)}th:first-child,td:first-child{text-align:left;white-space:normal}thead th{font-size:12px;color:var(--mu);font-weight:700;vertical-align:bottom}tr.tg th{text-align:left;background:var(--sf2);font-size:12.5px;color:var(--mu)}tr.me td{background:var(--acs);font-weight:800}td small{color:var(--ac)}.tn{font-size:12.5px;color:var(--mu);padding:10px 0 14px}
 .qr{width:min(260px,70vw);height:auto;justify-self:center;border-radius:18px;border:1px solid var(--ln)}.shb{display:grid;gap:8px}.shb .pill{justify-content:center;min-height:48px;font-size:15px}.pill.sec{background:var(--sf2);color:var(--ink)}.shu{text-align:center;color:var(--mu);font-size:13.5px}
 .cb{display:flex;gap:8px;flex-wrap:wrap;width:100%}.sg{display:inline-flex;align-items:center;text-decoration:none}.m.b .sg{margin-top:4px;min-height:38px}
 .wa{display:inline-flex;align-items:center;text-decoration:none;background:#1f9d55;color:#fff}.wa[hidden]{display:none}.m.b .wa{margin-top:8px;min-height:38px}
@@ -295,6 +299,19 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
   </div>
 </div></div>
 
+<div class="ov" id="pxs" role="dialog" aria-modal="true" aria-labelledby="pxt"><div class="md">
+  <div class="grab"></div>
+  <div class="hd"><div><h2 id="pxt">Añadir un plus</h2><p style="color:var(--mu);font-size:15px;margin-top:4px">Mira en tu nómina cuánto cobras al mes por ese concepto.</p></div><button class="x" id="pxx" aria-label="Cerrar">×</button></div>
+  <div class="fm">
+    <label>¿Qué plus es?<input id="pxn" maxlength="40" placeholder="Por ejemplo: Plus de transporte" autocomplete="off"></label>
+    <div class="chips pxc"><button type="button" data-pxchip="Plus de transporte">Transporte</button><button type="button" data-pxchip="Complemento personal">Complemento personal</button><button type="button" data-pxchip="Plus de convenio">Plus de convenio</button><button type="button" data-pxchip="Plus de puesto">Plus de puesto</button><button type="button" data-pxchip="Plus de responsabilidad">Responsabilidad</button></div>
+    <label>¿Cuánto cobras al mes? (€ brutos)<input id="pxv" type="text" inputmode="decimal" placeholder="0,00"></label>
+    <label class="ck"><input id="pxp" type="checkbox"> También lo cobro en las pagas extra</label>
+    <p id="pxe" class="pxe" role="alert"></p>
+    <button class="go" id="pxok">Guardar</button>
+  </div>
+</div></div>
+
 <div class="ov" id="sh" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="md">
   <div class="grab"></div>
   <div class="hd"><div><h2 id="sht">Compartir la app</h2><p style="color:var(--mu);font-size:15px;margin-top:4px">Que tus compañeros escaneen el código con la cámara del móvil, o mándales el enlace.</p></div><button class="x" id="shx" aria-label="Cerrar">×</button></div>
@@ -361,6 +378,9 @@ let S={tipo:'cem',pto:'Operario/a',anos:5,meses:0};
 let FIRST=true;try{FIRST=!localStorage.getItem('miconvenio')}catch(e){FIRST=false}
 try{Object.assign(S,JSON.parse(localStorage.getItem('miconvenio')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('miconvenio',JSON.stringify(S))}catch(e){}};
+/* Pluses que añade el propio trabajador (transporte, complemento personal…): S.px=[{n:nombre,v:euros/mes,p:también en pagas extra}] */
+if(!Array.isArray(S.px))S.px=[];
+const pxSum=()=>S.px.reduce((a,x)=>a+x.v,0),pxPag=()=>S.px.filter(x=>x.p).reduce((a,x)=>a+x.v,0);
 const tipo=()=>TIPOS.find(t=>t.id===S.tipo)||TIPOS[6];
 const puestos=()=>LISTS[tipo().g].flatMap(([,l])=>l);
 const pto=()=>puestos().find(p=>p.n===S.pto)||puestos()[0];
@@ -529,6 +549,23 @@ const waUrl=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdzrgH6P_ASsYLhb321BFFVxLqbc-tEVnMYbh1Jr23Nzevp1A/viewform';// sugerencias: se revisan cada día
 const avisa=q=>`<p style="font-size:14px">¿No era esto? Cuéntanoslo y lo añadimos al asistente. Escribe tu pregunta en el formulario (no hace falta registrarse).</p><p><a class="pill sg" target="_blank" rel="noopener" href="${FORM}">Enviar sugerencia</a></p>`;
 $('#sgb').href=FORM;if(WA){const b=$('#wab');b.href=waUrl('Hola Álvaro, sugerencia para Mi Convenio: ');b.hidden=false}
+/* ---------- Tabla salarial completa (CEE 2026) ---------- */
+const n2=v=>eur(v).replace(/\s?€$/,'');
+function tablaSal(R){
+ const rows=LISTS.C.map(([g,l])=>{const r=l.filter(p=>SALC[p.n]);return r.length?`<tr class="tg"><th colspan="4">${esc(g)}</th></tr>`+r.map(p=>{const[b,t,f]=SALC[p.n];return`<tr${p.n===R.p.n?' class="me"':''}><td>${esc(p.n)}${p.n===R.p.n?' <small>(tú)</small>':''}</td><td>${n2(b)}</td><td>${n2(t)}</td><td>${n2(f)}</td></tr>`}).join(''):''}).join('');
+ return`<div class="sect"><h3>Tabla salarial 2026</h3></div><details class="tbl"><summary>Ver todos los puestos · centros especiales de empleo</summary><div class="tw"><table><thead><tr><th>Puesto</th><th>Base<br>€/mes</th><th>Trienio<br>€/mes</th><th>Festivo<br>€/8 h</th></tr></thead><tbody>${rows}</tbody></table></div><p class="tn">${SALNOTE} ${C(26)}${C(28)}${C(35)}</p></details>`;
+}
+/* ---------- Añadir pluses propios ---------- */
+const openPx=()=>{$('#pxn').value='';$('#pxv').value='';$('#pxp').checked=false;$('#pxe').textContent='';$('#pxs').classList.add('on');setTimeout(()=>$('#pxn').focus(),50)};
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-pxadd]'))openPx();
+ if(e.target.id==='pxs'||e.target.closest('#pxx'))$('#pxs').classList.remove('on');
+ const t=e.target.closest('[data-pxchip]');if(t)$('#pxn').value=t.dataset.pxchip;
+ const d=e.target.closest('[data-pxdel]');if(d){const i=+d.dataset.pxdel;if(confirm(`¿Quitar «${S.px[i].n}»?`)){S.px.splice(i,1);save();render()}}
+ if(e.target.closest('#pxok')){const n=$('#pxn').value.trim().slice(0,40)||'Plus',v=parseFloat(String($('#pxv').value).replace(',','.'));
+  if(!(v>0&&v<=5000)){$('#pxe').textContent='Escribe cuántos euros cobras al mes (por ejemplo 35,50).';return}
+  S.px.push({n,v:Math.round(v*100)/100,p:$('#pxp').checked});save();render();$('#pxs').classList.remove('on')}
+});
 /* ---------- Compartir la app ---------- */
 const APPURL='https://alvarobonilla1980.github.io/mi-convenio/';
 const SHTXT='Mi Convenio: tus vacaciones, sueldo, pluses y permisos según el VIII Convenio de discapacidad de la Comunitat Valenciana, con el artículo de cada cosa. Ábrela en el móvil e instálala:';
@@ -568,7 +605,7 @@ function render(){
  const pr=Math.round((36-R.prox)/36*100);
  $('#tiles').innerHTML=
   tile('#vacaciones','sun','','Vacaciones',R.big,esc(R.bigs),'','y')+
-  (R.sal?tile('#dinero','euro','g','Sueldo al mes',eur(R.sal.mes).replace(',00',''),'base + antigüedad, bruto'):tile('#inicio','clock','','Jornada',shortJor(),'de promedio'))+
+  (R.sal?tile('#dinero','euro','g','Sueldo al mes',eur(R.sal.mes+pxSum()).replace(',00',''),S.px.length?'base + antigüedad + tus pluses, bruto':'base + antigüedad, bruto'):tile('#inicio','clock','','Jornada',shortJor(),'de promedio'))+
   tile('#dinero','trend','g','Trienios',String(R.tri),`próximo en ${falta(R,(R.tri+1)*36)}`,`<div class="bar" aria-hidden="true"><i style="width:${pr}%"></i></div>`)+
   tile('#inicio','plus','r','Si estás de baja',String(R.it.k),esc(R.it.ks));
  const fi=resumen(R);fi.forEach(x=>{if(x.t==='Tu jornada')x.v=shortJor()});
@@ -580,13 +617,18 @@ function render(){
   <div class="sect"><h3>Detalle</h3></div>${list(R.V)}`;
  // Dinero
  let dn=`<p class="lead">Sueldo, pagas, pluses y complementos.</p>`;
- if(R.sal){const S_=R.sal,pb=S_.b/S_.mes*100;
-  dn+=`<div class="big w"><small>Cobras al mes (bruto)</small><b>${eur(S_.mes)}</b><span>${eur(S_.anual)} al año en 14 pagas</span>
-   <div class="stack" aria-hidden="true"><i style="width:${pb}%;background:var(--nv2)"></i><i style="width:${100-pb}%;background:var(--yl)"></i></div>
-   <div class="leg"><span><i style="background:var(--nv2)"></i>Base ${eur(S_.b)}</span><span><i style="background:var(--yl)"></i>Antigüedad ${eur(S_.an_)}</span></div></div>
-   <div class="sect"><h3>Tu sueldo</h3></div>${list(salario(R))}<div class="note">${SALNOTE}</div>`;
+ const ps=pxSum(),pxl=`<div class="sect"><h3>Tus otros pluses</h3></div><p class="lead">¿Cobras algún plus que no sale aquí (transporte, complemento personal…)? Añádelo y lo sumamos a tu sueldo. Solo se guarda en tu móvil.</p>
+  ${S.px.length?`<div class="list">${S.px.map((x,i)=>`<div class="pxr"><span class="ri c-g">${IC('euro')}</span><span class="rt">${esc(x.n)}<em>${x.p?'También en las pagas extra':'Solo en las 12 mensualidades'}</em></span><b>${eur(x.v)}/mes</b><button class="x" data-pxdel="${i}" aria-label="Quitar ${esc(x.n)}">×</button></div>`).join('')}</div>`:''}
+  <button class="pill pxadd" data-pxadd>+ Añadir un plus</button>`;
+ if(R.sal){const S_=R.sal,mes=S_.mes+ps,anual=S_.anual+ps*12+pxPag()*2,w=v=>v/mes*100;
+  dn+=`<div class="big w"><small>Cobras al mes (bruto)</small><b>${eur(mes)}</b><span>${eur(anual)} al año${ps?' con tus pluses':' en 14 pagas'}</span>
+   <div class="stack" aria-hidden="true"><i style="width:${w(S_.b)}%;background:var(--nv2)"></i><i style="width:${w(S_.an_)}%;background:var(--yl)"></i>${ps?`<i style="width:${w(ps)}%;background:var(--ok)"></i>`:''}</div>
+   <div class="leg"><span><i style="background:var(--nv2)"></i>Base ${eur(S_.b)}</span><span><i style="background:var(--yl)"></i>Antigüedad ${eur(S_.an_)}</span>${ps?`<span><i style="background:var(--ok)"></i>Tus pluses ${eur(ps)}</span>`:''}</div></div>
+   <div class="sect"><h3>Tu sueldo</h3></div>${list(salario(R))}${pxl}<div class="note">${SALNOTE}</div>`;
  }else dn+=`<div class="note" style="margin-top:0">${R.g==='C'?'Tu puesto no figura en la tabla salarial de centros especiales de empleo 2026.':'Para tu tipo de centro aún no están cargadas las tablas salariales (Anexo II, art. 26): aquí ves las reglas y las cantidades fijas del texto.'}</div>`;
+ if(!R.sal)dn+=pxl+(ps?`<div class="note">Tus pluses suman ${eur(ps)} al mes.</div>`:'');
  dn+=`<div class="sect"><h3>Pluses y complementos</h3></div>${list(pluses(R))}`;
+ if(R.g==='C')dn+=tablaSal(R);
  $('#v-dinero').innerHTML=dn;
  renderPerm();
 }
@@ -627,7 +669,7 @@ function openArt(a,l){
 }
 const closeArt=()=>$('#ov').classList.remove('on');
 document.addEventListener('click',e=>{const b=e.target.closest('.cite');if(b){openArt(b.dataset.a==='DA'||b.dataset.a==='AI'?b.dataset.a:+b.dataset.a,b.dataset.l)}if(e.target.id==='mx'||e.target.id==='ov')closeArt()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeArt();$('#ps').classList.remove('on');$('#sh').classList.remove('on')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeArt();['ps','sh','pxs'].forEach(i=>$('#'+i).classList.remove('on'))}});
 
 /* ---------- Texto completo ---------- */
 function renderArts(q){

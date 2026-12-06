@@ -30,6 +30,7 @@ Las secciones empiezan con comentarios `/* ---------- Nombre ---------- */`; bú
 
 - **Tipos de centro y puestos:** `TIPOS` (id, nombre, grupo A/B/C) y las listas `LA`/`LB`/`LC` de puestos (`P(nombre, días de vacaciones, prueba, {prof, up, smi})`). Perfil por defecto: `let S={tipo:'cem',pto:'Operario/a',...}` (centro especial de empleo, operario/a).
 - **Salarios:** `SALC` = tabla de centros especiales de empleo 2026 `{puesto:[base mensual, trienio, …]}` y `SALNOTE`, con la referencia de su publicación en el DOGV (21/08/2026). Solo hay tabla para CEE; para el resto de centros se muestran reglas y cantidades fijas.
+- **Pluses propios y tabla completa:** `S.px` guarda los pluses que añade cada trabajador (`{n, v €/mes, p: también en pagas extra}`), que se suman con `pxSum()`/`pxPag()` al sueldo de Inicio y Dinero (hoja `#pxs`). `tablaSal(R)` pinta la tabla CEE completa en Dinero, resaltando el puesto del usuario.
 - **Cálculos:** `calc()` (antigüedad, trienios, vacaciones, jornada, IT), `pluses(R)`, `permisos(R)` (cada permiso tiene una clave `k`, p. ej. `boda`, `hosp`, `med`, `mud`, `ap`…; las categorías de filtro están en `PCAT`), `salario(R)`, `resumen(R)`. Cada elemento es `{t: título, v: valor, d: explicación, c: citas}`.
 - **Citas:** `C(n, letra)` crea el botón «Art. n» que abre el artículo. Úsalo en toda respuesta.
 - **Teléfonos UGT:** `TELS`. `contactoTxt()` los pinta.
