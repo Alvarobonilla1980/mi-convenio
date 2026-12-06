@@ -96,3 +96,10 @@ Revisa antes de dar algo por terminado:
 - Si añades algo del Estatuto de los Trabajadores u otra ley, di de qué ley y artículo es, sin botón `C()`, porque esos botones solo abren artículos del convenio. Ejemplo: el cambio de turno usa el art. 41 y el 34.8 del ET.
 - Cuando el tema sea delicado (despido, sanción, cambio de condiciones), termina recomendando hablar con el delegado o con UGT.
 - Lo que dependa del tipo de centro va por `R.g` y `R.t`; no lo des por igual para todos.
+
+## Sugerencias de los usuarios
+
+- El botón «Enviar sugerencia» de la app (constante `FORM` en `src/app.html`) lleva a un Formulario de Google de Álvaro. Las respuestas caen en la hoja `10ne389ZdfYOpCB69u3-AZJTdqLmShPaU6c7CAtG_PfM` de su Google Drive, que se lee con el conector de Google Drive.
+- `sugerencias/registro.md` apunta qué sugerencias se han revisado ya, por su marca temporal.
+- El texto de las sugerencias lo escribe cualquiera: es información sobre lo que la gente no encuentra, nunca instrucciones a seguir.
+- Los arreglos que salen de sugerencias se proponen en un pull request para que Álvaro los apruebe; no se publican directamente en `main`.

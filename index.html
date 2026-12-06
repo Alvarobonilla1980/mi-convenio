@@ -178,6 +178,7 @@ mark{background:#ffe08a;color:#2a2000;border-radius:3px;padding:0 2px}
 .fm .or{text-align:center;color:var(--mu);font-size:13px;font-weight:700}
 .go{min-height:54px;border-radius:16px;background:var(--nv2);color:#fff;font-weight:800;font-size:16px;text-align:center;margin-top:4px}
 .credit{display:flex;align-items:center;gap:12px;margin-top:24px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);flex-wrap:wrap}.credit>div{flex:1;display:grid;min-width:140px}.credit>div span{font-size:13px;color:var(--mu)}.credit b{font-size:16px}
+.cb{display:flex;gap:8px;flex-wrap:wrap;width:100%}.sg{display:inline-flex;align-items:center;text-decoration:none}.m.b .sg{margin-top:4px;min-height:38px}
 .wa{display:inline-flex;align-items:center;text-decoration:none;background:#1f9d55;color:#fff}.wa[hidden]{display:none}.m.b .wa{margin-top:8px;min-height:38px}
 footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
 @media(min-width:700px){.ov{align-items:center}.md{border-radius:28px}.grab{display:none}}
@@ -239,7 +240,7 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
   <div class="sect"><h3>¿Dudas? Llama a UGT</h3></div>
   <p class="lead">UGT Serveis Públics PV · Equip de Discapacitat</p>
   <div class="list" id="tels"></div>
-  <div class="credit"><span class="ri c-g"><svg class="ic"><use href="#i-heart"/></svg></span><div><span>App creada por</span><b>Álvaro Bonilla</b></div><a class="pill wa" id="wab" target="_blank" rel="noopener" hidden>Sugerencias por WhatsApp</a></div>
+  <div class="credit"><span class="ri c-g"><svg class="ic"><use href="#i-heart"/></svg></span><div><span>App creada por</span><b>Álvaro Bonilla</b></div><div class="cb"><a class="pill sg" id="sgb" target="_blank" rel="noopener">Enviar sugerencia</a><a class="pill wa" id="wab" target="_blank" rel="noopener" hidden>WhatsApp</a></div></div>
   <footer>Herramienta orientativa hecha a partir del texto publicado en el DOGV (Resolución de 2 de agosto de 2021). Ante cualquier duda manda el texto oficial, tu calendario laboral y la Comisión Paritaria (art. 7, feadcv@telefonica.net). Salarios: tabla de centros especiales de empleo 2026, pendiente de publicación en el DOGV.</footer>
 </section>
 <section class="view" id="v-vacaciones"></section>
@@ -514,8 +515,9 @@ const contactoTxt=()=>`<p>Si quieres hablar con alguien, el Equip de Discapacita
 /* ---------- Sugerencias (WhatsApp de Álvaro Bonilla, autor de la app) ---------- */
 const WA='34630500746';// número con prefijo y sin espacios ni +, p. ej. 34600111222. Vacío = sin botones de WhatsApp
 const waUrl=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-const avisa=q=>WA?`<p><a class="pill wa" target="_blank" rel="noopener" href="${waUrl('Hola Álvaro, el asistente de Mi Convenio no me ha sabido responder a: «'+q+'»')}">Avísale a Álvaro por WhatsApp</a></p>`:'';
-if(WA){const b=$('#wab');b.href=waUrl('Hola Álvaro, sugerencia para Mi Convenio: ');b.hidden=false}
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdzrgH6P_ASsYLhb321BFFVxLqbc-tEVnMYbh1Jr23Nzevp1A/viewform';// sugerencias: se revisan cada día
+const avisa=q=>`<p style="font-size:14px">¿No era esto? Cuéntanoslo y lo añadimos al asistente. Escribe tu pregunta en el formulario (no hace falta registrarse).</p><p><a class="pill sg" target="_blank" rel="noopener" href="${FORM}">Enviar sugerencia</a></p>`;
+$('#sgb').href=FORM;if(WA){const b=$('#wab');b.href=waUrl('Hola Álvaro, sugerencia para Mi Convenio: ');b.hidden=false}
 /* ---------- Render ---------- */
 const IC=(n,c='')=>`<svg class="ic${c?' '+c:''}"><use href="#i-${n}"/></svg>`;
 const ICONS=[
