@@ -241,7 +241,7 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
   <p class="lead">UGT Serveis Públics PV · Equip de Discapacitat</p>
   <div class="list" id="tels"></div>
   <div class="credit"><span class="ri c-g"><svg class="ic"><use href="#i-heart"/></svg></span><div><span>App creada por</span><b>Álvaro Bonilla</b></div><div class="cb"><a class="pill sg" id="sgb" target="_blank" rel="noopener">Enviar sugerencia</a><a class="pill wa" id="wab" target="_blank" rel="noopener" hidden>WhatsApp</a></div></div>
-  <footer>Herramienta orientativa hecha a partir del texto publicado en el DOGV (Resolución de 2 de agosto de 2021). Ante cualquier duda manda el texto oficial, tu calendario laboral y la Comisión Paritaria (art. 7, feadcv@telefonica.net). Salarios: tabla de centros especiales de empleo 2026, pendiente de publicación en el DOGV.</footer>
+  <footer>Herramienta orientativa hecha a partir del texto publicado en el DOGV (Resolución de 2 de agosto de 2021). Ante cualquier duda manda el texto oficial, tu calendario laboral y la Comisión Paritaria (art. 7, feadcv@telefonica.net). Salarios: tabla de centros especiales de empleo 2026 (DOGV de 21/08/2026).</footer>
 </section>
 <section class="view" id="v-vacaciones"></section>
 <section class="view" id="v-dinero"></section>
@@ -336,13 +336,13 @@ const LC=[
  ['Administración',[P('Oficial administrativo/a de 1ª',0,1),P('Oficial administrativo/a de 2ª',0,1,{up:['oficial administrativo/a de 1ª',3]}),P('Auxiliar administrativo/a',0,1)]],
  ['Servicios generales / manipulados',[P('Técnico/a ayudante',0,1),P('Oficial de 1ª',0,1),P('Oficial de 2ª',0,1),P('Conductor/a',0,1),P('Auxiliar de servicios / monitor/a de apoyo',0,1),P('Operario/a de 1ª',0,1,{smi:1}),P('Operario/a de 2ª',0,1,{up:['operario/a de 1ª',3],smi:1}),P('Operario/a con necesidad de apoyo (servicios)',0,1,{up:['operario/a de 2ª',3]})]]];
 const LISTS={A:LA,B:LB,C:LC,D:LA};
-/* Tabla salarial CEE 2026 (con efectos desde 1-1-2026, pendiente de publicación en el DOGV; difundida por UGT el 23/07/26): [salario base, trienio, plus festividad por 8 h] */
+/* Tabla salarial CEE 2026 (con efectos desde 1-1-2026; acordada el 23/07/26 y publicada en el DOGV el 21/08/2026, Resolución de 17/08/2026): [salario base, trienio, plus festividad por 8 h] */
 const SALC={'Jefe/a de administración':[1785.72,48.57,35],'Jefe/a de producción':[1739.54,46.92,35],'Adjunto/a de producción':[1646.27,45.80,35],'Mando intermedio':[1632.42,42.89,31.35],
 'Titulado/a de grado superior o postgrado':[2259.52,60.50,47],'Titulado/a de grado medio o grado':[1762.48,43.78,36],
 'Técnico/a especialista':[1465.70,38.18,31.35],'Oficial/a especialista':[1306.71,36.42,31.35],'Auxiliar especialista / monitor/a de apoyo':[1287.00,32.96,31.35],'Auxiliar general':[1269.58,30.13,31.35],'Operario/a':[1257.68,24.87,12.36],'Operario/a con necesidad de apoyo':[1221.00,23.05,12.36],
 'Oficial administrativo/a de 1ª':[1306.71,36.58,31.35],'Oficial administrativo/a de 2ª':[1276.06,32.65,31.35],'Auxiliar administrativo/a':[1273.01,30.13,31.35],
 'Técnico/a ayudante':[1453.36,38.18,31.35],'Oficial de 1ª':[1306.71,36.42,31.35],'Oficial de 2ª':[1278.14,32.64,31.35],'Conductor/a':[1275.04,32.75,31.35],'Auxiliar de servicios / monitor/a de apoyo':[1269.58,30.13,31.35],'Operario/a de 1ª':[1257.68,24.87,12.36],'Operario/a de 2ª':[1238.10,23.87,12.36],'Operario/a con necesidad de apoyo (servicios)':[1221.00,23.05,12.36]};
-const SALNOTE='Tabla salarial de centros especiales de empleo 2026, con efectos desde el 1 de enero de 2026. Está pendiente de publicación en el DOGV (fuente: UGT Serveis Públics PV, 23/07/26). Son importes brutos; los cálculos por hora son aproximados.';
+const SALNOTE='Tabla salarial de centros especiales de empleo 2026, con efectos desde el 1 de enero de 2026, publicada en el DOGV el 21/08/2026 (Resolución de 17 de agosto de 2026 de la Dirección General de Trabajo, Cooperativismo y Seguridad Laboral). Son importes brutos; los cálculos por hora son aproximados.';
 const eur=n=>{try{return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'})+' €'}catch(e){return n.toFixed(2).replace('.',',')+' €'}};
 
 /* ---------- Estado ---------- */

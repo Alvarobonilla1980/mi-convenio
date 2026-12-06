@@ -4,7 +4,7 @@ App para consultar el **VIII Convenio colectivo autonómico de centros y servici
 
 Cada trabajador elige tipo de centro, puesto y fecha de entrada en la empresa (o años y meses de antigüedad) y ve sus vacaciones, pluses, permisos, trienios, baja (IT), excedencias y premio de jubilación, siempre con el artículo citado (al pulsarlo se abre el texto literal).
 
-- Tabla salarial 2026 de centros especiales de empleo (pendiente de publicación en el DOGV).
+- Tabla salarial 2026 de centros especiales de empleo (publicada en el DOGV el 21/08/2026).
 - Chatbot sin IA que funciona sin conexión: corrige faltas, calcula el grado de parentesco, tiene en cuenta distancias y cita siempre el artículo.
 - Búsqueda inteligente opcional (botón «Activar»): un modelo pequeño (multilingual-e5-small) que funciona dentro del móvil y entiende preguntas dichas con tus palabras. Se descarga una vez (unos 130 MB) desde Hugging Face y luego va sin conexión. No redacta: te lleva a la respuesta del asistente y a los artículos del convenio.
 - Buscador en el texto completo del convenio y teléfonos de contacto de UGT.

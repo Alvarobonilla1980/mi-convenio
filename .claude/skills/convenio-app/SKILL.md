@@ -29,7 +29,7 @@ App de una sola página para que cada trabajador vea vacaciones, sueldo, pluses 
 Las secciones empiezan con comentarios `/* ---------- Nombre ---------- */`; búscalos con grep en vez de fiarte de números de línea.
 
 - **Tipos de centro y puestos:** `TIPOS` (id, nombre, grupo A/B/C) y las listas `LA`/`LB`/`LC` de puestos (`P(nombre, días de vacaciones, prueba, {prof, up, smi})`). Perfil por defecto: `let S={tipo:'cem',pto:'Operario/a',...}` (centro especial de empleo, operario/a).
-- **Salarios:** `SALC` = tabla de centros especiales de empleo 2026 `{puesto:[base mensual, trienio, …]}` y `SALNOTE`, que avisa de que está «pendiente de publicación en el DOGV». Solo hay tabla para CEE; para el resto de centros se muestran reglas y cantidades fijas.
+- **Salarios:** `SALC` = tabla de centros especiales de empleo 2026 `{puesto:[base mensual, trienio, …]}` y `SALNOTE`, con la referencia de su publicación en el DOGV (21/08/2026). Solo hay tabla para CEE; para el resto de centros se muestran reglas y cantidades fijas.
 - **Cálculos:** `calc()` (antigüedad, trienios, vacaciones, jornada, IT), `pluses(R)`, `permisos(R)` (cada permiso tiene una clave `k`, p. ej. `boda`, `hosp`, `med`, `mud`, `ap`…; las categorías de filtro están en `PCAT`), `salario(R)`, `resumen(R)`. Cada elemento es `{t: título, v: valor, d: explicación, c: citas}`.
 - **Citas:** `C(n, letra)` crea el botón «Art. n» que abre el artículo. Úsalo en toda respuesta.
 - **Teléfonos UGT:** `TELS`. `contactoTxt()` los pinta.
