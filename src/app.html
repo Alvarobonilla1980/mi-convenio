@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi Convenio</title>
+<meta name="theme-color" content="#1a2d68">
+<meta name="description" content="Tus vacaciones, pluses, permisos y salario según el VIII Convenio de atención a personas con discapacidad de la Comunitat Valenciana.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mi Convenio">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE: cercano y claro, como un delegado que te explica tus derechos con el convenio en la mano.
+   IDEA: una app de bolsillo: barra de pestañas abajo, inicio con tarjetas, listas que se despliegan como en los ajustes del móvil.
+   PICTURE: la tarjeta azul de perfil y las cuatro fichas con las cifras grandes que cambian con tus datos.
+   COLOUR and TYPE: azul marino y amarillo de la familia Planning de Equipo; Manrope; iconos de línea en círculos de color.
+   LAYOUT: una columna de 640px; cabecera fija arriba, navegación fija abajo; tus datos en una hoja que sube desde abajo. */
+:root{color-scheme:light dark;--bg:light-dark(#f1f3f8,#0a0f1d);--sf:light-dark(#fff,#141b2e);--sf2:light-dark(#f4f6fb,#1b2340);--ink:light-dark(#0e1a33,#edf1fb);--mu:light-dark(#5a6884,#97a3bf);--ln:light-dark(#e3e8f1,#243050);--nv:#1a2d68;--nv2:#2a47a0;--ac:light-dark(#2a47a0,#9db3f5);--acs:light-dark(#e3e9fb,#1d2b5a);--yl:#f0b72f;--yli:#2a2000;--ok:light-dark(#146c38,#6fd39a);--oks:light-dark(#dff3e6,#123a24);--wa:light-dark(#8a5200,#f3b95f);--was:light-dark(#fff1d6,#3a2a0c);--sh:0 1px 2px rgba(14,26,51,.05),0 8px 24px rgba(14,26,51,.06);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(84px + var(--sb))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+a{color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+/* cabecera */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-top:calc(var(--st) + 10px);padding-bottom:10px}
+.top h1{flex:1;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sf);border:1px solid var(--ln);color:var(--ink);flex:none}
+.av{background:var(--nv2);border-color:transparent;color:#fff}
+/* vistas */
+.view{display:none;padding:4px 0 24px}.view.on{display:block}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:in .28s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+.sect{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 4px 10px}
+.sect h3{font-size:18px;font-weight:800}
+.sect a{font-size:14px;font-weight:700;text-decoration:none}
+.lead{margin:6px 4px 14px;color:var(--mu);font-size:15px}
+.ptitle{font-size:clamp(28px,7vw,34px);font-weight:800;letter-spacing:-.02em;margin:6px 4px 4px}
+/* tarjeta de perfil */
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#1a2d68,#2a47a0);color:#fff;border-radius:28px;padding:20px;box-shadow:0 12px 30px rgba(26,45,104,.28);display:grid;gap:14px}
+.hero::after{content:"";position:absolute;right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero small{font-size:13px;opacity:.8;font-weight:700}
+.hero h2{font-size:26px;font-weight:800;letter-spacing:-.01em;margin-top:2px}
+.hero p{margin:4px 0 0;opacity:.88;font-size:15px}
+.chipr{display:flex;flex-wrap:wrap;gap:8px}
+.hc{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.hc .ic{width:16px;height:16px}
+.hb{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:var(--nv);font-weight:800;font-size:15px}
+.hb .ic{width:18px;height:18px}
+/* fichas */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.tile{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:14px;box-shadow:var(--sh);display:grid;gap:6px;align-content:start;color:var(--ink);text-decoration:none}
+.tile .ri{width:38px;height:38px}
+.tile span{font-size:13.5px;color:var(--mu);font-weight:700}
+.tile b{font-size:clamp(21px,5.6vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.tile em{font-style:normal;font-size:13px;color:var(--mu)}
+.tile.y{background:var(--yl);border-color:transparent;color:var(--yli)}.tile.y span,.tile.y em{color:var(--yli);opacity:.85}.tile.y .ri{background:rgba(255,255,255,.55);color:var(--yli)}
+.bar{height:8px;border-radius:6px;background:var(--sf2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+/* accesos */
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qb{display:grid;justify-items:center;gap:6px;text-align:center;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;padding:4px 0}
+.qb .ri{width:56px;height:56px;border-radius:18px}
+.qb .ri .ic{width:26px;height:26px}
+/* iconos de color */
+.ri{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--acs);color:var(--ac)}
+.c-y{background:light-dark(#fff3d1,#3a2f0c);color:light-dark(#9a6a00,#f3c55c)}
+.c-g{background:var(--oks);color:var(--ok)}
+.c-r{background:light-dark(#fde4e6,#3d1a20);color:light-dark(#b3263a,#ff9aa8)}
+.c-p{background:light-dark(#efe5fb,#2c1f45);color:light-dark(#6b3fb0,#c7a6f5)}
+.c-o{background:light-dark(#ffe9dc,#3b2316);color:light-dark(#b2521b,#ffae80)}
+.c-t{background:light-dark(#dcf4f4,#123638);color:light-dark(#0d6d70,#7ad7d9)}
+/* listas */
+.list{background:var(--sf);border:1px solid var(--ln);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+details.row+details.row,.list>.trow+.trow{border-top:1px solid var(--ln)}
+details.row summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 14px;min-height:64px;cursor:pointer;list-style:none}
+details.row summary::-webkit-details-marker{display:none}
+.rt{font-weight:800;font-size:15.5px;line-height:1.25}
+.rv{font-weight:800;color:var(--ac);text-align:right;font-size:15px;max-width:42vw;line-height:1.25}
+.chev{width:18px;height:18px;color:var(--mu);transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+.rd{padding:0 16px 16px 66px;display:grid;gap:10px}
+.rd p{margin:0;color:var(--mu);font-size:15px}
+.cs{display:flex;flex-wrap:wrap;gap:6px}
+.cite{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border-radius:999px;background:var(--acs);color:var(--ac);font-weight:800;font-size:13px;white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--oks);color:var(--ok);margin-left:6px;vertical-align:1px}
+.tag.no{background:var(--was);color:var(--wa)}
+.note{background:var(--was);color:var(--wa);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;margin:12px 0 0}
+/* tarjeta resumen de sección */
+.big{border-radius:26px;padding:20px;display:grid;gap:4px;box-shadow:var(--sh)}
+.big.y{background:var(--yl);color:var(--yli)}
+.big.w{background:var(--sf);border:1px solid var(--ln)}
+.big small{font-size:14px;font-weight:700;opacity:.85}
+.big b{font-size:clamp(34px,10vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.big span{font-size:15px;opacity:.85}
+.stack{display:flex;height:12px;border-radius:8px;overflow:hidden;margin-top:12px;background:var(--sf2)}
+.stack i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mu);margin-top:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* filtros */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);font-weight:700;font-size:14px}
+.chips button.on{background:var(--nv2);border-color:var(--nv2);color:#fff}
+/* contacto */
+.trow{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px;text-decoration:none;color:var(--ink)}
+.trow b{flex:1;font-weight:800}
+.trow span{color:var(--ac);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* instalar */
+.inst{display:none;align-items:center;gap:10px;margin-bottom:12px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:10px 12px;font-size:14px;box-shadow:var(--sh)}.inst.on{display:flex}.inst span{flex:1}
+.pill{min-height:40px;padding:0 16px;border-radius:999px;background:var(--nv2);color:#fff;font-weight:800;font-size:14px}
+.x{width:40px;height:40px;border-radius:50%;background:var(--sf2);display:grid;place-items:center;flex:none}
+/* chat */
+.log{display:flex;flex-direction:column;gap:10px;padding:6px 0 150px}
+.m{max-width:86%;padding:11px 15px;border-radius:20px;font-size:15.5px}
+.m.u{align-self:flex-end;background:var(--nv2);color:#fff;border-bottom-right-radius:6px}
+.m.b{align-self:flex-start;background:var(--sf);border:1px solid var(--ln);border-bottom-left-radius:6px;box-shadow:var(--sh)}
+.m.b p{margin:0 0 6px}.m.b p:last-child{margin:0}.m.b ul{margin:4px 0 6px;padding-left:20px}
+.m.b blockquote{margin:6px 0;padding:6px 10px;border-left:3px solid var(--ac);color:var(--mu);font-size:14px;background:var(--sf2);border-radius:0 8px 8px 0}
+.aic{display:flex;gap:12px;align-items:flex-start;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);margin:0 0 12px}.aic>div{flex:1;display:grid;gap:4px}.aic b{font-size:15px}.aic span{font-size:13.5px;color:var(--mu)}.aic .bar{margin-top:6px}
+.aic .btn{justify-self:start;margin-top:6px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--nv2);color:#fff;font-weight:800;font-size:14.5px}.aic .lnk{justify-self:start;background:none;color:var(--ac);font-weight:700;font-size:13.5px;padding:4px 0}
+.m.b .aic{box-shadow:none;margin:8px 0 0;background:var(--sf2)}
+.aih{display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:700;color:var(--ac)}.aih .ic{width:16px;height:16px;flex:none}
+.aians{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);margin-bottom:4px}.aians p{margin:0 0 6px}.aians p:last-child{margin:0}
+.srow{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;background:none;border:0;border-bottom:1px solid var(--ln);font:inherit;color:inherit}.srow:last-child{border:0}.srow b{color:var(--ac);min-width:4.2em}.srow span{display:grid;gap:3px;font-weight:700}.srow em{font-style:normal;font-weight:500;font-size:13.5px;color:var(--mu)}
+.upd{display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(72px + var(--st));z-index:60;width:min(92vw,520px);align-items:center;gap:10px;background:var(--nv);color:#fff;border-radius:18px;padding:10px 12px 10px 16px;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14.5px;font-weight:700}.upd.on{display:flex}.upd span{flex:1}.upd .pill{background:var(--yl);color:var(--yli)}
+.sug{display:flex;flex-wrap:wrap;gap:6px}
+.sug button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);font-weight:700;font-size:14px}
+.botb{display:flex;align-items:center;gap:10px;margin:4px 0 8px;color:var(--mu);font-size:14px}
+.compose{position:fixed;left:0;right:0;bottom:calc(64px + var(--sb));z-index:9;display:none;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--ln)}
+body.chaton .compose{display:block}
+.compose .wrap{display:grid;gap:8px;padding-top:8px;padding-bottom:10px}
+.compose .chips{padding-bottom:0}
+.compose .chips button{min-height:36px;font-size:13.5px}
+form.ask{display:flex;gap:8px}
+form.ask input{flex:1;min-height:48px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);padding:0 18px;font-size:16px}
+.send{width:48px;height:48px;border-radius:50%;background:var(--nv2);color:#fff;display:grid;place-items:center;flex:none}
+/* buscador */
+.srch{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:0 14px;margin-bottom:12px}
+.srch input{flex:1;min-height:50px;border:0;background:none;font-size:16px;outline:none}
+details.ar{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:0 14px}
+details.ar summary{min-height:52px;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;list-style:none}
+details.ar summary::-webkit-details-marker{display:none}
+details.ar summary b{color:var(--ac);min-width:4.2em}
+details.ar[open]{padding-bottom:12px}
+.tx p{margin:0 0 8px;font-size:15px}
+mark{background:#ffe08a;color:#2a2000;border-radius:3px;padding:0 2px}
+/* navegación inferior */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:var(--sb)}
+.bnav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:64px;padding-left:4px;padding-right:4px}
+.bnav a{display:grid;justify-items:center;align-content:center;gap:3px;text-decoration:none;color:var(--mu);font-size:12px;font-weight:700}
+.bnav a i{display:grid;place-items:center;width:56px;height:30px;border-radius:16px;transition:background .2s}
+.bnav a.on{color:var(--ac)}.bnav a.on i{background:var(--acs)}
+/* hojas (perfil y artículo) */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(8,14,30,.5);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.md{background:var(--sf);width:min(640px,100%);max-height:90vh;border-radius:28px 28px 0 0;padding:10px 20px calc(24px + var(--sb));overflow-y:auto;display:grid;gap:10px;align-content:start}
+@media(prefers-reduced-motion:no-preference){.ov.on .md{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--ln);justify-self:center;margin-bottom:6px}
+.md .hd{display:flex;justify-content:space-between;gap:12px;align-items:start;position:sticky;top:-10px;background:var(--sf);padding:4px 0 8px;z-index:1}
+.md h2{font-size:21px;font-weight:800}
+.md p{margin:0 0 4px}
+.md p.hl{background:var(--acs);border-radius:10px;padding:8px 10px}
+.fm{display:grid;gap:14px}
+.fm label{display:grid;gap:6px;font-size:14px;font-weight:800}
+.fm select,.fm input{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--ln);background:var(--sf2);padding:0 14px;font-size:16px;font-weight:600}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fm .or{text-align:center;color:var(--mu);font-size:13px;font-weight:700}
+.go{min-height:54px;border-radius:16px;background:var(--nv2);color:#fff;font-weight:800;font-size:16px;text-align:center;margin-top:4px}
+footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
+@media(min-width:700px){.ov{align-items:center}.md{border-radius:28px}.grab{display:none}}
+@media(max-width:360px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.rv{max-width:36vw}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.5A7 7 0 1 0 18 17.5"/><path d="M4 10h10M4 14h10"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="5"/></symbol>
+<symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 0-3.5 2.5-3.5 6s1.5 4 3.5 4"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 4s0 4 4 4zm0 0s1.5-5 4-4 0 4-4 4z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap">
+  <h1 id="ttl">Mi Convenio</h1>
+  <a class="ib" href="#convenio" aria-label="Leer el convenio"><svg class="ic"><use href="#i-book"/></svg></a>
+  <button class="ib av" id="pbtn" aria-label="Mis datos"><svg class="ic"><use href="#i-user"/></svg></button>
+</div></header>
+
+<main class="wrap">
+<section class="view" id="v-inicio">
+  <div class="inst" id="inst"><span id="instt">Instala Mi Convenio en tu móvil: se abre como una app y funciona sin conexión.</span><button class="pill" id="instb">Instalar</button><button class="x" id="instx" aria-label="Ocultar">×</button></div>
+  <div class="hero" id="hero"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="sect"><h3>¿Qué necesitas?</h3></div>
+  <div class="quick">
+    <a class="qb" href="#permisos"><span class="ri c-p"><svg class="ic"><use href="#i-cal"/></svg></span>Pedir un permiso</a>
+    <a class="qb" href="#dinero"><span class="ri c-g"><svg class="ic"><use href="#i-euro"/></svg></span>Mi sueldo</a>
+    <a class="qb" href="#chat"><span class="ri"><svg class="ic"><use href="#i-chat"/></svg></span>Preguntar</a>
+    <a class="qb" href="#convenio"><span class="ri c-o"><svg class="ic"><use href="#i-book"/></svg></span>Leer el convenio</a>
+  </div>
+  <div class="sect"><h3>Tu ficha</h3></div>
+  <div id="ficha"></div>
+  <div class="sect"><h3>¿Dudas? Llama a UGT</h3></div>
+  <p class="lead">UGT Serveis Públics PV · Equip de Discapacitat</p>
+  <div class="list" id="tels"></div>
+  <footer>Herramienta orientativa hecha a partir del texto publicado en el DOGV (Resolución de 2 de agosto de 2021). Ante cualquier duda manda el texto oficial, tu calendario laboral y la Comisión Paritaria (art. 7, feadcv@telefonica.net). Salarios: tabla de centros especiales de empleo 2026, pendiente de publicación en el DOGV.</footer>
+</section>
+<section class="view" id="v-vacaciones"></section>
+<section class="view" id="v-dinero"></section>
+<section class="view" id="v-permisos">
+  
+  <p class="lead">Con aviso previo y justificante. Pulsa uno para ver los detalles y el artículo.</p>
+  <div class="chips" id="pchips"></div>
+  <div id="plist"></div>
+</section>
+<section class="view" id="v-chat">
+  <div class="botb"><span class="ri"><svg class="ic"><use href="#i-chat"/></svg></span><span>Asistente del convenio · responde con tus datos y cita el artículo. Funciona sin conexión.</span></div>
+  <div class="log" id="log" aria-live="polite"></div>
+</section>
+<section class="view" id="v-convenio">
+  
+  <p class="lead">Texto completo del VIII Convenio (DOGV 2021/9126).</p>
+  <div class="aislot"></div>
+  <label class="srch"><svg class="ic" style="color:var(--mu)"><use href="#i-search"/></svg><input id="srch" type="search" placeholder="Buscar: lactancia, trienio, nocturno…" aria-label="Buscar en el convenio"></label>
+  <div id="semres"></div>
+  <div id="arts" style="display:grid;gap:8px"></div>
+</section>
+</main>
+
+<div class="upd" id="upd" role="status"><span>Hay una versión nueva de la app.</span><button class="pill" id="updb">Actualizar</button></div>
+<div class="compose"><div class="wrap">
+  <div class="chips" id="sug"></div>
+  <form class="ask" id="ask"><input id="q" autocomplete="off" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta"><button class="send" aria-label="Enviar"><svg class="ic"><use href="#i-send"/></svg></button></form>
+</div></div>
+
+<nav class="bnav" aria-label="Secciones"><div class="wrap" id="nav">
+  <a href="#inicio"><i><svg class="ic"><use href="#i-home"/></svg></i>Inicio</a>
+  <a href="#vacaciones"><i><svg class="ic"><use href="#i-sun"/></svg></i>Vacaciones</a>
+  <a href="#dinero"><i><svg class="ic"><use href="#i-euro"/></svg></i>Dinero</a>
+  <a href="#permisos"><i><svg class="ic"><use href="#i-cal"/></svg></i>Permisos</a>
+  <a href="#chat"><i><svg class="ic"><use href="#i-chat"/></svg></i>Asistente</a>
+</div></nav>
+
+<div class="ov" id="ps" role="dialog" aria-modal="true" aria-labelledby="pst"><div class="md">
+  <div class="grab"></div>
+  <div class="hd"><div><h2 id="pst">Tus datos</h2><p id="psp" style="color:var(--mu);font-size:15px;margin-top:4px">Con esto calculamos tus vacaciones, sueldo y permisos.</p></div><button class="x" id="psx" aria-label="Cerrar">×</button></div>
+  <div class="fm">
+    <label>¿Dónde trabajas?<select id="tipo"></select></label>
+    <label>Tu puesto<select id="pto"></select></label>
+    <label>¿Cuándo entraste en la empresa?<input id="ing" type="date"></label>
+    <div class="or">o, si no recuerdas la fecha</div>
+    <div class="two"><label>Años<input id="anos" type="number" inputmode="numeric" min="0" max="50"></label><label>Meses<input id="meses" type="number" inputmode="numeric" min="0" max="11"></label></div>
+    <button class="go" id="psok">Listo</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="md" id="md"></div></div>
+
+<script type="application/json" id="topx">[["vac","Vacaciones","cuántos días de vacaciones tengo","cuándo puedo coger las vacaciones de verano"],["ss","Días libres en Semana Santa y Navidad","días libres en Semana Santa y Navidad","cuántos días libres tengo en navidad","días de libre en Pascua"],["ap","Asuntos propios","días de asuntos propios o de libre disposición","coger un día libre sin dar explicaciones"],["red","Reducción de jornada","reducir mi jornada para cuidar a mi hijo","trabajar menos horas para cuidar a un familiar dependiente"],["turno","Cambio de turno u horario","me pueden cambiar de turno","quiero pedir otro horario","la empresa me ha cambiado el horario sin avisar","pasar al turno de mañana","me cambian de turno de tarde a noche"],["jor","Mi jornada","cuántas horas trabajo a la semana","cuál es mi jornada anual de trabajo"],["tri","Trienios","cuándo me toca el siguiente trienio","cuánto me pagan por antigüedad"],["pre","Preaviso para irme","quiero dejar el trabajo, con cuánto tiempo tengo que avisar","me voy de la empresa, preaviso y finiquito","tengo que avisar para irme de la empresa","cuántos días de preaviso tengo que dar","quiero pedir la baja voluntaria","dimitir"],["it","Baja por enfermedad o accidente","estoy de baja por enfermedad, cuánto cobro","me he roto una pierna y estoy de baja","tengo un accidente de trabajo","me han operado y estoy de baja","complemento por incapacidad temporal","estoy malo y no puedo ir a trabajar"],["noc","Plus de nocturnidad","cuánto me pagan por trabajar de noche","trabajo en el turno de noche"],["fes","Trabajar domingos y festivos","cuánto cobro por trabajar un domingo o un festivo","trabajar el día de Navidad o Año Nuevo","cuánto cobro si trabajo el domingo","plus de festivos"],["dis","Disponibilidad y guardias","me piden estar localizable o de guardia por si me llaman","estar de guardia el fin de semana","me quedo localizable por la noche con el móvil","plus de disponibilidad"],["hex","Horas extra","me pagan las horas extra"],["com","Vigilancia de comedor","me encargan vigilar el comedor o dar de comer a los usuarios"],["tra","Vigilancia de transporte","voy en la ruta del autobús acompañando a los usuarios"],["km","Uso del coche propio","me pagan la gasolina o los kilómetros si uso mi coche"],["die","Dietas","dietas y alojamiento cuando viajo por trabajo"],["pag","Pagas extra","cuándo cobro las pagas extra","cuándo me pagan la extra de verano"],["boda","Me caso","me caso, cuántos días tengo","me voy a casar o registrar como pareja de hecho","cuántos días me dan por casarme","permiso por matrimonio"],["bfam","Boda de un familiar","se casa un familiar mío","boda de mi hermano o de mi hija"],["hosp","Familiar ingresado, operado o fallecido","han ingresado a un familiar en el hospital","se ha muerto un familiar","operan a mi madre","fallecimiento de mi abuela","mi padre está muy grave","mi suegro está en la UCI","han ingresado a mi madre"],["nac","Nacimiento de un hijo","voy a tener un bebé","permiso de paternidad o maternidad por nacimiento"],["med","Ir al médico","tengo cita con el médico","acompañar a mi hijo al médico","mi hijo está enfermo y tengo que quedarme con él","tengo que ir al dentista","mi hijo tiene fiebre y lo llevo al pediatra"],["mud","Mudanza","me cambio de casa","día por mudanza","me voy a vivir a otro sitio","traslado de domicilio"],["exa","Exámenes","tengo un examen oficial o una oposición"],["ssu","Permiso sin sueldo","pedir días sin cobrar","permiso sin sueldo"],["exc","Excedencia","dejar el trabajo un tiempo y volver después","pedir una excedencia","quiero coger un año sabático","dejar de trabajar un año para cuidar a mi hijo"],["lac","Lactancia","permiso de lactancia para el bebé"],["ado","Adopción y acogida","voy a adoptar o acoger a un niño"],["jub","Jubilación","jubilación y premio por jubilarme"],["pru","Periodo de prueba","periodo de prueba al entrar en la empresa"],["asc","Ascensos","cuándo subo de categoría","ascenso por antigüedad"],["sup","Funciones de categoría superior","hago funciones de una categoría superior y cobro menos"],["sal","Mi sueldo","cuánto cobro al mes","cuál es mi sueldo o salario","cuánto gano"],["ant","Anticipo de nómina","pedir un adelanto de la nómina"],["des","Despido","me han despedido","me pueden echar del trabajo"],["san","Faltas y sanciones","llego tarde, me pueden sancionar","faltas leves, graves y sanciones","pueden echarme si llego tarde","me han abierto un expediente"],["con","Contratos y pasar a fijo","tengo contrato temporal, cuándo paso a ser fijo"],["aco","Acoso y agresiones","mi jefe me grita o me acosa","un usuario me ha agredido o pegado"],["seg","Seguros","seguro de accidentes o de responsabilidad civil"],["rec","Salud laboral","reconocimiento médico de empresa","me duele la espalda por mover usuarios","salud laboral y prevención de riesgos"],["vac2","Vacantes","hay una plaza vacante en la empresa"],["sub","Cambio de empresa (subrogación)","otra empresa se queda con el servicio"],["vg","Violencia de género","soy víctima de violencia de género"],["for","Formación","cursos de formación en horario de trabajo","quiero estudiar una carrera o un curso","permiso para estudios"],["sem","Descanso semanal","descanso semanal y fines de semana libres"],["cal","Calendario laboral","calendario laboral del centro"],["ugt","Contactar con UGT","quiero hablar con el sindicato UGT","teléfono de contacto de un delegado"],["ropa","Ropa de trabajo","ropa de trabajo, uniforme y equipos de protección","la empresa no me da el uniforme","calzado de trabajo","me pagan las botas de trabajo","me dan los zapatos del uniforme"]]</script>
+<script type="application/json" id="artdata">__ARTS__</script>
+<script>
+{
+const ARTS=JSON.parse(document.getElementById('artdata').textContent);
+const BYN={};ARTS.forEach(a=>{if(a.n)BYN[a.n]=a});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+/* ---------- Tipos de centro y puestos (art. 2 y Anexo I) ---------- */
+const TIPOS=[
+ {id:'aat',g:'A',n:'Centro ambulatorio de atención temprana'},
+ {id:'cdat',g:'A',n:'Centro de día de atención temprana'},
+ {id:'cdo',g:'A',n:'Centro ocupacional, centro de día o CRIS'},
+ {id:'res',g:'A',n:'Residencia, vivienda tutelada o CEEM'},
+ {id:'otr',g:'A',n:'Otro centro de atención especializada (ocio, etc.)'},
+ {id:'col',g:'B',n:'Colegio de educación especial'},
+ {id:'cem',g:'C',n:'Centro especial de empleo'},
+ {id:'aso',g:'D',n:'Asociación o entidad sin centro'}];
+// d = atención directa, p = administración y servicios; pr = meses de periodo de prueba (art. 12)
+const P=(n,d,pr,x={})=>Object.assign({n,d,pr},x);
+const LA=[
+ ['Titulado/a superior (atención directa)',[P('Psicólogo/a',1,2),P('Pedagogo/a',1,2),P('Psicopedagogo/a',1,2),P('Médico/a',1,2)]],
+ ['Titulado/a de grado medio (atención directa)',[P('Logopeda',1,2),P('Maestro/a de audición y lenguaje',1,2),P('Trabajador/a social',1,2),P('Enfermero/a (DUE)',1,2),P('Educador/a social',1,2),P('Técnico/a de integración laboral',1,2),P('Terapeuta ocupacional',1,2),P('Fisioterapeuta',1,2),P('Terapeuta de ayuda a domicilio',1,2),P('Técnico/a en atención temprana',1,2),P('Responsable de actividades de ocio y vida social',1,2),P('Profesor/a titular',1,2)]],
+ ['Personal cualificado (atención directa)',[P('Monitor/a ocupacional',1,2),P('Maestro/a de taller',1,2),P('Educador/a o monitor/a de residencia, centro de día o vivienda',1,2),P('Técnico/a en integración social',1,2),P('Monitor/a de ocio y tiempo libre',1,2),P('Cuidador/a / auxiliar ocupacional',1,2),P('Intérprete de lengua de signos',1,2)]],
+ ['Administración',[P('Gerente / director/a administrativo/a',0,3),P('Jefe/a de administración',0,1),P('Oficial administrativo/a de 1ª',0,1),P('Oficial administrativo/a de 2ª',0,1),P('Auxiliar administrativo/a',0,1)]],
+ ['Servicios generales',[P('Oficial 1ª de servicios generales',0,1),P('Gobernanta',0,1),P('Cocinero/a gobernante/a',0,1),P('Oficial 2ª de servicios generales',0,1),P('Conductor/a de 1ª',0,1),P('Conductor/a',0,1),P('Guarda',0,1),P('Ordenanza',0,1),P('Auxiliar de servicios generales y domésticos',0,1),P('Auxiliar de comedor',0,1),P('Auxiliar de transporte',0,1)]]];
+const LB=[
+ ['Titulado/a superior (atención directa)',[P('Psicólogo/a',1,2),P('Pedagogo/a',1,2),P('Psicopedagogo/a',1,2)]],
+ ['Titulado/a de grado medio (atención directa)',[P('Maestro/a de educación especial (PT, música, EF, PAM)',1,2,{prof:1}),P('Logopeda',1,2),P('Maestro/a de audición y lenguaje',1,2,{prof:1}),P('Fisioterapeuta',1,2),P('Enfermero/a (DUE)',1,2),P('Trabajador/a social',1,2)]],
+ ['Personal cualificado (atención directa)',[P('Educador/a de educación especial',1,2)]],
+ ['Administración',[P('Jefe/a de administración',0,1),P('Oficial administrativo/a de 1ª',0,1),P('Oficial administrativo/a de 2ª',0,1),P('Auxiliar administrativo/a',0,1)]],
+ ['Servicios generales',[P('Oficial 1ª de servicios generales',0,1),P('Cocinero/a gobernante/a',0,1),P('Oficial 2ª de servicios generales',0,1),P('Conductor/a de 1ª',0,1),P('Conductor/a',0,1),P('Guarda',0,1),P('Ordenanza',0,1),P('Auxiliar de servicios generales y domésticos',0,1),P('Auxiliar de comedor',0,1),P('Auxiliar de transporte',0,1)]]];
+const LC=[
+ ['Personal directivo',[P('Personal directivo',0,3)]],
+ ['Mando intermedio',[P('Jefe/a de administración',0,2),P('Jefe/a de producción',0,2),P('Adjunto/a de producción',0,2),P('Mando intermedio',0,2)]],
+ ['Personal titulado',[P('Titulado/a de grado superior o postgrado',0,2),P('Titulado/a de grado medio o grado',0,2)]],
+ ['Producción',[P('Técnico/a especialista',0,1),P('Oficial/a especialista',0,1),P('Auxiliar especialista / monitor/a de apoyo',0,1),P('Auxiliar general',0,1),P('Operario/a',0,1,{up:['auxiliar general (cuando haya vacante)',3],smi:1}),P('Operario/a con necesidad de apoyo',0,1,{up:['operario/a',3]})]],
+ ['Administración',[P('Oficial administrativo/a de 1ª',0,1),P('Oficial administrativo/a de 2ª',0,1,{up:['oficial administrativo/a de 1ª',3]}),P('Auxiliar administrativo/a',0,1)]],
+ ['Servicios generales / manipulados',[P('Técnico/a ayudante',0,1),P('Oficial de 1ª',0,1),P('Oficial de 2ª',0,1),P('Conductor/a',0,1),P('Auxiliar de servicios / monitor/a de apoyo',0,1),P('Operario/a de 1ª',0,1,{smi:1}),P('Operario/a de 2ª',0,1,{up:['operario/a de 1ª',3],smi:1}),P('Operario/a con necesidad de apoyo (servicios)',0,1,{up:['operario/a de 2ª',3]})]]];
+const LISTS={A:LA,B:LB,C:LC,D:LA};
+/* Tabla salarial CEE 2026 (con efectos desde 1-1-2026, pendiente de publicación en el DOGV; difundida por UGT el 23/07/26): [salario base, trienio, plus festividad por 8 h] */
+const SALC={'Jefe/a de administración':[1785.72,48.57,35],'Jefe/a de producción':[1739.54,46.92,35],'Adjunto/a de producción':[1646.27,45.80,35],'Mando intermedio':[1632.42,42.89,31.35],
+'Titulado/a de grado superior o postgrado':[2259.52,60.50,47],'Titulado/a de grado medio o grado':[1762.48,43.78,36],
+'Técnico/a especialista':[1465.70,38.18,31.35],'Oficial/a especialista':[1306.71,36.42,31.35],'Auxiliar especialista / monitor/a de apoyo':[1287.00,32.96,31.35],'Auxiliar general':[1269.58,30.13,31.35],'Operario/a':[1257.68,24.87,12.36],'Operario/a con necesidad de apoyo':[1221.00,23.05,12.36],
+'Oficial administrativo/a de 1ª':[1306.71,36.58,31.35],'Oficial administrativo/a de 2ª':[1276.06,32.65,31.35],'Auxiliar administrativo/a':[1273.01,30.13,31.35],
+'Técnico/a ayudante':[1453.36,38.18,31.35],'Oficial de 1ª':[1306.71,36.42,31.35],'Oficial de 2ª':[1278.14,32.64,31.35],'Conductor/a':[1275.04,32.75,31.35],'Auxiliar de servicios / monitor/a de apoyo':[1269.58,30.13,31.35],'Operario/a de 1ª':[1257.68,24.87,12.36],'Operario/a de 2ª':[1238.10,23.87,12.36],'Operario/a con necesidad de apoyo (servicios)':[1221.00,23.05,12.36]};
+const SALNOTE='Tabla salarial de centros especiales de empleo 2026, con efectos desde el 1 de enero de 2026. Está pendiente de publicación en el DOGV (fuente: UGT Serveis Públics PV, 23/07/26). Son importes brutos; los cálculos por hora son aproximados.';
+const eur=n=>{try{return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'})+' €'}catch(e){return n.toFixed(2).replace('.',',')+' €'}};
+
+/* ---------- Estado ---------- */
+let S={tipo:'cem',pto:'Operario/a',anos:5,meses:0};
+let FIRST=true;try{FIRST=!localStorage.getItem('miconvenio')}catch(e){FIRST=false}
+try{Object.assign(S,JSON.parse(localStorage.getItem('miconvenio')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('miconvenio',JSON.stringify(S))}catch(e){}};
+const tipo=()=>TIPOS.find(t=>t.id===S.tipo)||TIPOS[6];
+const puestos=()=>LISTS[tipo().g].flatMap(([,l])=>l);
+const pto=()=>puestos().find(p=>p.n===S.pto)||puestos()[0];
+
+/* ---------- Cita ---------- */
+const C=(n,l)=>`<button class="cite" data-a="${n}" data-l="${l||''}">Art. ${n}${l?' '+l:''}</button>`;
+const tg=(ok,a,b)=>`<span class="tag${ok?'':' no'}">${ok?a:b}</span>`;
+
+/* ---------- Cálculos ---------- */
+function calc(){
+ const t=tipo(),p=pto(),g=t.g,dir=!!p.d;
+ const mt=Math.max(0,(+S.anos||0)*12+(+S.meses||0)),an=mt/12,tri=Math.floor(mt/36),prox=36-mt%36;
+ const R={t,p,g,dir,mt,an,tri,prox,ing:S.ing||''};
+ // Jornada
+ if(g==='C')R.jor=['38 h/semana de promedio · 1.672 h/año',[115]];
+ else if(g==='D')R.jor=['37,5 h/semana de promedio · 1.612 h/año',[121]];
+ else if(g==='B')R.jor=dir?['25 h lectivas + 5 complementarias/semana, más las que fije la Conselleria de Educación. En periodos sin clases: 6 h diarias continuadas',[111]]:['37,5 h/semana máximo · 1.612 h/año. En periodos sin clases: 6 h diarias continuadas',[111]];
+ else if(!dir)R.jor=['37,5 h/semana de promedio · 1.612 h/año',[105]];
+ else R.jor={aat:['35 h/semana de promedio · 1.372 h/año',[105]],cdo:['37 h/semana de promedio · 1.548 h/año',[105]],res:['37,5 h/semana de promedio · 1.612 h/año',[105]],cdat:['25 h lectivas + 5 complementarias por semana',[105]],otr:['El convenio no fija una jornada específica para este tipo de centro: se aplica el calendario laboral pactado y, en lo no previsto, el Estatuto de los Trabajadores',[43,6]]}[t.id];
+ // Vacaciones
+ const V=[];let big='',bigs='';
+ const escolar=(t.id==='cdat'||g==='B')&&dir;
+ if(escolar){
+  const a1=g==='B'?112:106,a2=g==='B'?113:107;
+  V.push({t:'Vacaciones de verano',v:'Calendario escolar',d:'Empiezan una semana después del último día lectivo del alumnado y te reincorporas una semana antes de que vuelva, según el calendario escolar de la Conselleria de Educación.',c:C(a1)});
+  V.push({t:'Semana Santa y Navidad',v:'Como el alumnado',d:'Las mismas vacaciones que el calendario escolar fije cada año para el alumnado.',c:C(a2)});
+  big='Escolar';bigs='vacaciones según calendario escolar';
+ }else{
+  const mes=t.id==='aat'?'1 mes y 15 días':'1 mes';
+  const av=g==='A'?106:g==='B'?112:g==='C'?116:122;
+  V.push({t:'Vacaciones de verano',v:mes,d:`Retribuidas, preferentemente en verano.${t.id==='aat'?' En los centros ambulatorios de atención temprana son un mes y quince días para todo el personal.':''}`,c:C(av)});
+  if(g==='C'){V.push({t:'Días adicionales',v:'6 días laborables',d:'Además del mes, seis días laborables más repartidos a lo largo del año.',c:C(116)});big='1 mes + 6';bigs='días laborables de vacaciones'}
+  else{
+   const a2=g==='A'?107:g==='B'?113:123;
+   V.push({t:'Semana Santa y Navidad',v:'13 días laborables',d:t.id==='res'?'Trece días laborables de descanso, preferentemente en Semana Santa y Navidad. Si no es posible, en otros periodos fijados en el calendario laboral, respetando las 1.612 h anuales.':'Trece días laborables de descanso durante Semana Santa y Navidad, respetando el cómputo anual de horas.',c:C(a2)});
+   big=mes==='1 mes'?'1 mes + 13':'1,5 meses + 13';bigs='días laborables de descanso';
+  }
+ }
+ V.push({t:'Si coincide con una baja o un permiso',v:'Se recuperan',d:'Si la IT, el permiso por nacimiento, cuidado del menor, adopción, lactancia acumulada o riesgo en el embarazo coinciden con las vacaciones de verano, se disfrutan después, aunque pase el año natural.',c:C(47)+(g==='C'?C(118):'')});
+ V.push({t:'Descanso semanal',v:'48 h seguidas',d:'Sábado y domingo. Si el trabajo no lo permite, en otros días, intentando que al menos 24 h caigan en sábado o domingo.',c:C(44)});
+ V.push({t:'Calendario laboral',v:'Antes del 31 de enero',d:'Empresa y representación sindical pactan el calendario con vacaciones, festivos, descansos y recuperación de festivos trabajados.',c:C(43)+(g==='B'?C(110):'')});
+ V.push({t:'Condiciones más beneficiosas',v:'Se respetan',d:'Si ya tenías por pacto de empresa más vacaciones o mejor jornada antes de este convenio, las conservas como derecho «ad personam».',c:`<button class="cite" data-a="DA">Disp. adicional 1ª</button>`});
+ if(g==='C')V.push({t:'Finiquito',v:'Solo vacaciones de verano',d:'Para calcular la parte de vacaciones del finiquito solo se tiene en cuenta el periodo de verano.',c:C(18)});
+ else V.push({t:'Finiquito',v:'Solo vacaciones de verano',d:'Para calcular la parte de vacaciones del finiquito solo se tiene en cuenta el periodo de verano.',c:C(18)});
+ R.V=V;R.big=big;R.bigs=bigs;
+ const sc=g==='C'?SALC[p.n]:null;
+ if(sc){const[b,tr,fe]=sc,an_=tri*tr,mes=b+an_,anual=mes*14,h=anual/1672;R.sal={b,tr,fe,an_,mes,anual,h,dia:mes*12/365}}
+ // IT
+ if(g==='C')R.it={v:'75 %',d:'En los centros especiales de empleo cobras el 75 % de tu retribución total desde el primer día de baja.',c:C(118),k:'75 %',ks:'de tu sueldo en la baja, desde el día 1'};
+ else if(g==='B'&&p.prof)R.it={v:`${7+tri} meses al 100 %`,d:`Profesorado de colegio: complemento hasta el 100 % durante los 7 primeros meses y un mes más por cada trienio (tienes ${tri}), siempre que la Conselleria de Educación abone la diferencia.`,c:C(62),k:7+tri,ks:'meses de baja al 100 %'};
+ else R.it={v:`${3+tri} meses al 100 %`,d:`Complemento hasta el 100 % de tu retribución desde el primer día durante 3 meses, más un mes por cada trienio de antigüedad (tienes ${tri}). Lo mismo en enfermedad grave, operación, accidente de trabajo o enfermedad profesional.`,c:C(62),k:3+tri,ks:'meses de baja al 100 %'};
+ return R;
+}
+
+/* ---------- Pluses ---------- */
+function pluses(R){
+ const L=[
+ {t:'Antigüedad (trienios)',v:`${R.tri} ${R.tri===1?'trienio':'trienios'}`,d:`Cobras la cantidad por trienio que marque la tabla salarial de tu categoría, desde la nómina del mes en que vence. El próximo vence dentro de ${cu(R,(R.tri+1)*36)}.${(R.g==='A'||R.g==='D')&&antes2015(R)?' Durante 2014 se dejaron de generar trienios 12 meses (salvo en colegios y CEE), así que los que te vencieron entre 2014 y 2020 se retrasaron un año. Desde el 1-1-2021 se vuelve a contar desde tu fecha de entrada, como hace esta app, pero sin pagar con efecto retroactivo lo que se dejó de cobrar.':''}`,c:C(28)},
+ {t:'Pagas extraordinarias',v:'2 pagas',d:'Cada una igual a una mensualidad de salario base más antigüedad. Se pagan antes del 1 de julio y del 23 de diciembre. Se pueden prorratear en 12 meses si hay acuerdo.',c:C(29)},
+ {t:'Nocturnidad',v:'+25 %',d:'Las horas entre las 22:00 y las 6:00 se pagan con un 25 % más sobre el salario ordinario.',c:C(34)+C(45)},
+ {t:'Plus de festividad',v:'Por cada 8 h',d:'Por trabajar en domingo o festivo cobras el plus de la tabla salarial (por módulo de 8 h; por hora, el importe entre 8) y además recuperas el descanso.',c:C(35)},
+ {t:'Festivos especiales',v:'+60 % del plus',d:'1 de enero, 25 de diciembre, y el 24 y el 31 de diciembre desde las 20:00: el plus de festividad sube un 60 % más.',c:C(35)},
+ {t:'Plus de disponibilidad',v:'25 % salario diario',d:'Por cada jornada que la empresa te pida estar localizable. Debes poder llegar en menos de 2 h; desde que llegas es trabajo efectivo. Es voluntario y revocable por ambas partes.',c:C(36)},
+ {t:'Horas extraordinarias',v:'+75 % mínimo',d:`Se pagan al menos un 75 % más que la hora ordinaria, o se compensan con días de permiso si hay acuerdo.${R.g==='C'?' Las personas trabajadoras con discapacidad de un CEE no pueden hacer horas extra.':''}`,c:C(37)},
+ {t:'Vigilancia de transporte',v:'117,04 € / 171,68 €',d:'Si viajas en el mismo vehículo que las personas usuarias y te encargan vigilarlas fuera de tu jornada: 117,04 € con 1 h diaria, 171,68 € con 2 h. Es voluntario. Si es dentro de tu jornada no se cobra.',c:C(32)},
+ {t:'Vigilancia de comedor',v:'70,21 € / 132,68 €',d:'Gratificación mensual por vigilar el comedor fuera de tu jornada: 70,21 € con 1 h diaria, 132,68 € con 2 h.',c:C(32)},
+ {t:'Dar de comer',v:'117,04 € / 171,68 €',d:'Gratificación mensual: 117,04 € por 1 h diaria, 171,68 € por 2 h. Si lo haces dentro de tu jornada no se cobra, pero comes gratis.',c:C(32)},
+ {t:'Plus de transporte',v:'0,30 €/km',d:'Si el centro está a más de 2 km del casco urbano, la empresa pone transporte, te paga el billete de transporte público o, en último caso, 0,30 € por km. Las mejoras de transporte que ya cobrabas se mantienen y suben como el salario.',c:C(31)},
+ {t:'Uso de vehículo propio',v:'0,30 €/km',d:'Si te piden un servicio voluntario con tu coche.',c:C(33)},
+ {t:'Dietas',v:'17 € / 36,42 €',d:'Media dieta 17 €, dieta completa 36,42 €. El alojamiento se paga con factura o directamente por la empresa.',c:C(39)},
+ {t:'Manutención',v:'Máx. 50 % del menú',d:'Si usas el comedor o alojamiento de la empresa por acuerdo, pagas como mucho la mitad del coste del menú.',c:C(38)},
+ {t:'Complementos por cargo',v:'En 14 pagas',d:'Si te encargan un cargo funcional, cobras el complemento de la tabla mientras lo ejerzas.',c:C(30)},
+ {t:'Funciones superiores',v:'Cobras la superior',d:'Si haces funciones de un puesto mejor pagado cobras esa retribución; si pasa de 6 meses en un año, tienes derecho a ese puesto (si tienes la titulación y no es una sustitución).',c:C(23)}];
+ if(R.sal){const S_=R.sal;L[0].v=`${R.tri} × ${eur(S_.tr)}`;L[2].v=`+25 % ≈ ${eur(S_.h*.25)}/h`;L[3].v=`${eur(S_.fe)} / 8 h`;L[4].v=eur(S_.fe*1.6)+' / 8 h';L[5].v=`≈ ${eur(S_.dia*.25)}/día`;L[6].v=`≥ ${eur(S_.h*1.75)}/h`}
+ if(R.p.smi)L.push({t:'Subida del SMI',v:'Como mínimo igual',d:'Si sube el salario mínimo, tu salario sube como mínimo en el mismo porcentaje.',c:C(120)});
+ return L;
+}
+const pd8=s=>{const[y,m,d]=String(s).split('-').map(Number);return y&&m&&d?{y,m,d}:null};
+const fdate=(ing,m)=>{const a=pd8(ing);if(!a)return'';const dt=new Date(a.y,a.m-1+m,1);const last=new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate();dt.setDate(Math.min(a.d,last));return dt.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})};
+// Tiempo que falta hasta cumplir m meses de antigüedad. Con fecha de entrada se cuenta al día.
+const ddate=(ing,m)=>{const a=pd8(ing);const dt=new Date(a.y,a.m-1+m,1);dt.setDate(Math.min(a.d,new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate()));return dt};
+const antes2015=R=>{if(R.ing)return R.ing<'2015-01-01';const n=new Date();return R.mt>(n.getFullYear()-2015)*12+n.getMonth()};
+function falta(R,m){
+ if(!R.ing)return fmtM(Math.max(0,m-R.mt));
+ const t=ddate(R.ing,m),n=new Date();n.setHours(0,0,0,0);
+ if(t<=n)return 'hoy';
+ let mm=(t.getFullYear()-n.getFullYear())*12+(t.getMonth()-n.getMonth());if(t.getDate()<n.getDate())mm--;
+ const base=new Date(n.getFullYear(),n.getMonth()+mm,1);base.setDate(Math.min(n.getDate(),new Date(base.getFullYear(),base.getMonth()+1,0).getDate()));
+ const d=Math.round((t-base)/864e5),y=Math.floor(mm/12),r=mm%12;
+ const L=[y?`${y} ${y===1?'año':'años'}`:'',r?`${r} ${r===1?'mes':'meses'}`:'',d?`${d} ${d===1?'día':'días'}`:''].filter(Boolean);
+ return L.length>1?L.slice(0,-1).join(', ')+' y '+L.at(-1):L[0];
+}
+const cu=(R,m)=>{const f=falta(R,m);return f==='hoy'?'hoy':f+(R.ing?` (el ${fdate(R.ing,m)})`:'')};
+function fromIng(ing){const a=pd8(ing);if(!a)return null;const n=new Date();let m=(n.getFullYear()-a.y)*12+(n.getMonth()+1-a.m);if(n.getDate()<a.d)m--;return Math.max(0,m)}
+const fmtM=m=>{const a=Math.floor(m/12),r=m%12;return [a?`${a} ${a===1?'año':'años'}`:'',r?`${r} ${r===1?'mes':'meses'}`:''].filter(Boolean).join(' y ')||'0 meses'};
+
+/* ---------- Permisos ---------- */
+function permisos(R){
+ const L=[
+ {k:'boda',t:'Matrimonio o pareja de hecho registrada',v:'15 días',d:'Quince días por tu boda o por inscribir la unión de hecho en el registro de la Comunitat Valenciana.',c:C(49,'a)')},
+ {k:'hosp',t:'Hospitalización, enfermedad grave, operación o fallecimiento de familiar',v:'3 / 5 / 7 días',d:'Hasta 3 días laborables para parientes hasta 2º grado (y 3º si están a tu cargo, y convivientes aunque no estén registrados). 5 días si tienes que salir de la provincia y 7 si es fuera de la UE. Salvo en fallecimiento, no tienen que ser seguidos mientras dure la causa.',c:C(49,'b)')},
+ {k:'hdom',t:'Hospitalización domiciliaria de un hijo/a',v:'Hasta 3 días',d:'Mientras dure la hospitalización domiciliaria prescrita por el médico, con un máximo de tres días.',c:C(49,'b)')},
+ {k:'med',t:'Médico',v:'Tiempo necesario',d:'Para ir tú o acompañar a hijos menores o a familiares de primer grado que no puedan valerse solos, al médico de cabecera o especialista, si no puedes ir fuera del horario.',c:C(49,'c)')},
+ {k:'mud',t:'Mudanza',v:'1 / 2 días',d:'Un día si te mudas en la misma localidad y dos si es a otra.',c:C(49,'d)')},
+ {k:'bfam',t:'Boda de un familiar',v:'1 / 2 / 3 días',d:'Un día por la boda de familiares hasta 2º grado; dos si está a más de 200 km; tres si es fuera de la UE.',c:C(49,'e)')},
+ {k:'deber',t:'Deber inexcusable público o personal',v:'Tiempo necesario',d:'Incluye atender a familiares a tu cargo cuando haya responsabilidades civiles o penales.',c:C(49,'f)')},
+ {k:'sini',t:'Siniestro en tu vivienda',v:'Tiempo indispensable',d:'Por daños de robo, siniestro o catástrofe en tu vivienda habitual.',c:C(49,'g)')},
+ {k:'exam',t:'Exámenes oficiales',v:'Tiempo necesario',d:'El tiempo del examen y el del desplazamiento.',c:C(49,'i)')+C(67)},
+ {k:'parto',t:'Preparación al parto',v:'1 h, 3 días/semana',d:'Desde el sexto mes, una hora al día tres veces por semana si coincide con tu horario.',c:C(49,'j)')},
+ {k:'repo',t:'Reposo médico sin baja',v:'Lo prescrito',d:'Para guardar el reposo que indique el médico cuando no llega a ser una IT.',c:C(49,'k)')},
+ {k:'sind',t:'Funciones sindicales',v:'Según ley y convenio',d:'Con aviso de 24 h y justificación.',c:C(49,'h)')+C(89)}];
+ if(R.g==='C')L.unshift({k:'ap',t:'Asuntos propios',v:'3 días',d:'En los centros especiales de empleo tienes tres días de asuntos propios además de los permisos del artículo 49.',c:C(117)});
+ L.push(
+ {k:'sinsueldo',t:'Permiso sin sueldo',v:'Hasta 4 meses/año',d:'Te lo tienen que conceder si avisas con 15 días (sin plazo en caso de grave necesidad). No vale para días sueltos de puente; si es para alargar vacaciones, mínimo 7 días naturales.',c:C(50)},
+ {k:'nac',t:'Nacimiento',v:'16 semanas',d:'Para cada progenitor, intransferibles. Las 6 primeras tras el parto obligatorias y a jornada completa; el resto por semanas antes de que el bebé cumpla 12 meses, avisando con 15 días. +2 semanas por cada hijo a partir del segundo en parto múltiple. Si el bebé está hospitalizado más de 7 días se amplía hasta 13 semanas.',c:C(56)},
+ {k:'lac',t:'Lactancia',v:'1 h/día',d:`Hasta que el bebé cumpla 9 meses: una hora de ausencia (divisible en dos), o media hora de reducción, o acumularla en jornadas completas tras el permiso por nacimiento.${R.p.prof?' Para el profesorado de colegios la acumulación es de un mes.':''} Se puede alargar hasta los 12 meses con reducción de sueldo.`,c:C(57)},
+ {k:'adop',t:'Adopción o acogimiento',v:'16 semanas',d:'Para menores de hasta 6 años (o mayores con discapacidad o dificultades de inserción). Más el tiempo necesario para las gestiones obligatorias.',c:C(58)},
+ {k:'disc',t:'Hijo/a con discapacidad o prematuro',v:'+2 semanas · 1 h/día',d:'Una semana más para cada progenitor si hay discapacidad. Si el bebé es prematuro u hospitalizado: una hora de ausencia diaria y reducción de hasta dos horas con reducción de sueldo.',c:C(59)},
+ {k:'red',t:'Reducción de jornada por cuidado',v:'Proporcional',d:'Por cuidar a un menor de 12 años, a una persona con discapacidad o a un familiar hasta 2º grado que no pueda valerse. Tú eliges el horario dentro de tu jornada; se puede acumular en jornadas completas si hay acuerdo.',c:C(60)},
+ {k:'cancer',t:'Hijo/a con cáncer o enfermedad grave',v:'Reducción ≥ 50 %',d:'Durante la hospitalización y el tratamiento, hasta los 18 años, con la prestación de la Seguridad Social.',c:C(61)},
+ {k:'pif',t:'Permiso individual de formación',v:'Hasta 200 h/año',d:'Para estudios con titulación oficial presenciales.',c:C(71)+(R.g==='C'?C(119):'')},
+ {k:'asam',t:'Asambleas en negociación del convenio',v:'15 h/año',d:'En horario laboral, manteniendo servicios mínimos.',c:C(85)},
+ {k:'vg',t:'Víctimas de violencia de género',v:'Reducción, traslado, suspensión',d:'Derecho a reducir o reordenar tu jornada, cambiar de centro, suspender el contrato con reserva de puesto o extinguirlo.',c:C(103)});
+ // Excedencias según antigüedad
+ L.push(
+ {k:'exv',t:'Excedencia voluntaria'+tg(R.an>=1,'Ya puedes','Aún no'),v:'6 meses – 5 años',d:R.an>=1?'Con al menos 1 año de antigüedad. Mínimo 6 meses con reserva de puesto; hasta 3 años con reserva los 2 primeros; prorrogable hasta 5 sin reserva. Pídela por escrito con un mes de antelación. No cuenta antigüedad (salvo becas o estudios de menos de 3 años).':`Necesitas 1 año de antigüedad: te faltan ${cu(R,12)}.`,c:C(54)},
+ {k:'ex5',t:'Excedencia de 1 año con reserva'+tg(R.an>=5,'Ya puedes','Aún no'),v:'1 año',d:R.an>=5?'Tras 5 años de trabajo activo en la empresa: un año con reserva de puesto, sin contar antigüedad.':`Requiere 5 años de servicio activo: te faltan ${cu(R,60)}.`,c:C(52,'d)')},
+ {k:'exf',t:'Excedencia por cuidado de familiar o de hijo/a',v:'Hasta 5 años (hijo)',d:'Para atender a un familiar grave hasta 2º grado (cuenta antigüedad los 2 primeros años) o por nacimiento, adopción o acogimiento (hasta 5 años, cuenta antigüedad los 2 primeros). Se puede fraccionar.',c:C(52,'c)')+C(52,'e)')});
+ return L;
+}
+
+/* ---------- Salario (solo CEE, tabla 2026) ---------- */
+function salario(R){const S_=R.sal;return[
+ {t:'Salario base',v:eur(S_.b)+'/mes',d:'Según la tabla salarial de tu puesto.',c:C(22)+C(26)},
+ {t:'Antigüedad',v:eur(S_.an_)+'/mes',d:`${R.tri} ${R.tri===1?'trienio':'trienios'} × ${eur(S_.tr)}. El próximo trienio (+${eur(S_.tr)}/mes) vence dentro de ${cu(R,(R.tri+1)*36)}.`,c:C(28)},
+ {t:'Total mensual',v:eur(S_.mes),d:'Salario base más antigüedad, sin pluses. Bruto, antes de IRPF y Seguridad Social.',c:C(22)},
+ {t:'Pagas extraordinarias',v:'2 × '+eur(S_.mes),d:'Salario base más antigüedad, antes del 1 de julio y del 23 de diciembre.',c:C(29)},
+ {t:'Bruto anual (14 pagas)',v:eur(S_.anual),d:'Sin contar pluses ni horas extra.',c:C(29)},
+ {t:'Plus de festividad',v:eur(S_.fe)+' / 8 h',d:`${eur(S_.fe/8)} por cada hora en domingo o festivo, y además recuperas el descanso. En festivos especiales (1 ene, 25 dic, y 24 y 31 dic desde las 20:00): ${eur(S_.fe*1.6)} por 8 h.`,c:C(35)},
+ {t:'Hora ordinaria (aprox.)',v:eur(S_.h)+'/h',d:`Bruto anual entre las 1.672 h de jornada anual. Con esto: nocturnidad ≈ +${eur(S_.h*.25)}/h, hora extra mínima ≈ ${eur(S_.h*1.75)}, disponibilidad ≈ ${eur(S_.dia*.25)} por jornada.`,c:C(115)+C(34)+C(37)+C(36)}]}
+
+/* ---------- Resumen ---------- */
+function resumen(R){
+ const L=[
+ {t:'Tu jornada',v:'',d:R.jor[0],c:R.jor[1].map(n=>C(n)).join('')},
+ {t:'Baja por enfermedad (IT)',v:R.it.v,d:R.it.d,c:R.it.c},
+ {t:'Trienios',v:`${R.tri}`,d:`Llevas ${fmtM(R.mt)} en la empresa. Próximo trienio dentro de ${cu(R,(R.tri+1)*36)}. Cuenta desde tu fecha de entrada; no cuentan la excedencia voluntaria ni la de 1 año con reserva (sí los 2 primeros años de excedencia por cuidado de familiar o de hijo). Si fuiste temporal o eres fijo/a discontinuo/a, cuenta todo el tiempo desde que entraste.`,c:C(28)+C(54)+C(52)+C(8)+C(10)},
+ {t:'Periodo de prueba',v:`${R.p.pr} ${R.p.pr===1?'mes':'meses'}`,d:'Para tu grupo profesional. No se aplica si ya hiciste esas funciones antes en la empresa.',c:C(12)}];
+ if(R.p.up){const[to,y]=R.p.up,f=y*12-R.mt;L.push({t:'Ascenso por antigüedad'+tg(f<=0,'Te corresponde','En camino'),v:`${y} años`,d:f<=0?`Con ${y} años en el puesto te corresponde pasar a ${to}.`:`Pasas a ${to} a los ${y} años en el puesto: te faltan ${fmtM(f)}.`,c:`<button class="cite" data-a="AI">Anexo I</button>`})}
+ const pj=R.an>=15;let pd=pj?'Al jubilarte cobras 3 mensualidades (la tercera, en centros concertados con Igualdad, si la Conselleria aporta los fondos).':`Necesitas 15 años de antigüedad al jubilarte: te faltan ${cu(R,180)}.`;
+ if(R.g==='B'){const q=Math.max(0,Math.floor((R.an-15)/5));pd+=` En colegios, además, una mensualidad más por cada quinquenio que pase de 15 años${pj?` (ahora serían ${q})`:''}; en pago delegado puede cambiarse por una paga única a los 25 años (una mensualidad por quinquenio).`}
+ L.push({t:'Premio de jubilación'+tg(pj,'Ya cumples','Aún no'),v:pj?'3 mensualidades':'15 años',d:pd,c:C(41)+(R.g==='B'?C(114):'')});
+ if(R.dir)L.push({t:'Mayores de 55 años',v:'',d:'Si trabajas en atención directa y tienes más de 55 años, la empresa intentará reducir tus horas de atención directa. Puedes pedir la jubilación parcial con contrato de relevo.',c:C(11)});
+ L.push({t:'Preaviso si te vas',v:'15 días',d:'Por escrito. Si no avisas, pueden descontarte un día de salario por cada día de retraso (salvo si accedes a la función pública).',c:C(15)+C(16)});
+ return L;
+}
+
+/* ---------- Contacto UGT ---------- */
+const TELS=[['Samuel','653 561 990'],['Isabel','675 251 614'],['José Luis','675 251 599']];
+const contacto=()=>`<div class="card"><h2>¿Dudas? Contacta con UGT</h2><p style="margin:0;color:var(--mu);font-size:15px">UGT Serveis Públics PV · Equip de Discapacitat. Igualdad, derechos y compromiso con las personas y sus capacidades.</p><div>${TELS.map(([n,t])=>`<a class="tel" href="tel:+34${t.replace(/ /g,'')}"><b>${n}</b><span>${t}</span></a>`).join('')}</div></div>`;
+const contactoTxt=()=>`<p>Si quieres hablar con alguien, el Equip de Discapacitat de UGT Serveis Públics PV te atiende:</p><ul>${TELS.map(([n,t])=>`<li><b>${n}:</b> <a href="tel:+34${t.replace(/ /g,'')}">${t}</a></li>`).join('')}</ul>`;
+
+/* ---------- Render ---------- */
+const IC=(n,c='')=>`<svg class="ic${c?' '+c:''}"><use href="#i-${n}"/></svg>`;
+const ICONS=[
+ [/vacacion|verano|semana santa|adicionales/,'sun','y'],[/descanso semanal|calendario/,'cal',''],[/coincide/,'plus','r'],[/beneficiosas/,'shield','g'],[/finiquito|preaviso/,'doc','o'],
+ [/^tu jornada/,'clock',''],[/baja|it\)/,'plus','r'],[/trienio|antiguedad|ascenso/,'trend','g'],[/prueba/,'doc','o'],[/jubilacion|premio/,'gift','p'],[/55 anos/,'user','t'],
+ [/salario base|total|bruto|hora ordinaria|subida|superiores/,'euro','g'],[/paga/,'gift','g'],[/nocturn/,'moon','p'],[/festiv/,'star','y'],[/disponib/,'phone','t'],[/horas extra/,'clock','o'],
+ [/transporte|vehiculo/,'car','t'],[/comedor|comer|manutencion|dieta/,'food','o'],[/cargo/,'bag',''],
+ [/matrimonio|boda/,'heart','r'],[/hospital|fallec|enfermedad grave/,'plus','r'],[/medico|reposo/,'plus','r'],[/mudanza|siniestro|vivienda/,'house','o'],[/deber|examen|formacion|sindical|asamblea/,'doc',''],
+ [/sin sueldo|excedencia/,'pause','t'],[/parto|nacimiento|lactancia|adopcion|hijo|prematuro|cuidado/,'baby','p'],[/asuntos propios/,'star','y'],[/violencia/,'shield','r']];
+function icoFor(t){const s=norm(t.replace(/<[^>]+>/g,''));for(const[re,i,c]of ICONS)if(re.test(s))return[i,c];return['doc','']}
+const row=x=>{const[i,c]=icoFor(x.t);return `<details class="row"><summary><span class="ri ${c?'c-'+c:''}">${IC(i)}</span><span class="rt">${x.t}</span><span class="rv">${x.v||''}</span>${IC('chev','chev')}</summary><div class="rd"><p>${x.d}</p><div class="cs">${x.c}</div></div></details>`};
+const list=L=>`<div class="list">${L.map(row).join('')}</div>`;
+const tile=(href,ic,col,lab,big,sub,extra='',cls='')=>`<a class="tile ${cls}" href="${href}"><span class="ri ${col?'c-'+col:''}">${IC(ic)}</span><span>${lab}</span><b>${esc(big)}</b><em>${sub}</em>${extra}</a>`;
+const PCAT={boda:'fam',hosp:'fam',bfam:'fam',deber:'fam',hdom:'hij',parto:'hij',nac:'hij',lac:'hij',adop:'hij',disc:'hij',red:'hij',cancer:'hij',med:'sal',repo:'sal',mud:'casa',sini:'casa',exam:'otr',sind:'otr',ap:'otr',sinsueldo:'otr',pif:'otr',asam:'otr',vg:'otr',exv:'exc',ex5:'exc',exf:'exc'};
+const PF=[['todos','Todos'],['fam','Familia'],['hij','Hijos'],['sal','Salud'],['casa','Casa'],['exc','Excedencias'],['otr','Otros']];
+let pf='todos';
+const shortJor=()=>{const m=R.jor[0].match(/^[\d,]+ h(?: lectivas)?(?:\/semana)?/);return m?m[0].replace('/semana','/sem'):'Según calendario'};
+let R;
+function render(){
+ R=calc();
+ const ant=fmtM(R.mt);
+ $('#hero').innerHTML=`<div><small>Tu perfil</small><h2>${esc(R.p.n)}</h2><p>${esc(R.t.n)}</p></div>
+  <div class="chipr"><span class="hc">${IC('trend')}${ant} en la empresa</span>${R.ing?`<span class="hc">${IC('cal')}Desde el ${esc(fdate(R.ing,0))}</span>`:''}</div>
+  <button class="hb" data-ps>${IC('edit')}Cambiar mis datos</button>`;
+ const pr=Math.round((36-R.prox)/36*100);
+ $('#tiles').innerHTML=
+  tile('#vacaciones','sun','','Vacaciones',R.big,esc(R.bigs),'','y')+
+  (R.sal?tile('#dinero','euro','g','Sueldo al mes',eur(R.sal.mes).replace(',00',''),'base + antigüedad, bruto'):tile('#inicio','clock','','Jornada',shortJor(),'de promedio'))+
+  tile('#dinero','trend','g','Trienios',String(R.tri),`próximo en ${falta(R,(R.tri+1)*36)}`,`<div class="bar" aria-hidden="true"><i style="width:${pr}%"></i></div>`)+
+  tile('#inicio','plus','r','Si estás de baja',String(R.it.k),esc(R.it.ks));
+ const fi=resumen(R);fi.forEach(x=>{if(x.t==='Tu jornada')x.v=shortJor()});
+ $('#ficha').innerHTML=list(fi);
+ $('#tels').innerHTML=TELS.map(([n,t])=>`<a class="trow" href="tel:+34${t.replace(/ /g,'')}"><span class="ri c-g">${IC('phone')}</span><b>${n}</b><span>${t}</span></a>`).join('');
+ // Vacaciones
+ $('#v-vacaciones').innerHTML=`<p class="lead">${esc(R.p.n)} · ${esc(R.t.n)}</p>
+  <div class="big y"><small>Te corresponden</small><b>${esc(R.big)}</b><span>${esc(R.bigs)}</span></div>
+  <div class="sect"><h3>Detalle</h3></div>${list(R.V)}`;
+ // Dinero
+ let dn=`<p class="lead">Sueldo, pagas, pluses y complementos.</p>`;
+ if(R.sal){const S_=R.sal,pb=S_.b/S_.mes*100;
+  dn+=`<div class="big w"><small>Cobras al mes (bruto)</small><b>${eur(S_.mes)}</b><span>${eur(S_.anual)} al año en 14 pagas</span>
+   <div class="stack" aria-hidden="true"><i style="width:${pb}%;background:var(--nv2)"></i><i style="width:${100-pb}%;background:var(--yl)"></i></div>
+   <div class="leg"><span><i style="background:var(--nv2)"></i>Base ${eur(S_.b)}</span><span><i style="background:var(--yl)"></i>Antigüedad ${eur(S_.an_)}</span></div></div>
+   <div class="sect"><h3>Tu sueldo</h3></div>${list(salario(R))}<div class="note">${SALNOTE}</div>`;
+ }else dn+=`<div class="note" style="margin-top:0">${R.g==='C'?'Tu puesto no figura en la tabla salarial de centros especiales de empleo 2026.':'Para tu tipo de centro aún no están cargadas las tablas salariales (Anexo II, art. 26): aquí ves las reglas y las cantidades fijas del texto.'}</div>`;
+ dn+=`<div class="sect"><h3>Pluses y complementos</h3></div>${list(pluses(R))}`;
+ $('#v-dinero').innerHTML=dn;
+ renderPerm();
+}
+function renderPerm(){
+ const P_=permisos(R),have=new Set(P_.map(x=>PCAT[x.k]));
+ $('#pchips').innerHTML=PF.filter(([k])=>k==='todos'||have.has(k)).map(([k,n])=>`<button data-pf="${k}" class="${k===pf?'on':''}">${n}</button>`).join('');
+ $('#plist').innerHTML=list(P_.filter(x=>pf==='todos'||PCAT[x.k]===pf));
+}
+$('#pchips').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(b){pf=b.dataset.pf;renderPerm()}});
+function fillTipo(){$('#tipo').innerHTML=TIPOS.map(t=>`<option value="${t.id}"${t.id===S.tipo?' selected':''}>${esc(t.n)}</option>`).join('')}
+function fillPto(){
+ if(!puestos().some(p=>p.n===S.pto))S.pto=puestos()[0].n;
+ $('#pto').innerHTML=LISTS[tipo().g].map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(p=>`<option${p.n===S.pto?' selected':''}>${esc(p.n)}</option>`).join('')}</optgroup>`).join('');
+}
+$('#tipo').addEventListener('change',e=>{S.tipo=e.target.value;fillPto();save();render()});
+$('#pto').addEventListener('change',e=>{S.pto=e.target.value;save();render()});
+const syncIng=()=>{const m=fromIng(S.ing);if(m===null)return;S.anos=Math.floor(m/12);S.meses=m%12;$('#anos').value=S.anos;$('#meses').value=S.meses};
+const ingEl=$('#ing');ingEl.max=(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date());
+ingEl.value=S.ing||'';syncIng();
+ingEl.addEventListener('change',()=>{S.ing=pd8(ingEl.value)&&ingEl.value<=ingEl.max?ingEl.value:'';if(!S.ing)ingEl.value='';syncIng();save();render()});
+['anos','meses'].forEach(k=>{const el=$('#'+k);el.value=S[k];el.addEventListener('input',()=>{let v=Math.max(0,Math.min(k==='anos'?50:11,parseInt(el.value)||0));S[k]=v;S.ing='';ingEl.value='';save();render()})});
+/* Hoja de perfil */
+const openPS=(first)=>{$('#pst').textContent=first?'¡Bienvenido/a!':'Tus datos';$('#psp').textContent=first?'Dinos dónde trabajas, tu puesto y cuándo entraste. Con eso te calculamos vacaciones, sueldo y permisos. Se guarda solo en tu móvil.':'Con esto calculamos tus vacaciones, sueldo y permisos.';$('#ps').classList.add('on')};
+const closePS=()=>{$('#ps').classList.remove('on');save()};
+document.addEventListener('click',e=>{if(e.target.closest('#pbtn,[data-ps]'))openPS(false);if(e.target.id==='ps'||e.target.closest('#psx,#psok'))closePS()});
+
+/* ---------- Modal de artículo ---------- */
+function openArt(a,l){
+ let art,title;
+ if(a==='DA'){art=ARTS.find(x=>x.t==='DISPOSICIONES ADICIONALES');title='Disposiciones adicionales'}
+ else if(a==='AI'){art=ARTS.find(x=>x.t==='ANEXO I');title='Anexo I · Clasificación profesional'}
+ else{art=BYN[a];title=`Artículo ${a}. ${art?art.t:''}`}
+ if(!art)return;
+ let hit=-1;if(l){hit=art.p.findIndex(p=>p.startsWith(l))}
+ $('#md').innerHTML=`<div class="grab"></div><div class="hd"><h2 id="mt">${esc(title)}</h2><button class="x" id="mx" aria-label="Cerrar">×</button></div>${art.p.map((p,i)=>`<p class="${i===hit?'hl':''}" ${i===hit?'id="hit"':''}>${esc(p)}</p>`).join('')}`;
+ $('#ov').classList.add('on');$('#mx').focus();
+ const h=document.getElementById('hit');if(h)setTimeout(()=>h.scrollIntoView({block:'center'}),30);
+}
+const closeArt=()=>$('#ov').classList.remove('on');
+document.addEventListener('click',e=>{const b=e.target.closest('.cite');if(b){openArt(b.dataset.a==='DA'||b.dataset.a==='AI'?b.dataset.a:+b.dataset.a,b.dataset.l)}if(e.target.id==='mx'||e.target.id==='ov')closeArt()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeArt();$('#ps').classList.remove('on')}});
+
+/* ---------- Texto completo ---------- */
+function renderArts(q){
+ const nq=norm(q.trim());
+ const list=ARTS.filter(a=>!nq||norm(a.t+' '+a.p.join(' ')).includes(nq)).slice(0,140);
+ const hl=s=>{let h=esc(s);if(!nq)return h;const i=norm(h).indexOf(nq);return i<0?h:h.slice(0,i)+'<mark>'+h.slice(i,i+nq.length)+'</mark>'+h.slice(i+nq.length)};
+ $('#arts').innerHTML=list.length?list.map(a=>`<details class="ar"${nq&&list.length<6?' open':''}><summary><b>${a.n?'Art. '+a.n:''}</b><span>${esc(a.t)}</span></summary><div class="tx">${a.p.map(p=>`<p>${nq?hl(p):esc(p)}</p>`).join('')}</div></details>`).join(''):'<p style="color:var(--mu)">No hay artículos con ese texto.</p>';
+}
+$('#srch').addEventListener('input',e=>{renderArts(e.target.value);semSearch(e.target.value)});
+
+/* ---------- Chatbot ---------- */
+const STOP=new Set('el la los las un una unos unas de del al a en y o que por para con sin se me mi mis tu tus su sus es son lo le les como cuanto cuantos cuanta cuantas cuando donde quien tengo tiene tienen hay puedo puede si no mas muy ya este esta estos estas ese esa eso yo te nos dias dia hacer cual cuales sobre mucho poco hasta desde convenio articulo derecho tener pasa quiero saber'.split(' '));
+const words=s=>norm(s).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
+const toks=s=>words(s).filter(w=>w.length>2&&!STOP.has(w));
+const IDX=ARTS.map(a=>{const tt=toks(a.t),bt=toks(a.p.join(' '));const tf={};bt.forEach(w=>tf[w]=(tf[w]||0)+1);tt.forEach(w=>tf[w]=(tf[w]||0)+4);return{a,tf,len:bt.length}});
+const DF={};IDX.forEach(d=>Object.keys(d.tf).forEach(w=>DF[w]=(DF[w]||0)+1));
+function search(qs){
+ if(!qs.length)return[];
+ return IDX.map(d=>{let s=0;qs.forEach(w=>{let tf=d.tf[w]||0;if(!tf&&w.length>4){const st=w.slice(0,Math.max(4,w.length-2));for(const k in d.tf)if(k.startsWith(st))tf+=d.tf[k]*.7}if(tf)s+=Math.log(1+IDX.length/(DF[w]||1))*tf/(tf+1.2*(.25+.75*d.len/400))});return{d,s}}).filter(x=>x.s>0).sort((x,y)=>y.s-x.s).filter((x,i,arr)=>x.s>=arr[0].s*.5).slice(0,3);
+}
+
+/* Corrector de faltas: palabras que el bot conoce + todo el vocabulario del convenio */
+const VOC=new Set(('vacaciones vacacion verano agosto semana santa navidad pascua asuntos propios moscosos jornada horario horas trienio trienios antiguedad baja bajas incapacidad enfermedad enfermo enferma accidente '+
+'nocturnidad noche nocturno festivo festivos festividad domingo domingos fiesta nochebuena nochevieja disponibilidad localizable guardia reten extra extras comedor comida transporte autobus furgoneta ruta kilometro kilometros coche vehiculo gasolina dieta dietas alojamiento viaje paga pagas plus pluses complemento '+
+'boda casarme caso matrimonio pareja fallecimiento fallecido fallece muerto murio muerte entierro funeral tanatorio hospital hospitalizado hospitalizada ingresado ingresada ingreso operacion operado operada opera quirofano grave medico medica consulta especialista cita urgencias analisis '+
+'mudanza mudarme mudo piso casa domicilio examen examenes oposicion oposiciones sueldo salario nomina cobro cobrar pagan gano excedencia excedencias nacimiento paternidad maternidad bebe parto embarazo embarazada lactancia adopcion acogimiento reduccion reducir cuidar cuidado '+
+'jubilacion jubilarme jubilar prueba preaviso dimitir dimision irme finiquito ascenso ascender promocion categoria violencia maltrato formacion curso cursos descanso sabado ugt sindicato telefono contacto delegado delegada ropa uniforme '+
+'despido despedir despiden echar echan sancion sanciones falta faltas amonestacion contrato temporal indefinido fijo interino acoso agresion agresiones vacante anticipo adelanto seguro reconocimiento riesgo funciones superior inferior subrogacion calendario turno turnos permiso permisos librar libre ausentarme faltar '+
+'padre madre padres hijo hija hijos suegro suegra suegros yerno nuera marido mujer esposo esposa conyuge novio novia abuelo abuela abuelos nieto nieta nietos hermano hermana hermanos cuñado cuñada cuñados tio tia tios sobrino sobrina sobrinos bisabuelo bisabuela bisnieto bisnieta primo prima primos '+
+'provincia extranjero pais lejos fuera localidad pueblo ciudad dentista velatorio revision adoptar acoger pecho tarde puntualidad insulto pegan plaza empresa trabajo trabajar mañana tengo necesito quiero').split(' ').map(norm));
+Object.keys(DF).forEach(w=>VOC.add(w));
+const ph=w=>w.replace(/ch/g,'X').replace(/h/g,'').replace(/v/g,'b').replace(/c([ei])/g,'s$1').replace(/z/g,'s').replace(/x/g,'s').replace(/qu/g,'k').replace(/c/g,'k').replace(/ll/g,'y').replace(/g([ei])/g,'j$1').replace(/(.)\1+/g,'$1');
+const PH={};VOC.forEach(w=>{const k=ph(w);if(!PH[k]||w.length<PH[k].length)PH[k]=w});
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];let mn=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));mn=Math.min(mn,c[j])}if(mn>max)return max+1;p=c}return p[b.length]}
+const VARR=[...VOC];
+function fix(w){
+ if(w.length<5||VOC.has(w)||STOP.has(w)||/^\d+$/.test(w))return w;
+ const k=ph(w);if(PH[k])return PH[k];
+ const max=w.length>=7?2:1;let best=null,bd=max+1;
+ for(const v of VARR){if(v.length<4)continue;const d=lev(w,v,max);if(d<bd||(d===bd&&(DF[v]||0)>(DF[best]||0))){bd=d;best=v}}
+ return bd<=max?best:w;
+}
+
+/* Parentesco y distancia */
+const KIN=[[/\b(padre|madre|padres|hij[oa]s?|suegr[oa]s?|yerno|nuera)\b/,1],[/\b(abuel[oa]s?|niet[oa]s?|herman[oa]s?|cunad[oa]s?)\b/,2],[/\b(ti[oa]s?|sobrin[oa]s?|bisabuel[oa]s?|bisniet[oa]s?)\b/,3],[/\b(prim[oa]s?)\b/,4],[/\b(marido|mujer|espos[oa]|conyuge|pareja|novi[oa])\b/,0]];
+function ctxOf(q){
+ let kin=null;for(const[re,g]of KIN){const m=q.match(re);if(m){kin={w:m[1],g};break}}
+ return{q,kin,ue:/fuera de (la )?(ue|union europea|europa)|otro continente|america|africa|asia|marruecos|latinoamerica|fuera de espana|extranjero|otro pais/.test(q),
+  prov:/otra provincia|fuera de (la )?provincia|otra comunidad|lejos|viajar|desplaz|otra ciudad/.test(q),km:/200|lejos|km|kilometro|otra ciudad|otra provincia/.test(q),
+  otra:/otra localidad|otro pueblo|otra ciudad|otro municipio|fuera de|otra provincia|me voy a vivir a/.test(q)};
+}
+const gr=n=>['','1.º','2.º','3.º','4.º'][n];
+const qa=(L)=>`<div class="sug" style="margin-top:6px">${L.map(s=>`<button type="button" class="qa" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+const pick=(arr,k)=>arr.find(x=>x.k===k);
+const ans=x=>`<p><b>${x.t.replace(/<span.*$/,'')}: ${x.v}</b></p><p>${x.d}</p><p>${x.c}</p>`;
+const lst=(h,L)=>`<p>${h}</p><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+function aHosp(c){
+ const fal=/fallec|muert|murio|entierro|funeral|tanatorio|velatorio/.test(c.q);
+ const dom=/domicili|en casa/.test(c.q)&&c.kin&&/hij/.test(c.kin.w);
+ if(dom)return ans(pick(permisos(R),'hdom'));
+ const d=c.ue?7:c.prov?5:3,mot=fal?'fallecimiento':'hospitalización, operación o enfermedad grave';
+ let s=`<p><b>${fal?d+' días':'Hasta '+d+' días laborables'}</b> por ${mot} de un familiar${c.ue?' (fuera de la UE)':c.prov?' (fuera de la provincia)':''}. ${C(49,'b)')}</p>`;
+ if(c.kin){const w=esc(c.kin.w);
+  if(c.kin.g===0)s+=`<p>Tu ${w} cuenta si estáis casados o sois pareja de hecho registrada, y también si convivís aunque no esté registrada, siempre que se demuestre.</p>`;
+  else if(c.kin.g<=2)s+=`<p>✔ Te corresponde: tu ${w} es familiar de ${gr(c.kin.g)} grado y el permiso cubre hasta el 2.º grado.</p>`;
+  else if(c.kin.g===3)s+=`<p>Tu ${w} es familiar de 3.<sup>er</sup> grado: solo te corresponde si está <b>a tu cargo</b> y lo justificas.</p>`;
+  else s+=`<p>✘ Tu ${w} es familiar de 4.º grado y el permiso solo llega al 2.º (3.º si está a tu cargo). Podrías pedir un permiso sin sueldo ${C(50)} o hablar con la empresa.</p>`;}
+ if(!c.ue&&!c.prov)s+=`<p>Si tienes que salir de la provincia son <b>5 días</b>, y si es fuera de la UE, <b>7 días</b>.</p>`;
+ if(!fal)s+=`<p>No tienen que ser seguidos mientras siga la causa (hospitalización, etc.).</p>`;
+ if(!c.kin)s+=qa(['¿Y si es mi abuelo?','¿Y si es mi primo?','¿Y si es fuera de la provincia?']);
+ return s;
+}
+function aBodaFam(c){
+ if(c.kin&&c.kin.g>2)return `<p>✘ El permiso por boda de un familiar solo cubre hasta el 2.º grado, y tu ${esc(c.kin.w)} es de ${gr(c.kin.g)} grado. Puedes usar vacaciones o pedir un permiso sin sueldo ${C(50)}.</p><p>${C(49,'e)')}</p>`;
+ const d=c.ue?3:c.km?2:1;
+ return `<p><b>${d} ${d===1?'día':'días'}</b> por la boda ${c.kin?`de tu ${esc(c.kin.w)} (${gr(c.kin.g)} grado)`:'de un familiar hasta 2.º grado'}. ${C(49,'e)')}</p><p>1 día si es cerca, 2 si tienes que desplazarte más de 200 km y 3 si es fuera de la UE.</p>${c.kin?'':qa(['¿Y si es mi prima?','Si la boda es a 300 km'])}`;
+}
+function aMud(c){return c.otra?`<p><b>2 días</b> por mudarte a otra localidad (1 si es en la misma). ${C(49,'d)')}</p>`:`<p><b>1 día</b> si te mudas dentro de tu localidad y <b>2</b> si es a otra. ${C(49,'d)')}</p>`}
+const CLAR=()=>`<p>¿Para qué necesitas el permiso? Elige lo que más se parezca:</p>`+qa(['Familiar hospitalizado','Fallecimiento de un familiar','Me caso','Boda de un familiar','Ir al médico','Mudanza','Nacimiento de mi hijo','Examen','Asuntos propios','Permiso sin sueldo']);
+const TEMAS=()=>qa(['¿Cuánto cobro?','¿Cuántas vacaciones tengo?','Pluses','Necesito un permiso','Baja por enfermedad','Excedencia','Reducción de jornada','Teléfonos de UGT']);
+
+const INT=[
+ ['vac',/vacacion|verano|agosto|vacas/,()=>`<p>Con tu perfil (${esc(R.p.n)}, ${esc(R.t.n)}):</p><ul>${R.V.slice(0,2).map(v=>`<li><b>${v.t}:</b> ${v.v}. ${v.d} ${v.c}</li>`).join('')}</ul>${/baja|enferm|it\b|coincid/.test(lastQ)?ans(R.V[2]):''}`],
+ ['ss',/semana santa|navidad|pascua/,()=>{const v=R.V.find(x=>/Semana|adicionales/.test(x.t));return v?ans(v):''}],
+ ['ap',/asuntos propios|dias propios|libre disposicion|moscoso/,()=>R.g==='C'?ans(pick(permisos(R),'ap')):`<p>El convenio no recoge días de asuntos propios para tu tipo de centro: solo los centros especiales de empleo tienen 3 días ${C(117)}. Tienes los permisos retribuidos del ${C(49)} y el descanso de Semana Santa y Navidad.</p>`],
+ ['red',/reduc|cuidado de|cuidar a|media jornada/,()=>ans(pick(permisos(R),'red'))+ans(pick(permisos(R),'cancer'))],
+ ['turno',/(cambi|otro|distint|pasar|mover|rotativ|modific)[^.?]*\b(turnos?|horario)\b|\b(turnos?|horario)\b[^.?]*(cambi|distint|rotativ|modific)/,()=>`<p>El convenio <b>no tiene un artículo específico</b> sobre cambios de turno. Lo que sí dice:</p><ul><li>Los turnos, descansos y festivos se organizan en el <b>calendario laboral del centro</b>, que la empresa pacta con la representación sindical antes del 31 de enero ${C(43)}.</li><li>Te tienen que respetar el <b>descanso semanal de 48 h seguidas</b> (si no puede ser en sábado y domingo, al menos 24 h en uno de los dos) ${C(44)}.</li><li>Si el turno es de noche (de 22 a 6 h) cobras un 25 % más ${C(34)}.</li></ul>
+<p><b>Si te lo cambia la empresa:</b> según el Estatuto de los Trabajadores (art. 41), un cambio importante de horario o de turnos es una «modificación sustancial». Te lo tienen que comunicar <b>por escrito, con al menos 15 días de antelación</b> y diciendo el motivo. Si te perjudica, puedes reclamarlo o dejar el trabajo con indemnización (20 días por año, como mucho 9 meses).</p>
+<p><b>Si lo quieres pedir tú</b> (por ejemplo para cuidar de tus hijos o de un familiar): el Estatuto (art. 34.8) te permite pedir que te adapten el horario. La empresa tiene que hablarlo contigo y, si dice que no, explicarte por qué. Con una reducción de jornada eliges tú el horario dentro de tu jornada ${C(60)}, y las víctimas de violencia de género tienen derecho a reordenar su tiempo de trabajo ${C(103)}.</p><p>Antes de firmar o aceptar nada, consúltalo con tu delegado o delegada o con UGT.</p>`],
+ ['jor',/jornada|horas (a la|por) semana|horas al ano|cuantas horas|horario/,()=>`<p><b>Tu jornada:</b> ${R.jor[0]}. ${R.jor[1].map(n=>C(n)).join('')}</p>`],
+ ['tri',/trienio|antiguedad|quinquenio/,()=>`<p>Llevas <b>${fmtM(R.mt)}</b>: tienes <b>${R.tri} ${R.tri===1?'trienio':'trienios'}</b>${R.sal?` (${eur(R.sal.an_)}/mes)`:''} y el próximo vence dentro de ${cu(R,(R.tri+1)*36)}. Se cobra desde la nómina del mes en que vence. ${C(28)}</p>`],
+ ['pre',/preaviso|irme de la empresa|me quiero ir|dimit|dimision|baja voluntaria|dejar la empresa|dejar el trabajo|finiquito/,()=>ans(resumen(R).find(x=>/Preaviso/.test(x.t)))+`<p>La empresa debe darte una propuesta de finiquito 15 días después del preaviso ${C(18)} y, si se retrasa en pagarlo, te indemniza con un día de salario por día de retraso ${C(17)}.</p>`],
+ ['it',/\bbaja\b|incapacidad|enferm[oa]\b|\bit\b|accidente|de baja/,()=>`<p><b>Baja (IT): ${R.it.v}.</b> ${R.it.d} ${R.it.c}</p><p>Si el médico te manda reposo sin llegar a baja, también tienes permiso ${C(49,'k)')}. Si la baja coincide con tus vacaciones de verano, las disfrutas después ${C(47)}.</p>`],
+ ['noc',/noche|nocturn/,()=>ans(pluses(R)[2])],
+ ['fes',/festiv|domingo|fiesta|nochebuena|nochevieja|ano nuevo|navidad trabaj/,()=>ans(pluses(R)[3])+ans(pluses(R)[4])],
+ ['dis',/disponib|localizable|guardia|reten/,()=>ans(pluses(R)[5])],
+ ['hex',/horas? extra/,()=>ans(pluses(R)[6])],
+ ['com',/comedor|dar de comer|comida/,()=>ans(pluses(R)[8])+ans(pluses(R)[9])],
+ ['tra',/autobus|furgoneta|ruta|transporte/,()=>ans(pluses(R)[7])+ans(pluses(R)[10])],
+ ['km',/kilomet|\bkm\b|coche|vehiculo|gasolina/,()=>ans(pluses(R)[11])+ans(pluses(R)[10])],
+ ['die',/dieta|alojamiento|viaje de trabajo/,()=>ans(pluses(R)[12])],
+ ['pag',/\bpagas?\b|paga extra/,()=>ans(pluses(R)[1])],
+ ['plu',/plus|complemento/,()=>`<p>Tus pluses principales:</p><ul>${pluses(R).slice(2,8).map(x=>`<li><b>${x.t}:</b> ${x.v} ${x.c}</li>`).join('')}</ul><p>Mira la pestaña <a href="#pluses">Pluses</a> para el resto.</p>`],
+ ['boda',/me caso|casarme|matrimonio|mi boda|pareja de hecho|nos casamos/,()=>ans(pick(permisos(R),'boda'))],
+ ['bfam',/boda|se casa/,c=>aBodaFam(c)],
+ ['hosp',/\buci\b|fallec|muert|murio|entierro|funeral|tanatorio|velatorio|hospital|operaci|operad|ingres|grave|urgencias|quirofano/,c=>aHosp(c)],
+ ['nac',/nacimiento|paternidad|maternidad|bebe|parto|embaraz|voy a ser (padre|madre)|tener un hijo/,()=>ans(pick(permisos(R),'nac'))+(/parto|embaraz/.test(lastQ)?ans(pick(permisos(R),'parto'))+`<p>Si tu puesto supone riesgo para el embarazo, la empresa debe cambiarte de puesto o pasas a riesgo durante el embarazo ${C(75)}.</p>`:'')],
+ ['med',/medico|consulta|especialista|cita|analisis|dentista|revision/,()=>ans(pick(permisos(R),'med'))],
+ ['mud',/mudanza|mudarme|me mudo|traslado de domicilio|cambio de casa|piso nuevo|cambio de piso/,c=>aMud(c)],
+ ['exa',/examen|oposicion/,()=>ans(pick(permisos(R),'exam'))],
+ ['ssu',/sin sueldo|no retribuido|sin cobrar/,()=>ans(pick(permisos(R),'sinsueldo'))],
+ ['exc',/excedencia/,()=>['exv','ex5','exf'].map(k=>ans(pick(permisos(R),k))).join('')],
+ ['lac',/lactancia|dar el pecho/,()=>ans(pick(permisos(R),'lac'))],
+ ['ado',/adopc|adoptar|acogim|acoger/,()=>ans(pick(permisos(R),'adop'))],
+ ['jub',/jubila/,()=>{const x=resumen(R).find(x=>/jubilación/.test(x.t));return ans(x)+`<p>Jubilación parcial anticipada con contrato de relevo, previo acuerdo: ${C(11)}</p>`}],
+ ['pru',/periodo de prueba|en prueba|\bprueba\b/,()=>ans(resumen(R).find(x=>/prueba/.test(x.t)))],
+ ['asc',/ascen|promoc|subir de categoria|cambiar de categoria/,()=>{const x=resumen(R).find(x=>/Ascenso/.test(x.t));return x?ans(x):`<p>Tu puesto no tiene ascenso automático por antigüedad. Las vacantes se ofrecen primero al personal de la empresa ${C(13)}, y si haces funciones superiores más de 6 meses en un año puedes consolidar ese puesto ${C(23)}.</p>`}],
+ ['sup',/funciones (de )?(superior|otra categoria)|hago (el )?trabajo de|categoria superior/,()=>`<p>Si haces funciones de un puesto mejor pagado, cobras ese sueldo mientras dure. Si pasa de <b>6 meses en un año</b>, tienes derecho a ese puesto (si tienes la titulación y no es una sustitución) ${C(23)}. Si te ponen en un puesto inferior, mantienes tu sueldo y solo por el tiempo imprescindible ${C(24)}.</p>`],
+ ['sal',/salario|sueldo|tabla|nomina|cuanto cobro|cuanto gano|cuanto me pagan|cobrar/,()=>R.sal?`<p>Con la tabla de CEE 2026 (${esc(R.p.n)}):</p><ul>${salario(R).slice(0,5).map(x=>`<li><b>${x.t}:</b> ${x.v}</li>`).join('')}</ul><p>${C(22)}${C(28)}${C(29)}</p><p style="font-size:13px;opacity:.8">${SALNOTE}</p>`:`<p>Para tu tipo de centro aún no están cargadas las tablas salariales (Anexo II). El salario se paga por meses vencidos dentro de los 5 primeros días del mes siguiente ${C(22)}${C(26)}.</p>`],
+ ['ant',/anticipo|adelanto/,()=>`<p>Tienes derecho a pedir anticipos a cuenta de tu trabajo, hasta el importe de un mes de salario, si la empresa puede. Si te lo deniegan, puedes pedir un informe a la representación de los trabajadores ${C(25)}.</p>`],
+ ['des',/despid|despedid|me echan|echar|improcedente/,()=>`<p>La empresa debe comunicar el despido o el fin de contrato, y sus causas, a la representación de los trabajadores con al menos <b>15 días</b> de antelación (salvo que tú no quieras) ${C(19)}. Si el despido se declara improcedente, la empresa debe readmitirte o indemnizarte ${C(20)}.</p>${contactoTxt()}`],
+ ['san',/sancion|falta|amonestacion|expediente|llegar tarde|puntualidad/,()=>`<p>Las faltas son leves, graves o muy graves ${C(95)}${C(96)}${C(97)}. Por ejemplo, 3 retrasos en 30 días es leve; más de 3 y menos de 10, grave; más de 20 en un año, muy grave. Las sanciones deben darse por escrito ${C(98)} y prescriben a los 10 días (leves), 15 (graves) o 50 (muy graves) desde que la empresa lo sabe ${C(99)}.</p>`],
+ ['con',/contrato|temporal|indefinid|fijo|interin|eventual/,()=>`<p>Por convenio se te considera <b>indefinido/a</b> salvo las excepciones previstas, y los temporales no pueden pasar del 33 % de la plantilla ${C(10)}. Pasas a fijo/a si sigues trabajando al acabar el contrato, o si en 30 meses has estado más de 24 en el mismo puesto con dos o más contratos temporales ${C(9)}. El contrato debe ser por escrito ${C(8)}.</p>`],
+ ['aco',/acoso|agresion|agredi|pegan|insult/,()=>`<p>La empresa debe tener un protocolo contra el acoso laboral ${C(82)} y contra el acoso sexual o por razón de sexo ${C(102)}. Si hay riesgo de agresiones de personas usuarias, debe haber un libro de registro y un protocolo de actuación ${C(80)}.</p>${contactoTxt()}`],
+ ['seg',/seguro|responsabilidad civil|invalidez/,()=>`<p>La empresa debe tener un seguro de responsabilidad civil y de accidentes para todo el personal: mínimo <b>30.000 €</b> por muerte y <b>60.000 €</b> por invalidez permanente ${C(63)}.</p>`],
+ ['rec',/reconocimiento|revision medica|vigilancia de la salud/,()=>`<p>Tienes derecho a un reconocimiento médico específico y periódico, adaptado a los riesgos de tu puesto, si lo aceptas ${C(73)}.</p>`],
+ ['vac2',/vacante|plaza/,()=>`<p>Cuando hay una vacante o un puesto nuevo, primero se ofrece al personal de la empresa (y excedentes voluntarios); si queda desierta, se hace oferta pública ${C(13)}.</p>`],
+ ['sub',/subrogac|cambia la empresa|nueva empresa|cambio de empresa/,()=>`<p>Si otra empresa se queda con el servicio, debe subrogarte: mantienes puesto, salario, antigüedad, jornada, horario y vacaciones ${C(21)}.</p>`],
+ ['vg',/violencia de genero|maltrato/,()=>ans(pick(permisos(R),'vg'))],
+ ['for',/formacion|curso/,()=>ans(pick(permisos(R),'pif'))+`<p>Formación y reciclaje pactados con la empresa: hasta 40 h; si los propone la empresa, los paga ella ${C(67)}.${R.g==='C'?` En CEE, mínimo 30 h al año dentro de la jornada ${C(119)}.`:''}</p>`],
+ ['sem',/descanso semanal|fin de semana|sabado|libranza/,()=>ans(R.V.find(x=>/semanal/.test(x.t)))],
+ ['cal',/calendario/,()=>ans(R.V.find(x=>/Calendario/.test(x.t)))],
+ ['ugt',/ugt|sindicato|contacto|telefono|llamar|hablar con|asesor|delegad/,()=>contactoTxt()],
+ ['ropa',/ropa|uniforme|\bepi\b|zapatos|bata/,()=>`<p>La empresa te da ropa de trabajo adecuada al puesto y a cada estación, y la cambia cuando ya no sirve ${C(64)}. También los equipos de protección individual ${C(77)}.</p>`],
+ ['perm',/permiso|dias libres|librar|faltar al trabajo|ausentarme|cuantos dias|me corresponde/,()=>CLAR()]
+];
+let lastQ='',lastInt=null,FB=false;
+function reply(q){
+ FB=false;
+ const w0=words(q),ws=w0.map(fix),raw=w0.join(' ');
+ // primero se intenta con lo escrito tal cual; si no se entiende, con las faltas corregidas
+ const useFix=!INT.some(([,re])=>re.test(raw))&&ws.join(' ')!==raw;
+ lastQ=useFix?ws.join(' '):raw;
+ const fixed=useFix?w0.map((w,i)=>w!==ws[i]?[w,ws[i]]:null).filter(Boolean):[];
+ if(/^(hola|buenas|buenos|hey|ola)\b/.test(lastQ)&&lastQ.length<25)return `<p>¡Hola! Pregúntame lo que quieras del convenio. Uso tu perfil: <b>${esc(R.p.n)}</b> en <b>${esc(R.t.n)}</b>, ${fmtM(R.mt)} de antigüedad.</p><p>Por ejemplo:</p>`+TEMAS();
+ if(/gracias|vale|perfecto|genial/.test(lastQ)&&lastQ.length<25)return '<p>¡De nada! Si necesitas algo más, aquí estoy.</p>';
+ if(/^(temas|ayuda|menu|que sabes|que puedes)/.test(lastQ))return '<p>Puedo ayudarte con esto:</p>'+TEMAS();
+ const c=ctxOf(lastQ);
+ let hits=INT.filter(([,re])=>re.test(lastQ));
+ // si hay un tema concreto, no preguntar "¿para qué es el permiso?"
+ if(hits.length>1)hits=hits.filter(([id])=>id!=='perm');
+ let out=hits.map(([id,,f])=>[id,f(c)]).filter(([,h])=>h).slice(0,2);
+ // seguimiento: "¿y si es mi abuelo?" reutiliza el último tema
+ if(!out.length&&lastInt&&words(q).length<=8&&(/^y\b/.test(lastQ)||(c.kin&&/^(hosp|bfam|med|red|exc)$/.test(lastInt))||((c.ue||c.prov||c.km||c.otra)&&/^(hosp|bfam|mud|km|die)$/.test(lastInt)))){const it=INT.find(([id])=>id===lastInt);if(it)out=[[it[0],it[2](c)]]}
+ const fx=fixed.length?`<p style="font-size:13px;opacity:.75">He entendido ${fixed.map(([a,b])=>`«${esc(b)}» (escribiste «${esc(a)}»)`).join(', ')}</p>`:'';
+ if(out.length){lastInt=out[0][0];return fx+out.map(([,h])=>h).join('')}
+ FB=true;lastInt=null;const r=search(toks(lastQ));
+ if(!r.length)return fx+`<p>No encuentro nada sobre eso en el convenio. Prueba a decirlo de otra forma o elige un tema:</p>`+TEMAS()+contactoTxt();
+ const qs=toks(lastQ);
+ return fx+`<p>No tengo una respuesta preparada, pero esto es lo que dice el convenio:</p>`+r.map(({d})=>{const a=d.a;let best=a.p[0],bs=-1;a.p.forEach(p=>{const np=norm(p);const s=qs.filter(w=>np.includes(w.slice(0,Math.max(4,w.length-2)))).length;if(s>bs){bs=s;best=p}});const sn=best.length>380?best.slice(0,380)+'…':best;return `<p>${a.n?C(a.n):`<b>${esc(a.t)}</b>`} ${a.n?esc(a.t):''}</p><blockquote>${esc(sn)}</blockquote>`}).join('')+`<p>Si no es lo que buscabas, llama a UGT:</p>`+contactoTxt().replace(/^<p>.*?<\/p>/,'');
+}
+const log=$('#log');
+function say(html,who){const d=document.createElement('div');d.className='m '+who;if(who==='u')d.textContent=html;else d.innerHTML=html;log.appendChild(d);requestAnimationFrame(()=>window.scrollTo({top:document.body.scrollHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));return d}
+const SUG=['Necesito un permiso','¿Cuánto cobro?','¿Cuántas vacaciones tengo?','Mi abuelo está ingresado','¿Qué cobro de noche?','¿Cuánto cobro de baja?','Excedencia','Teléfonos de UGT'];
+log.addEventListener('click',e=>{const b=e.target.closest('.qa');if(!b)return;if(b.dataset.t){say(TOPL[b.dataset.t],'u');const h=topicAns(b.dataset.t,'');setTimeout(()=>say(h||reply(TOPL[b.dataset.t]),'b'),200)}else ask(b.dataset.q)});
+$('#sug').innerHTML=SUG.map(s=>`<button type="button">${esc(s)}</button>`).join('');
+$('#sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+async function ask(q){q=q.trim();if(!q)return;say(q,'u');let h=reply(q);
+ if(FB&&SEM.st==='on'){const t=say(`<p class="aih">${IC('spark')}Pensando…</p>`,'b');try{const s=await semReply(q);if(s)h=s}catch(e){console.warn(e)}t.remove();say(h,'b')}
+ else setTimeout(()=>say(h,'b'),220)}
+$('#ask').addEventListener('submit',e=>{e.preventDefault();ask($('#q').value);$('#q').value=''});
+
+/* ---------- Búsqueda inteligente (IA en el móvil, opcional) ---------- */
+const TOPX=JSON.parse($('#topx').textContent);
+const TOPL=Object.fromEntries(TOPX.map(([id,l])=>[id,l]));
+const TROWS=[];TOPX.forEach(([id,,...ex])=>ex.forEach(q=>TROWS.push(id)));
+const TTXT=[];TOPX.forEach(([,,...ex])=>ex.forEach(q=>TTXT.push('query: '+q)));
+function chunks(A){const out=[];A.forEach((a,ai)=>{const head=a.n?`Artículo ${a.n}. ${a.t}`:a.t;let buf='',start=0;a.p.forEach((p,pi)=>{if(buf&&buf.length+p.length>520){out.push({ai,pi:start,t:head+'. '+buf});buf='';start=pi}if(!buf)start=pi;buf+=(buf?' ':'')+p});if(buf)out.push({ai,pi:start,t:head+'. '+buf})});return out}
+const SEM=window.SEM={st:'off',pct:0,msg:'',ext:null,V:null,CH:null};
+const SEM_LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
+const SEM_OK=typeof WebAssembly==='object'&&(location.hostname.endsWith('github.io')||location.hostname==='localhost');
+const semFlag=v=>{try{if(v===undefined)return localStorage.getItem('miconvenio-ia')==='on';v?localStorage.setItem('miconvenio-ia','on'):localStorage.removeItem('miconvenio-ia')}catch(e){}};
+function aiCard(){
+ if(!SEM_OK)return'';
+ const s=SEM.st;
+ if(s==='on')return`<div class="aic on"><span class="ri c-g">${IC('spark')}</span><div><b>Búsqueda inteligente activada</b><span>Entiende tus preguntas aunque no uses las palabras del convenio. Funciona sin conexión.</span><button type="button" class="lnk" data-ai="off">Desactivar y liberar espacio</button></div></div>`;
+ if(s==='loading')return`<div class="aic"><span class="ri c-y">${IC('spark')}</span><div><b>Activando búsqueda inteligente…</b><span>${esc(SEM.msg)}</span><div class="bar"><i style="width:${SEM.pct}%"></i></div></div></div>`;
+ return`<div class="aic"><span class="ri c-y">${IC('spark')}</span><div><b>Búsqueda inteligente${s==='err'?': no se pudo activar':''}</b><span>${s==='err'?esc(SEM.msg)+' Comprueba la conexión y vuelve a intentarlo.':'Entiende preguntas con tus palabras («me han operado», «mi jefe me grita»…). Funciona dentro del móvil: lo que escribes no sale de él. Descarga única de unos 130 MB, mejor con wifi.'}</span><button type="button" class="btn" data-ai="on">${s==='err'?'Reintentar':'Activar'}</button></div></div>`;
+}
+const semUI=()=>document.querySelectorAll('.aislot').forEach(el=>el.innerHTML=aiCard());
+async function emb(T,cb){const out=new Float32Array(T.length*384);for(let i=0;i<T.length;i+=8){const o=await SEM.ext(T.slice(i,i+8),{pooling:'mean',normalize:true});out.set(o.data,i*384);if(cb)cb(Math.min(1,(i+8)/T.length))}return out}
+const q8=F=>{const V=new Int8Array(F.length);for(let i=0;i<F.length;i++)V[i]=Math.max(-127,Math.min(127,Math.round(F[i]*508)));return V};
+async function semLoad(quiet){
+ if(!SEM_OK||SEM.st==='loading'||SEM.st==='on')return;
+ SEM.st='loading';SEM.pct=0;SEM.msg='Descargando el programa…';if(!quiet)semUI();
+ try{
+  const T=await import(SEM_LIB);
+  T.env.allowLocalModels=false;
+  const F={};
+  SEM.ext=await T.pipeline('feature-extraction','Xenova/multilingual-e5-small',{dtype:'q8',progress_callback:p=>{
+   if(p.status==='progress'&&p.file&&p.total){F[p.file]=[p.loaded,p.total];let l=0,t=0;for(const k in F){l+=F[k][0];t+=F[k][1]}
+    SEM.pct=Math.round(l/Math.max(t,1)*90);SEM.msg=`Descargando el modelo… ${Math.round(l/1048576)} de ${Math.round(t/1048576)} MB`;semUI()}}});
+  SEM.msg='Preparando el índice…';SEM.pct=92;semUI();
+  SEM.CH=chunks(ARTS);const n=(TTXT.length+SEM.CH.length)*384;let V=null;
+  try{const r=await fetch('vectores.bin');if(r.ok){const b=new Int8Array(await r.arrayBuffer());if(b.length===n)V=b}}catch(e){}
+  if(V){const p=await emb([TTXT[0]]);let s=0;for(let k=0;k<384;k++)s+=p[k]*V[k]/508;if(s<.97)V=null}
+  if(!V){const all=TTXT.concat(SEM.CH.map(c=>'passage: '+c.t));V=q8(await emb(all,f=>{SEM.pct=92+Math.round(f*8);SEM.msg=`Preparando el índice… ${Math.round(f*100)}%`;semUI()}))}
+  SEM.V=V;SEM.st='on';semFlag(true);
+ }catch(e){console.warn(e);SEM.st='err';SEM.msg=navigator.onLine===false?'No hay conexión.':'Ha fallado la descarga.'}
+ semUI();
+ if(SEM.st==='on'&&$('#srch').value.trim())renderArts($('#srch').value);
+}
+async function semOff(){
+ SEM.st='off';SEM.ext=null;SEM.V=null;semFlag(false);
+ try{await caches.delete('transformers-cache')}catch(e){}
+ semUI();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;if(b.dataset.ai==='on')semLoad(false);else semOff()});
+/* Puntúa una pregunta contra los temas del asistente y los trozos del convenio */
+async function semRank(q){
+ const v=await emb(['query: '+q]),V=SEM.V,nt=TROWS.length;
+ const dot=r=>{let s=0;const o=r*384;for(let k=0;k<384;k++)s+=v[k]*V[o+k];return s/508};
+ const best={};for(let r=0;r<nt;r++){const s=dot(r),id=TROWS[r];if(!(best[id]>=s))best[id]=s}
+ const tops=Object.entries(best).sort((a,b)=>b[1]-a[1]);
+ const seen=new Set,arts=[];
+ SEM.CH.map((c,i)=>{let s=dot(nt+i);if(/^ANEXO/.test(ARTS[c.ai].t))s-=.025;return[s,c]}).sort((a,b)=>b[0]-a[0]).forEach(([s,c])=>{if(arts.length<4&&!seen.has(c.ai)){seen.add(c.ai);arts.push({s,c})}});
+ return{tops,arts};
+}
+const SURE=(t)=>t[0][1]>=.895&&t[0][1]-(t[1]?t[1][1]:0)>=.008;
+function topicAns(id,q){const it=INT.find(x=>x[0]===id);if(!it)return'';const h=it[2](ctxOf(norm(q||'')));if(h)lastInt=id;return h||''}
+const tchips=ids=>`<div class="sug" style="margin-top:6px">${ids.map(id=>`<button type="button" class="qa" data-t="${id}">${esc(TOPL[id])}</button>`).join('')}</div>`;
+async function semReply(q){
+ const{tops}=await semRank(q);
+ if(SURE(tops)){const h=topicAns(tops[0][0],q);if(h)return`<p class="aih">${IC('spark')}Creo que preguntas por <b>${esc(TOPL[tops[0][0]])}</b>:</p>`+h}
+ const c=tops.filter(([,s])=>s>=.883).slice(0,3).map(([id])=>id);
+ if(c.length)return`<p class="aih">${IC('spark')}No estoy seguro de haberte entendido. ¿Te refieres a…?</p>`+tchips(c);
+ return null;
+}
+/* Resultados «por significado» en el buscador del convenio */
+let semT=0,semSeq=0;
+function semSearch(q){
+ const box=$('#semres');clearTimeout(semT);
+ if(SEM.st!=='on'||words(q).length<2){box.innerHTML='';return}
+ semT=setTimeout(async()=>{const my=++semSeq;
+  try{const{tops,arts}=await semRank(q);if(my!==semSeq)return;
+   let h='',cited=[];
+   if(SURE(tops)){const a=topicAns(tops[0][0],q);if(a){h+=`<div class="aians"><p class="aih">${IC('spark')}${esc(TOPL[tops[0][0]])}</p>${a}</div>`;cited=[...a.matchAll(/data-a="(\d+)"/g)].map(m=>+m[1])}}
+   const key=a=>a.n||(a.t==='ANEXO I'?'AI':a.t==='DISPOSICIONES ADICIONALES'?'DA':null);
+   const rel=[...new Set(cited)].map(n=>BYN[n]).filter(Boolean).map(a=>({a}));
+   arts.forEach(({s,c})=>{const a=ARTS[c.ai];if(s>=.82&&key(a)&&!rel.some(x=>x.a===a))rel.push({a,p:a.p[c.pi]})});
+   if(rel.length)h+=`<div class="sect"><h3>Artículos relacionados</h3></div><div class="list">${rel.slice(0,5).map(({a,p})=>`<button type="button" class="srow cite" data-a="${key(a)}" data-l=""><b>${a.n?'Art. '+a.n:esc(a.t)}</b><span>${esc(a.n?a.t:'')}${p?`<em>${esc(p.length>140?p.slice(0,140)+'…':p)}</em>`:''}</span></button>`).join('')}</div>`;
+   const has=$('#arts').querySelector('details');if(h&&!has)$('#arts').innerHTML='';box.innerHTML=h&&has?h+`<div class="sect"><h3>Contiene el texto</h3></div>`:h;
+  }catch(e){box.innerHTML=''}},350);
+}
+
+/* ---------- Navegación ---------- */
+const VIEWS=['inicio','vacaciones','dinero','permisos','chat','convenio'];
+const OLD={resumen:'inicio',pluses:'dinero',texto:'convenio'};
+const TT={inicio:'Mi Convenio',vacaciones:'Vacaciones',dinero:'Dinero',permisos:'Permisos',chat:'Asistente',convenio:'Convenio'};
+let cur='';
+function route(){
+ let h=location.hash.slice(1);h=OLD[h]||h;const v=VIEWS.includes(h)?h:'inicio';
+ VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.body.classList.toggle('chaton',v==='chat');
+ $('#ttl').textContent=TT[v];
+ if(v==='chat'&&!log.children.length){say(reply('hola'),'b');if(SEM_OK&&SEM.st!=='on')say('<p>Truco: activa la búsqueda inteligente y te entenderé mejor cuando preguntes con tus palabras.</p><div class="aislot">'+aiCard()+'</div>','b')}
+ if(v==='convenio'&&!$('#arts').children.length)renderArts('');
+ if(v!==cur){if(v==='chat')window.scrollTo(0,document.body.scrollHeight);else window.scrollTo(0,0)}
+ cur=v;
+}
+addEventListener('hashchange',route);
+
+/* ---------- App instalable (PWA) ---------- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('#upd').classList.add('on')});
+}
+$('#updb').addEventListener('click',()=>location.reload());
+{
+ const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ let hid=false;try{hid=localStorage.getItem('miconvenio-inst')==='no'}catch(e){}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let dp=null;const box=$('#inst');
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!st&&!hid)box.classList.add('on')});
+ if(ios&&!st&&!hid&&location.protocol==='https:'&&window.self===window.top){$('#instt').textContent='Para instalarla: pulsa Compartir (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio».';$('#instb').style.display='none';box.classList.add('on')}
+ $('#instb').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;box.classList.remove('on')});
+ $('#instx').addEventListener('click',()=>{box.classList.remove('on');try{localStorage.setItem('miconvenio-inst','no')}catch(e){}});
+ addEventListener('appinstalled',()=>box.classList.remove('on'));
+}
+fillTipo();fillPto();render();semUI();route();
+if(SEM_OK&&semFlag())(window.requestIdleCallback||setTimeout)(()=>semLoad(true),1500);
+if(FIRST&&(location.hash===''||location.hash==='#inicio'))setTimeout(()=>openPS(true),400);
+}
+</script>
+</body></html>

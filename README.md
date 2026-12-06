@@ -19,6 +19,10 @@ Dirección (con GitHub Pages activado en la rama `main`): https://alvarobonilla1
 
 Se abre a pantalla completa con su icono y funciona sin conexión. Cuando se publica una versión nueva, se actualiza sola la siguiente vez que se abre con conexión.
 
+## Para modificarla
+
+El código está en `src/app.html` y el texto del convenio en `src/arts.json`; `index.html` se genera con `python3 src/build.py`. Los pasos completos (pruebas, índice de la búsqueda inteligente y publicación) están en `.claude/skills/convenio-app/SKILL.md`, que Claude Code usa automáticamente al trabajar en este repositorio.
+
 ## Archivos
 
 - `index.html`: la app completa (incluye el texto del convenio).
