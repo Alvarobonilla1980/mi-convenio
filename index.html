@@ -178,6 +178,7 @@ mark{background:#ffe08a;color:#2a2000;border-radius:3px;padding:0 2px}
 .fm .or{text-align:center;color:var(--mu);font-size:13px;font-weight:700}
 .go{min-height:54px;border-radius:16px;background:var(--nv2);color:#fff;font-weight:800;font-size:16px;text-align:center;margin-top:4px}
 .credit{display:flex;align-items:center;gap:12px;margin-top:24px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);flex-wrap:wrap}.credit>div{flex:1;display:grid;min-width:140px}.credit>div span{font-size:13px;color:var(--mu)}.credit b{font-size:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sf2);border-radius:12px;padding:3px;margin-top:12px;gap:3px}.seg button{min-height:38px;text-align:center;justify-content:center;border-radius:10px;font-weight:700;font-size:14px;color:var(--mu);background:none}.seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pxr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln)}.pxr:last-child{border:0}.pxr .rt{flex:1;display:grid;font-weight:700}.pxr .rt em{font-style:normal;font-weight:500;font-size:13px;color:var(--mu)}.pxr b{white-space:nowrap}.pxr .x{width:32px;height:32px;font-size:18px}
 .pxadd{margin-top:10px;background:var(--acs);color:var(--ac)}.pxc{margin-top:-4px}.ck{display:flex!important;align-items:center;gap:10px;font-weight:600}.fm .ck input{width:22px;height:22px;min-height:0;flex:none}.pxe{color:#c0392b;font-size:14px;font-weight:600;min-height:0}.pxe:empty{display:none}
 details.tbl{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:0 14px;box-shadow:var(--sh)}details.tbl summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--ac)}
@@ -381,6 +382,8 @@ const save=()=>{try{localStorage.setItem('miconvenio',JSON.stringify(S))}catch(e
 /* Pluses que añade el propio trabajador (transporte, complemento personal…): S.px=[{n:nombre,v:euros/mes,p:también en pagas extra}] */
 if(!Array.isArray(S.px))S.px=[];
 const pxSum=()=>S.px.reduce((a,x)=>a+x.v,0),pxPag=()=>S.px.filter(x=>x.p).reduce((a,x)=>a+x.v,0);
+/* S.pr: pagas extra prorrateadas en 12 mensualidades (art. 29, si se pacta con la empresa). Lo que cobras al mes y al año, con tus pluses: */
+const cobro=sal=>{const ps=pxSum(),pp=pxPag(),anual=sal.mes*14+ps*12+pp*2;return{ps,anual,mes:S.pr?anual/12:sal.mes+ps,extra:sal.mes+pp}};
 const tipo=()=>TIPOS.find(t=>t.id===S.tipo)||TIPOS[6];
 const puestos=()=>LISTS[tipo().g].flatMap(([,l])=>l);
 const pto=()=>puestos().find(p=>p.n===S.pto)||puestos()[0];
@@ -517,8 +520,8 @@ function salario(R){const S_=R.sal;return[
  {t:'Salario base',v:eur(S_.b)+'/mes',d:'Según la tabla salarial de tu puesto.',c:C(22)+C(26)},
  {t:'Antigüedad',v:eur(S_.an_)+'/mes',d:`${R.tri} ${R.tri===1?'trienio':'trienios'} × ${eur(S_.tr)}. El próximo trienio (+${eur(S_.tr)}/mes) vence dentro de ${cu(R,(R.tri+1)*36)}.`,c:C(28)},
  {t:'Total mensual',v:eur(S_.mes),d:'Salario base más antigüedad, sin pluses. Bruto, antes de IRPF y Seguridad Social.',c:C(22)},
- {t:'Pagas extraordinarias',v:'2 × '+eur(S_.mes),d:'Salario base más antigüedad, antes del 1 de julio y del 23 de diciembre.',c:C(29)},
- {t:'Bruto anual (14 pagas)',v:eur(S_.anual),d:'Sin contar pluses ni horas extra.',c:C(29)},
+ (S.pr?{t:'Pagas extraordinarias',v:'Prorrateadas',d:`Las 2 pagas (2 × ${eur(S_.mes)}) repartidas en las 12 nóminas: +${eur(S_.mes/6)} al mes. Solo si lo pactas con la empresa y no se venía haciendo antes.`,c:C(29)}:{t:'Pagas extraordinarias',v:'2 × '+eur(S_.mes),d:'Salario base más antigüedad, antes del 1 de julio y del 23 de diciembre. Si lo pactas con la empresa, se pueden prorratear en las 12 nóminas.',c:C(29)}),
+ {t:'Bruto anual',v:eur(S_.anual),d:'Salario base y antigüedad de todo el año (las 2 pagas extra incluidas), sin contar pluses ni horas extra.',c:C(29)},
  {t:'Plus de festividad',v:eur(S_.fe)+' / 8 h',d:`${eur(S_.fe/8)} por cada hora en domingo o festivo, y además recuperas el descanso. En festivos especiales (1 ene, 25 dic, y 24 y 31 dic desde las 20:00): ${eur(S_.fe*1.6)} por 8 h.`,c:C(35)},
  {t:'Hora ordinaria (aprox.)',v:eur(S_.h)+'/h',d:`Bruto anual entre las 1.672 h de jornada anual. Con esto: nocturnidad ≈ +${eur(S_.h*.25)}/h, hora extra mínima ≈ ${eur(S_.h*1.75)}, disponibilidad ≈ ${eur(S_.dia*.25)} por jornada.`,c:C(115)+C(34)+C(37)+C(36)}]}
 
@@ -558,6 +561,7 @@ function tablaSal(R){
 /* ---------- Añadir pluses propios ---------- */
 const openPx=()=>{$('#pxn').value='';$('#pxv').value='';$('#pxp').checked=false;$('#pxe').textContent='';$('#pxs').classList.add('on');setTimeout(()=>$('#pxn').focus(),50)};
 document.addEventListener('click',e=>{
+ const pb=e.target.closest('[data-pr]');if(pb){S.pr=pb.dataset.pr==='1';save();const y=scrollY;render();scrollTo(0,y)}
  if(e.target.closest('[data-pxadd]'))openPx();
  if(e.target.id==='pxs'||e.target.closest('#pxx'))$('#pxs').classList.remove('on');
  const t=e.target.closest('[data-pxchip]');if(t)$('#pxn').value=t.dataset.pxchip;
@@ -605,7 +609,7 @@ function render(){
  const pr=Math.round((36-R.prox)/36*100);
  $('#tiles').innerHTML=
   tile('#vacaciones','sun','','Vacaciones',R.big,esc(R.bigs),'','y')+
-  (R.sal?tile('#dinero','euro','g','Sueldo al mes',eur(R.sal.mes+pxSum()).replace(',00',''),S.px.length?'base + antigüedad + tus pluses, bruto':'base + antigüedad, bruto'):tile('#inicio','clock','','Jornada',shortJor(),'de promedio'))+
+  (R.sal?tile('#dinero','euro','g','Sueldo al mes',eur(cobro(R.sal).mes).replace(',00',''),(S.px.length?'base + antigüedad + tus pluses':'base + antigüedad')+(S.pr?', pagas prorrateadas':'')+', bruto'):tile('#inicio','clock','','Jornada',shortJor(),'de promedio'))+
   tile('#dinero','trend','g','Trienios',String(R.tri),`próximo en ${falta(R,(R.tri+1)*36)}`,`<div class="bar" aria-hidden="true"><i style="width:${pr}%"></i></div>`)+
   tile('#inicio','plus','r','Si estás de baja',String(R.it.k),esc(R.it.ks));
  const fi=resumen(R);fi.forEach(x=>{if(x.t==='Tu jornada')x.v=shortJor()});
@@ -620,10 +624,11 @@ function render(){
  const ps=pxSum(),pxl=`<div class="sect"><h3>Tus otros pluses</h3></div><p class="lead">¿Cobras algún plus que no sale aquí (transporte, complemento personal…)? Añádelo y lo sumamos a tu sueldo. Solo se guarda en tu móvil.</p>
   ${S.px.length?`<div class="list">${S.px.map((x,i)=>`<div class="pxr"><span class="ri c-g">${IC('euro')}</span><span class="rt">${esc(x.n)}<em>${x.p?'También en las pagas extra':'Solo en las 12 mensualidades'}</em></span><b>${eur(x.v)}/mes</b><button class="x" data-pxdel="${i}" aria-label="Quitar ${esc(x.n)}">×</button></div>`).join('')}</div>`:''}
   <button class="pill pxadd" data-pxadd>+ Añadir un plus</button>`;
- if(R.sal){const S_=R.sal,mes=S_.mes+ps,anual=S_.anual+ps*12+pxPag()*2,w=v=>v/mes*100;
-  dn+=`<div class="big w"><small>Cobras al mes (bruto)</small><b>${eur(mes)}</b><span>${eur(anual)} al año${ps?' con tus pluses':' en 14 pagas'}</span>
-   <div class="stack" aria-hidden="true"><i style="width:${w(S_.b)}%;background:var(--nv2)"></i><i style="width:${w(S_.an_)}%;background:var(--yl)"></i>${ps?`<i style="width:${w(ps)}%;background:var(--ok)"></i>`:''}</div>
-   <div class="leg"><span><i style="background:var(--nv2)"></i>Base ${eur(S_.b)}</span><span><i style="background:var(--yl)"></i>Antigüedad ${eur(S_.an_)}</span>${ps?`<span><i style="background:var(--ok)"></i>Tus pluses ${eur(ps)}</span>`:''}</div></div>
+ if(R.sal){const S_=R.sal,K=cobro(S_),mes=K.mes,pr=S.pr?(S_.mes*2+pxPag()*2)/12:0,w=v=>v/mes*100;
+  dn+=`<div class="big w"><small>Cobras al mes (bruto)</small><b>${eur(mes)}</b><span>${eur(K.anual)} al año${S.pr?' en 12 nóminas, con las pagas extra repartidas':`: 12 nóminas y 2 pagas extra de ${eur(K.extra)}`}</span>
+   <div class="seg" role="group" aria-label="Pagas extra"><button data-pr="0" class="${S.pr?'':'on'}" aria-pressed="${!S.pr}">2 pagas extra</button><button data-pr="1" class="${S.pr?'on':''}" aria-pressed="${!!S.pr}">Prorrateadas</button></div>
+   <div class="stack" aria-hidden="true"><i style="width:${w(S_.b)}%;background:var(--nv2)"></i><i style="width:${w(S_.an_)}%;background:var(--yl)"></i>${ps?`<i style="width:${w(ps)}%;background:var(--ok)"></i>`:''}${pr?`<i style="width:${w(pr)}%;background:#8e6fd8"></i>`:''}</div>
+   <div class="leg"><span><i style="background:var(--nv2)"></i>Base ${eur(S_.b)}</span><span><i style="background:var(--yl)"></i>Antigüedad ${eur(S_.an_)}</span>${ps?`<span><i style="background:var(--ok)"></i>Tus pluses ${eur(ps)}</span>`:''}${pr?`<span><i style="background:#8e6fd8"></i>Pagas extra ${eur(pr)}</span>`:''}</div></div>
    <div class="sect"><h3>Tu sueldo</h3></div>${list(salario(R))}${pxl}<div class="note">${SALNOTE}</div>`;
  }else dn+=`<div class="note" style="margin-top:0">${R.g==='C'?'Tu puesto no figura en la tabla salarial de centros especiales de empleo 2026.':'Para tu tipo de centro aún no están cargadas las tablas salariales (Anexo II, art. 26): aquí ves las reglas y las cantidades fijas del texto.'}</div>`;
  if(!R.sal)dn+=pxl+(ps?`<div class="note">Tus pluses suman ${eur(ps)} al mes.</div>`:'');
