@@ -1,6 +1,6 @@
 ---
 name: convenio-app
-description: Cómo cambiar, montar, probar y publicar «Mi Convenio», la app móvil (PWA en GitHub Pages) del VIII Convenio de centros de atención a personas con discapacidad de la Comunidad Valenciana, con su asistente sin IA y su búsqueda inteligente opcional. Úsala siempre que el usuario pida algo sobre esta app o su contenido, aunque no la nombre: añadir o corregir una respuesta del asistente («no me da la respuesta que esperaba», «pregúntale si…»), un permiso, un plus, una tabla salarial nueva, teléfonos de UGT, antigüedad o trienios, el diseño, la búsqueda inteligente, o publicar una versión nueva. También cuando pregunte qué dice el convenio sobre un tema para luego meterlo en la app.
+description: "Cómo cambiar, montar, probar y publicar «Mi Convenio», la app móvil (PWA en GitHub Pages) del VIII Convenio de centros de atención a personas con discapacidad de la Comunidad Valenciana, con su asistente sin IA y su búsqueda inteligente opcional. Úsala siempre que el usuario pida algo sobre esta app o su contenido, aunque no la nombre: añadir o corregir una respuesta del asistente («no me da la respuesta que esperaba», «pregúntale si…»), un permiso, un plus, una tabla salarial nueva, teléfonos de UGT, antigüedad o trienios, el diseño, la búsqueda inteligente, o publicar una versión nueva. También cuando pregunte qué dice el convenio sobre un tema para luego meterlo en la app."
 ---
 
 # Mi Convenio
