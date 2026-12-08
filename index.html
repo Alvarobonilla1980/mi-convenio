@@ -547,7 +547,7 @@ const contacto=()=>`<div class="card"><h2>¿Dudas? Contacta con UGT</h2><p style
 const contactoTxt=()=>`<p>Si quieres hablar con alguien, el Equip de Discapacitat de UGT Serveis Públics PV te atiende:</p><ul>${TELS.map(([n,t])=>`<li><b>${n}:</b> <a href="tel:+34${t.replace(/ /g,'')}">${t}</a></li>`).join('')}</ul>`;
 
 /* ---------- Sugerencias (WhatsApp de Álvaro Bonilla, autor de la app) ---------- */
-const WA='34630500746';// número con prefijo y sin espacios ni +, p. ej. 34600111222. Vacío = sin botones de WhatsApp
+const WA='';// número con prefijo y sin espacios ni +, p. ej. 34600111222. Vacío = sin botones de WhatsApp
 const waUrl=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdzrgH6P_ASsYLhb321BFFVxLqbc-tEVnMYbh1Jr23Nzevp1A/viewform';// sugerencias: se revisan cada día
 const avisa=q=>`<p style="font-size:14px">¿No era esto? Cuéntanoslo y lo añadimos al asistente. Escribe tu pregunta en el formulario (no hace falta registrarse).</p><p><a class="pill sg" target="_blank" rel="noopener" href="${FORM}">Enviar sugerencia</a></p>`;
