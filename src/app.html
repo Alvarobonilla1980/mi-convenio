@@ -245,9 +245,6 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
   </div>
   <div class="sect"><h3>Tu ficha</h3></div>
   <div id="ficha"></div>
-  <div class="sect"><h3>¿Dudas? Llama a UGT</h3></div>
-  <p class="lead">UGT Serveis Públics PV · Equip de Discapacitat</p>
-  <div class="list" id="tels"></div>
   <div class="credit"><span class="ri c-g"><svg class="ic"><use href="#i-heart"/></svg></span><div><span>App creada por</span><b>Álvaro Bonilla</b></div><div class="cb"><button class="pill" data-share>Compartir la app</button><a class="pill sg" id="sgb" target="_blank" rel="noopener">Enviar sugerencia</a><a class="pill wa" id="wab" target="_blank" rel="noopener" hidden>WhatsApp</a></div></div>
   <footer>Herramienta orientativa hecha a partir del texto publicado en el DOGV (Resolución de 2 de agosto de 2021). Ante cualquier duda manda el texto oficial, tu calendario laboral y la Comisión Paritaria (art. 7, feadcv@telefonica.net). Salarios: tabla de centros especiales de empleo 2026 (DOGV de 21/08/2026).</footer>
 </section>
@@ -541,10 +538,7 @@ function resumen(R){
  return L;
 }
 
-/* ---------- Contacto UGT ---------- */
-const TELS=[['Samuel','653 561 990'],['Isabel','675 251 614'],['José Luis','675 251 599']];
-const contacto=()=>`<div class="card"><h2>¿Dudas? Contacta con UGT</h2><p style="margin:0;color:var(--mu);font-size:15px">UGT Serveis Públics PV · Equip de Discapacitat. Igualdad, derechos y compromiso con las personas y sus capacidades.</p><div>${TELS.map(([n,t])=>`<a class="tel" href="tel:+34${t.replace(/ /g,'')}"><b>${n}</b><span>${t}</span></a>`).join('')}</div></div>`;
-const contactoTxt=()=>`<p>Si quieres hablar con alguien, el Equip de Discapacitat de UGT Serveis Públics PV te atiende:</p><ul>${TELS.map(([n,t])=>`<li><b>${n}:</b> <a href="tel:+34${t.replace(/ /g,'')}">${t}</a></li>`).join('')}</ul>`;
+const contactoTxt=()=>`<p>Si quieres hablar con alguien del sindicato, pregunta por el delegado o la delegada de personal de tu centro: te puede asesorar y acompañar.</p>`
 
 /* ---------- Sugerencias (WhatsApp de Álvaro Bonilla, autor de la app) ---------- */
 const WA='';// número con prefijo y sin espacios ni +, p. ej. 34600111222. Vacío = sin botones de WhatsApp
@@ -614,7 +608,6 @@ function render(){
   tile('#inicio','plus','r','Si estás de baja',String(R.it.k),esc(R.it.ks));
  const fi=resumen(R);fi.forEach(x=>{if(x.t==='Tu jornada')x.v=shortJor()});
  $('#ficha').innerHTML=list(fi);
- $('#tels').innerHTML=TELS.map(([n,t])=>`<a class="trow" href="tel:+34${t.replace(/ /g,'')}"><span class="ri c-g">${IC('phone')}</span><b>${n}</b><span>${t}</span></a>`).join('');
  // Vacaciones
  $('#v-vacaciones').innerHTML=`<p class="lead">${esc(R.p.n)} · ${esc(R.t.n)}</p>
   <div class="big y"><small>Te corresponden</small><b>${esc(R.big)}</b><span>${esc(R.bigs)}</span></div>
@@ -755,7 +748,7 @@ function aBodaFam(c){
 }
 function aMud(c){return c.otra?`<p><b>2 días</b> por mudarte a otra localidad (1 si es en la misma). ${C(49,'d)')}</p>`:`<p><b>1 día</b> si te mudas dentro de tu localidad y <b>2</b> si es a otra. ${C(49,'d)')}</p>`}
 const CLAR=()=>`<p>¿Para qué necesitas el permiso? Elige lo que más se parezca:</p>`+qa(['Familiar hospitalizado','Fallecimiento de un familiar','Me caso','Boda de un familiar','Ir al médico','Mudanza','Nacimiento de mi hijo','Examen','Asuntos propios','Permiso sin sueldo']);
-const TEMAS=()=>qa(['¿Cuánto cobro?','¿Cuántas vacaciones tengo?','Pluses','Necesito un permiso','Baja por enfermedad','Excedencia','Reducción de jornada','Teléfonos de UGT']);
+const TEMAS=()=>qa(['¿Cuánto cobro?','¿Cuántas vacaciones tengo?','Pluses','Necesito un permiso','Baja por enfermedad','Excedencia','Reducción de jornada']);
 
 const INT=[
  ['vac',/vacacion|verano|agosto|vacas/,()=>`<p>Con tu perfil (${esc(R.p.n)}, ${esc(R.t.n)}):</p><ul>${R.V.slice(0,2).map(v=>`<li><b>${v.t}:</b> ${v.v}. ${v.d} ${v.c}</li>`).join('')}</ul>${/baja|enferm|it\b|coincid/.test(lastQ)?ans(R.V[2]):''}`],
@@ -839,7 +832,7 @@ function reply(q){
 }
 const log=$('#log');
 function say(html,who){const d=document.createElement('div');d.className='m '+who;if(who==='u')d.textContent=html;else d.innerHTML=html;log.appendChild(d);requestAnimationFrame(()=>window.scrollTo({top:document.body.scrollHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));return d}
-const SUG=['Necesito un permiso','¿Cuánto cobro?','¿Cuántas vacaciones tengo?','Mi abuelo está ingresado','¿Qué cobro de noche?','¿Cuánto cobro de baja?','Excedencia','Teléfonos de UGT'];
+const SUG=['Necesito un permiso','¿Cuánto cobro?','¿Cuántas vacaciones tengo?','Mi abuelo está ingresado','¿Qué cobro de noche?','¿Cuánto cobro de baja?','Excedencia'];
 log.addEventListener('click',e=>{const b=e.target.closest('.qa');if(!b)return;if(b.dataset.t){say(TOPL[b.dataset.t],'u');const h=topicAns(b.dataset.t,'');setTimeout(()=>say(h||reply(TOPL[b.dataset.t]),'b'),200)}else ask(b.dataset.q)});
 $('#sug').innerHTML=SUG.map(s=>`<button type="button">${esc(s)}</button>`).join('');
 $('#sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
