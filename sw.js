@@ -1,6 +1,6 @@
 // Mi Convenio: funciona sin conexión.
 // La página se pide primero a la red sin pasar por la caché del navegador (para recibir siempre la última versión); si no hay conexión, se usa la copia guardada.
-const CACHE = 'miconvenio-v17';
+const CACHE = 'miconvenio-v18';
 // Programa de la búsqueda inteligente (versión fija): se guarda aparte y no se borra al actualizar.
 const LIB = 'miconvenio-ia-lib';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './qr.png'];
