@@ -83,7 +83,7 @@ node src/pruebas/ia.js "mi jefe me grita" "frase nueva" # prueba completa en nav
 `src/pruebas/ia.js` bloquea el service worker a propósito: si no, `sw.js` atiende las peticiones a jsDelivr y la redirección a los archivos locales no funciona.
 
 Para publicar:
-1. Sube la versión en `sw.js` (`miconvenio-vN` → `vN+1`). No es imprescindible para `index.html`, que se pide siempre a la red sin caché, pero renueva el resto de archivos.
+1. Sube la versión en `sw.js` (`miconvenio-vN` → `vN+1`) **antes** de `python3 src/build.py`: ese número, con la fecha, es la «Versión N · dd/mm/aaaa» que se ve al final de Inicio. Además renueva el resto de archivos guardados sin conexión.
 2. Haz commit en `main` y `git push origin main`. GitHub Pages despliega en 1-2 minutos. Puedes comprobarlo con `gh api "repos/Alvarobonilla1980/mi-convenio/actions/runs?per_page=3"`.
 3. Dile al usuario que lo verá cuando abra la app con conexión: le saldrá arriba «Hay una versión nueva de la app → Actualizar». Si no aparece, que la cierre del todo y la vuelva a abrir.
 

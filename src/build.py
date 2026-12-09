@@ -17,6 +17,10 @@ for x in a:
 s=json.dumps(a,ensure_ascii=False).replace('</','<\\/')
 html=open(os.path.join(D,'app.html'),encoding='utf-8').read()
 assert html.count('__ARTS__')==1
+# número de versión = el de la caché de sw.js (miconvenio-vNN), con la fecha del día
+import datetime
+v=re.search(r"miconvenio-v(\d+)",open(os.path.join(D,'..','sw.js'),encoding='utf-8').read()).group(1)
+ver=f"{v} · {datetime.date.today().strftime('%d/%m/%Y')}"
 out=os.path.join(D,'..','index.html')
-open(out,'w',encoding='utf-8').write(html.replace('__ARTS__',s))
+open(out,'w',encoding='utf-8').write(html.replace('__ARTS__',s).replace('__VER__',ver))
 print('index.html montado:',os.path.getsize(out),'bytes')
