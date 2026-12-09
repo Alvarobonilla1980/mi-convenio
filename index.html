@@ -293,6 +293,7 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
     <label>¿Cuándo entraste en la empresa?<input id="ing" type="date"></label>
     <div class="or">o, si no recuerdas la fecha</div>
     <div class="two"><label>Años<input id="anos" type="number" inputmode="numeric" min="0" max="50"></label><label>Meses<input id="meses" type="number" inputmode="numeric" min="0" max="11"></label></div>
+    <label class="ck"><input id="noche" type="checkbox"> Trabajo de noche (entre las 22:00 y las 6:00)</label>
     <button class="go" id="psok">Listo</button>
   </div>
 </div></div>
@@ -527,7 +528,7 @@ function salario(R){const S_=R.sal;return[
  {t:S.px.length?'Bruto anual (sin tus pluses)':'Bruto anual',v:eur(S_.anual),d:'Salario base y antigüedad de todo el año (las 2 pagas extra incluidas), sin contar pluses ni horas extra.',c:C(29)},
  ...(S.px.length?[{t:'Bruto anual con tus pluses',v:eur(cobro(S_).anual),d:'Lo mismo, sumando cada plus en las 12 nóminas y, si lo cobras también en las pagas extra, en las 2 pagas.',c:C(29)}]:[]),
  {t:'Plus de festividad',v:eur(S_.fe)+' / 8 h',d:`${eur(S_.fe/8)} por cada hora en domingo o festivo, y además recuperas el descanso. En festivos especiales (1 ene, 25 dic, y 24 y 31 dic desde las 20:00): ${eur(S_.fe*1.6)} por 8 h.`,c:C(35)},
- {t:'Hora ordinaria (aprox.)',v:eur(S_.h)+'/h',d:`Salario base con las 2 pagas extra (${eur(S_.b*14)} al año)${S_.hpx?` más tu plus de puesto (${eur(S_.hpx)} al año)`:' más el plus de puesto, si lo cobras (añádelo abajo en «Tus otros pluses»)'}, entre las 1.672 h de jornada anual. La antigüedad no cuenta. Con esto: nocturnidad ≈ +${eur(S_.h*.25)}/h, hora extra (× 1,4) ≈ ${eur(S_.h*1.4)}, disponibilidad ≈ ${eur(S_.dia*.25)} por jornada.`,c:C(115)+C(34)+C(37)+C(36)}]}
+ {t:'Hora ordinaria (aprox.)',v:eur(S_.h)+'/h',d:`Salario base con las 2 pagas extra (${eur(S_.b*14)} al año)${S_.hpx?` más tu plus de puesto (${eur(S_.hpx)} al año)`:' más el plus de puesto, si lo cobras (añádelo abajo en «Tus otros pluses»)'}, entre las 1.672 h de jornada anual. La antigüedad no cuenta. Con esto: ${S.noche?`nocturnidad ≈ +${eur(S_.h*.25)}/h, `:''}hora extra (× 1,4) ≈ ${eur(S_.h*1.4)}, disponibilidad ≈ ${eur(S_.dia*.25)} por jornada.`,c:C(115)+C(34)+C(37)+C(36)}]}
 
 /* ---------- Resumen ---------- */
 function resumen(R){
@@ -632,7 +633,7 @@ function render(){
    <div class="sect"><h3>Tu sueldo</h3></div>${list(salario(R))}${pxl}<div class="note">${SALNOTE}</div>`;
  }else dn+=`<div class="note" style="margin-top:0">${R.g==='C'?'Tu puesto no figura en la tabla salarial de centros especiales de empleo 2026.':'Para tu tipo de centro aún no están cargadas las tablas salariales (Anexo II, art. 26): aquí ves las reglas y las cantidades fijas del texto.'}</div>`;
  if(!R.sal)dn+=pxl+(ps?`<div class="note">Tus pluses suman ${eur(ps)} al mes.</div>`:'');
- dn+=`<div class="sect"><h3>Pluses y complementos</h3></div>${list(pluses(R))}`;
+ dn+=`<div class="sect"><h3>Pluses y complementos</h3></div>${list(pluses(R).filter(x=>S.noche||x.t!=='Nocturnidad'))}`;
  if(R.g==='C')dn+=tablaSal(R);
  $('#v-dinero').innerHTML=dn;
  renderPerm();
@@ -656,7 +657,8 @@ ingEl.value=S.ing||'';syncIng();
 ingEl.addEventListener('change',()=>{S.ing=pd8(ingEl.value)&&ingEl.value<=ingEl.max?ingEl.value:'';if(!S.ing)ingEl.value='';syncIng();save();render()});
 ['anos','meses'].forEach(k=>{const el=$('#'+k);el.value=S[k];el.addEventListener('input',()=>{let v=Math.max(0,Math.min(k==='anos'?50:11,parseInt(el.value)||0));S[k]=v;S.ing='';ingEl.value='';save();render()})});
 /* Hoja de perfil */
-const openPS=(first)=>{$('#pst').textContent=first?'¡Bienvenido/a!':'Tus datos';$('#psp').textContent=first?'Dinos dónde trabajas, tu puesto y cuándo entraste. Con eso te calculamos vacaciones, sueldo y permisos. Se guarda solo en tu móvil.':'Con esto calculamos tus vacaciones, sueldo y permisos.';$('#ps').classList.add('on')};
+$('#noche').addEventListener('change',e=>{S.noche=e.target.checked;save();render()});
+const openPS=(first)=>{$('#noche').checked=!!S.noche;$('#pst').textContent=first?'¡Bienvenido/a!':'Tus datos';$('#psp').textContent=first?'Dinos dónde trabajas, tu puesto y cuándo entraste. Con eso te calculamos vacaciones, sueldo y permisos. Se guarda solo en tu móvil.':'Con esto calculamos tus vacaciones, sueldo y permisos.';$('#ps').classList.add('on')};
 const closePS=()=>{$('#ps').classList.remove('on');save()};
 document.addEventListener('click',e=>{if(e.target.closest('#pbtn,[data-ps]'))openPS(false);if(e.target.id==='ps'||e.target.closest('#psx,#psok'))closePS()});
 
