@@ -445,7 +445,7 @@ function pluses(R){
  {t:'Plus de festividad',v:'Por cada 8 h',d:'Por trabajar en domingo o festivo cobras el plus de la tabla salarial (por módulo de 8 h; por hora, el importe entre 8) y además recuperas el descanso.',c:C(35)},
  {t:'Festivos especiales',v:'+60 % del plus',d:'1 de enero, 25 de diciembre, y el 24 y el 31 de diciembre desde las 20:00: el plus de festividad sube un 60 % más.',c:C(35)},
  {t:'Plus de disponibilidad',v:'25 % salario diario',d:'Por cada jornada que la empresa te pida estar localizable. Debes poder llegar en menos de 2 h; desde que llegas es trabajo efectivo. Es voluntario y revocable por ambas partes.',c:C(36)},
- {t:'Horas extraordinarias',v:'+75 % mínimo',d:`Se pagan al menos un 75 % más que la hora ordinaria, o se compensan con días de permiso si hay acuerdo.${R.g==='C'?' Las personas trabajadoras con discapacidad de un CEE no pueden hacer horas extra.':''}`,c:C(37)},
+ {t:'Horas extraordinarias',v:'Hora ordinaria × 1,4',d:`Se pagan a la hora ordinaria multiplicada por 1,4 (un 40 % más), o se compensan con días de permiso si hay acuerdo.${R.g==='C'?' Las personas trabajadoras con discapacidad de un CEE no pueden hacer horas extra.':''}`,c:C(37)},
  {t:'Vigilancia de transporte',v:'117,04 € / 171,68 €',d:'Si viajas en el mismo vehículo que las personas usuarias y te encargan vigilarlas fuera de tu jornada: 117,04 € con 1 h diaria, 171,68 € con 2 h. Es voluntario. Si es dentro de tu jornada no se cobra.',c:C(32)},
  {t:'Vigilancia de comedor',v:'70,21 € / 132,68 €',d:'Gratificación mensual por vigilar el comedor fuera de tu jornada: 70,21 € con 1 h diaria, 132,68 € con 2 h.',c:C(32)},
  {t:'Dar de comer',v:'117,04 € / 171,68 €',d:'Gratificación mensual: 117,04 € por 1 h diaria, 171,68 € por 2 h. Si lo haces dentro de tu jornada no se cobra, pero comes gratis.',c:C(32)},
@@ -455,7 +455,7 @@ function pluses(R){
  {t:'Manutención',v:'Máx. 50 % del menú',d:'Si usas el comedor o alojamiento de la empresa por acuerdo, pagas como mucho la mitad del coste del menú.',c:C(38)},
  {t:'Complementos por cargo',v:'En 14 pagas',d:'Si te encargan un cargo funcional, cobras el complemento de la tabla mientras lo ejerzas.',c:C(30)},
  {t:'Funciones superiores',v:'Cobras la superior',d:'Si haces funciones de un puesto mejor pagado cobras esa retribución; si pasa de 6 meses en un año, tienes derecho a ese puesto (si tienes la titulación y no es una sustitución).',c:C(23)}];
- if(R.sal){const S_=R.sal;L[0].v=`${R.tri} × ${eur(S_.tr)}`;L[2].v=`+25 % ≈ ${eur(S_.h*.25)}/h`;L[3].v=`${eur(S_.fe)} / 8 h`;L[4].v=eur(S_.fe*1.6)+' / 8 h';L[5].v=`≈ ${eur(S_.dia*.25)}/día`;L[6].v=`≥ ${eur(S_.h*1.75)}/h`}
+ if(R.sal){const S_=R.sal;L[0].v=`${R.tri} × ${eur(S_.tr)}`;L[2].v=`+25 % ≈ ${eur(S_.h*.25)}/h`;L[3].v=`${eur(S_.fe)} / 8 h`;L[4].v=eur(S_.fe*1.6)+' / 8 h';L[5].v=`≈ ${eur(S_.dia*.25)}/día`;L[6].v=`≈ ${eur(S_.h*1.4)}/h`}
  if(R.p.smi)L.push({t:'Subida del SMI',v:'Como mínimo igual',d:'Si sube el salario mínimo, tu salario sube como mínimo en el mismo porcentaje.',c:C(120)});
  return L;
 }
@@ -524,7 +524,7 @@ function salario(R){const S_=R.sal;return[
  {t:S.px.length?'Bruto anual (sin tus pluses)':'Bruto anual',v:eur(S_.anual),d:'Salario base y antigüedad de todo el año (las 2 pagas extra incluidas), sin contar pluses ni horas extra.',c:C(29)},
  ...(S.px.length?[{t:'Bruto anual con tus pluses',v:eur(cobro(S_).anual),d:'Lo mismo, sumando cada plus en las 12 nóminas y, si lo cobras también en las pagas extra, en las 2 pagas.',c:C(29)}]:[]),
  {t:'Plus de festividad',v:eur(S_.fe)+' / 8 h',d:`${eur(S_.fe/8)} por cada hora en domingo o festivo, y además recuperas el descanso. En festivos especiales (1 ene, 25 dic, y 24 y 31 dic desde las 20:00): ${eur(S_.fe*1.6)} por 8 h.`,c:C(35)},
- {t:'Hora ordinaria (aprox.)',v:eur(S_.h)+'/h',d:`Bruto anual entre las 1.672 h de jornada anual. Con esto: nocturnidad ≈ +${eur(S_.h*.25)}/h, hora extra mínima ≈ ${eur(S_.h*1.75)}, disponibilidad ≈ ${eur(S_.dia*.25)} por jornada.`,c:C(115)+C(34)+C(37)+C(36)}]}
+ {t:'Hora ordinaria (aprox.)',v:eur(S_.h)+'/h',d:`Bruto anual entre las 1.672 h de jornada anual. Con esto: nocturnidad ≈ +${eur(S_.h*.25)}/h, hora extra (× 1,4) ≈ ${eur(S_.h*1.4)}, disponibilidad ≈ ${eur(S_.dia*.25)} por jornada.`,c:C(115)+C(34)+C(37)+C(36)}]}
 
 /* ---------- Resumen ---------- */
 function resumen(R){
