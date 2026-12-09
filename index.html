@@ -185,7 +185,7 @@ details.tbl{background:var(--sf);border:1px solid var(--ln);border-radius:18px;p
 .tw{overflow-x:auto;margin:0 -14px;padding:0 14px}table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:right;padding:7px 5px;white-space:nowrap;border-bottom:1px solid var(--ln)}th:first-child,td:first-child{text-align:left;white-space:normal}thead th{font-size:12px;color:var(--mu);font-weight:700;vertical-align:bottom}tr.tg th{text-align:left;background:var(--sf2);font-size:12.5px;color:var(--mu)}tr.me td{background:var(--acs);font-weight:800}td small{color:var(--ac)}.tn{font-size:12.5px;color:var(--mu);padding:10px 0 14px}
 .qr{width:min(260px,70vw);height:auto;justify-self:center;border-radius:18px;border:1px solid var(--ln)}.shb{display:grid;gap:8px}.shb .pill{justify-content:center;min-height:48px;font-size:15px}.pill.sec{background:var(--sf2);color:var(--ink)}.shu{text-align:center;color:var(--mu);font-size:13.5px}
 .cb{display:flex;gap:8px;flex-wrap:wrap;width:100%}.sg{display:inline-flex;align-items:center;text-decoration:none}.m.b .sg{margin-top:4px;min-height:38px}
-.wa{display:inline-flex;align-items:center;text-decoration:none;background:#1f9d55;color:#fff}.wa[hidden]{display:none}.m.b .wa{margin-top:8px;min-height:38px}
+.wa{display:inline-flex;align-items:center;text-decoration:none;background:#1f9d55;color:#fff}.wa[hidden],.fm label[hidden]{display:none}.m.b .wa{margin-top:8px;min-height:38px}
 
 .ver{text-align:center;color:var(--mu);font-size:13px;font-weight:700;margin:18px 0 0}
 footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
@@ -248,7 +248,7 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
   <div class="sect"><h3>Tu ficha</h3></div>
   <div id="ficha"></div>
   <div class="credit"><span class="ri c-g"><svg class="ic"><use href="#i-heart"/></svg></span><div><span>App creada por</span><b>Álvaro Bonilla</b></div><div class="cb"><button class="pill" data-share>Compartir la app</button><a class="pill sg" id="sgb" target="_blank" rel="noopener">Enviar sugerencia</a><a class="pill wa" id="wab" target="_blank" rel="noopener" hidden>WhatsApp</a></div></div>
-  <p class="ver">Versión 25 · 09/12/2026</p>
+  <p class="ver">Versión 26 · 09/12/2026</p>
   <footer>Herramienta orientativa hecha a partir del texto publicado en el DOGV (Resolución de 2 de agosto de 2021). Ante cualquier duda manda el texto oficial, tu calendario laboral y la Comisión Paritaria (art. 7, feadcv@telefonica.net). Salarios: tabla de centros especiales de empleo 2026 (DOGV de 21/08/2026).</footer>
 </section>
 <section class="view" id="v-vacaciones"></section>
@@ -297,6 +297,7 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
     <div class="or">o, si no recuerdas la fecha</div>
     <div class="two"><label>Años<input id="anos" type="number" inputmode="numeric" min="0" max="50"></label><label>Meses<input id="meses" type="number" inputmode="numeric" min="0" max="11"></label></div>
     <label class="ck"><input id="noche" type="checkbox"> Trabajo de noche (entre las 22:00 y las 6:00)</label>
+    <label id="nhl" hidden>¿Cuántas horas de noche haces al mes?<input id="nh" type="number" inputmode="numeric" min="1" max="250" placeholder="139 (toda la jornada de noche)"></label>
     <button class="go" id="psok">Listo</button>
   </div>
 </div></div>
@@ -387,7 +388,8 @@ const PXC=['var(--ok)','#1fa6a0','#e0663f','#c25bc9','#3f8fe0','#9a7b2f'],pxCol=
 const pxH=x=>x.h??/puesto/i.test(x.n);
 const pxSum=()=>S.px.reduce((a,x)=>a+x.v,0),pxPag=()=>S.px.filter(x=>x.p).reduce((a,x)=>a+x.v,0);
 /* S.pr: pagas extra prorrateadas en 12 mensualidades (art. 29, si se pacta con la empresa). Lo que cobras al mes y al año, con tus pluses: */
-const cobro=sal=>{const ps=pxSum(),pp=pxPag(),anual=sal.mes*14+ps*12+pp*2;return{ps,anual,mes:S.pr?anual/12:sal.mes+ps,extra:sal.mes+pp}};
+const NHD=139,nHoras=()=>S.nh>0?S.nh:NHD,noct=sal=>S.noche&&sal?Math.round(sal.h*.25*nHoras()*100)/100:0;
+const cobro=sal=>{const ps=pxSum(),pp=pxPag(),nt=noct(sal),anual=sal.mes*14+(ps+nt)*12+pp*2;return{ps,nt,anual,mes:S.pr?anual/12:sal.mes+ps+nt,extra:sal.mes+pp}};
 const tipo=()=>TIPOS.find(t=>t.id===S.tipo)||TIPOS[6];
 const puestos=()=>LISTS[tipo().g].flatMap(([,l])=>l);
 const pto=()=>puestos().find(p=>p.n===S.pto)||puestos()[0];
@@ -524,12 +526,13 @@ function permisos(R){
 function salario(R){const S_=R.sal;return[
  {t:'Salario base',v:eur(S_.b)+'/mes',d:'Según la tabla salarial de tu puesto.',c:C(22)+C(26)},
  {t:'Antigüedad',v:eur(S_.an_)+'/mes',d:`${R.tri} ${R.tri===1?'trienio':'trienios'} × ${eur(S_.tr)}. El próximo trienio (+${eur(S_.tr)}/mes) vence dentro de ${cu(R,(R.tri+1)*36)}.`,c:C(28)},
+ ...(noct(S_)?[{t:'Plus de nocturnidad',v:eur(noct(S_))+'/mes',d:`${nHoras()} h de noche al mes (de 22:00 a 6:00) × ${eur(S_.h*.25)}, que es el 25 % de tu hora ordinaria. ${S.nh>0?'':'Hemos puesto 139 h, como si toda tu jornada fuera de noche. '}Cambia las horas en «Mis datos». No se cobra en las pagas extra.`,c:C(34)}]:[]),
  ...S.px.map(x=>({t:esc(x.n),v:eur(x.v)+'/mes',d:`Plus que has añadido tú (míralo en tu nómina). ${x.p?'También lo cobras en las pagas extra.':'Solo en las 12 mensualidades, no en las pagas extra.'} Puedes quitarlo abajo, en «Tus otros pluses».`,c:''})),
- {t:S.px.length?'Total mensual (sin tus pluses)':'Total mensual',v:eur(S_.mes),d:'Salario base más antigüedad. Bruto, antes de IRPF y Seguridad Social.',c:C(22)},
- ...(S.px.length?[{t:'Total mensual con tus pluses',v:eur(S_.mes+pxSum()),d:'Salario base, antigüedad y cada uno de tus pluses. Bruto, antes de IRPF y Seguridad Social'+(S.pr?'; sin contar las pagas extra prorrateadas.':'.'),c:C(22)}]:[]),
+ {t:S.px.length||noct(S_)?'Total mensual (sin tus pluses)':'Total mensual',v:eur(S_.mes),d:'Salario base más antigüedad. Bruto, antes de IRPF y Seguridad Social.',c:C(22)},
+ ...(S.px.length||noct(S_)?[{t:'Total mensual con tus pluses',v:eur(S_.mes+pxSum()+noct(S_)),d:'Salario base, antigüedad y cada uno de tus pluses. Bruto, antes de IRPF y Seguridad Social'+(S.pr?'; sin contar las pagas extra prorrateadas.':'.'),c:C(22)}]:[]),
  (S.pr?{t:'Pagas extraordinarias',v:'Prorrateadas',d:`Las 2 pagas (2 × ${eur(S_.mes+pxPag())}) repartidas en las 12 nóminas: +${eur((S_.mes+pxPag())/6)} al mes. Solo si lo pactas con la empresa y no se venía haciendo antes.`,c:C(29)}:{t:'Pagas extraordinarias',v:'2 × '+eur(S_.mes+pxPag()),d:(pxPag()?`Salario base, antigüedad y los pluses que cobras también en las pagas (${eur(pxPag())})`:'Salario base más antigüedad')+', antes del 1 de julio y del 23 de diciembre. Si lo pactas con la empresa, se pueden prorratear en las 12 nóminas.',c:C(29)}),
- {t:S.px.length?'Bruto anual (sin tus pluses)':'Bruto anual',v:eur(S_.anual),d:'Salario base y antigüedad de todo el año (las 2 pagas extra incluidas), sin contar pluses ni horas extra.',c:C(29)},
- ...(S.px.length?[{t:'Bruto anual con tus pluses',v:eur(cobro(S_).anual),d:'Lo mismo, sumando cada plus en las 12 nóminas y, si lo cobras también en las pagas extra, en las 2 pagas.',c:C(29)}]:[]),
+ {t:S.px.length||noct(S_)?'Bruto anual (sin tus pluses)':'Bruto anual',v:eur(S_.anual),d:'Salario base y antigüedad de todo el año (las 2 pagas extra incluidas), sin contar pluses ni horas extra.',c:C(29)},
+ ...(S.px.length||noct(S_)?[{t:'Bruto anual con tus pluses',v:eur(cobro(S_).anual),d:'Lo mismo, sumando cada plus en las 12 nóminas y, si lo cobras también en las pagas extra, en las 2 pagas.',c:C(29)}]:[]),
  {t:'Plus de festividad',v:eur(S_.fe)+' / 8 h',d:`${eur(S_.fe/8)} por cada hora en domingo o festivo, y además recuperas el descanso. En festivos especiales (1 ene, 25 dic, y 24 y 31 dic desde las 20:00): ${eur(S_.fe*1.6)} por 8 h.`,c:C(35)},
  {t:'Hora ordinaria (aprox.)',v:eur(S_.h)+'/h',d:`Salario base con las 2 pagas extra (${eur(S_.b*14)} al año)${S_.hpx?` más tu plus de puesto (${eur(S_.hpx)} al año)`:' más el plus de puesto, si lo cobras (añádelo abajo en «Tus otros pluses»)'}, entre las 1.672 h de jornada anual. La antigüedad no cuenta. Con esto: ${S.noche?`nocturnidad ≈ +${eur(S_.h*.25)}/h, `:''}hora extra (× 1,4) ≈ ${eur(S_.h*1.4)}, disponibilidad ≈ ${eur(S_.dia*.25)} por jornada.`,c:C(115)+C(34)+C(37)+C(36)}]}
 
@@ -614,7 +617,7 @@ function render(){
  const pr=Math.round((36-R.prox)/36*100);
  $('#tiles').innerHTML=
   tile('#vacaciones','sun','','Vacaciones',R.big,esc(R.bigs),'','y')+
-  (R.sal?tile('#dinero','euro','g','Sueldo al mes',eur(cobro(R.sal).mes).replace(',00',''),(S.px.length?'base + antigüedad + tus pluses':'base + antigüedad')+(S.pr?', pagas prorrateadas':'')+', bruto'):tile('#inicio','clock','','Jornada',shortJor(),'de promedio'))+
+  (R.sal?tile('#dinero','euro','g','Sueldo al mes',eur(cobro(R.sal).mes).replace(',00',''),(S.px.length||noct(R.sal)?'base + antigüedad + tus pluses':'base + antigüedad')+(S.pr?', pagas prorrateadas':'')+', bruto'):tile('#inicio','clock','','Jornada',shortJor(),'de promedio'))+
   tile('#dinero','trend','g','Trienios',String(R.tri),`próximo en ${falta(R,(R.tri+1)*36)}`,`<div class="bar" aria-hidden="true"><i style="width:${pr}%"></i></div>`)+
   tile('#inicio','plus','r','Si estás de baja',String(R.it.k),esc(R.it.ks));
  const fi=resumen(R);fi.forEach(x=>{if(x.t==='Tu jornada')x.v=shortJor()});
@@ -631,8 +634,8 @@ function render(){
  if(R.sal){const S_=R.sal,K=cobro(S_),mes=K.mes,pr=S.pr?(S_.mes*2+pxPag()*2)/12:0,w=v=>v/mes*100;
   dn+=`<div class="big w"><small>Cobras al mes (bruto)</small><b>${eur(mes)}</b><span>${eur(K.anual)} al año${S.pr?' en 12 nóminas, con las pagas extra repartidas':`: 12 nóminas y 2 pagas extra de ${eur(K.extra)}`}</span>
    <div class="seg" role="group" aria-label="Pagas extra"><button data-pr="0" class="${S.pr?'':'on'}" aria-pressed="${!S.pr}">2 pagas extra</button><button data-pr="1" class="${S.pr?'on':''}" aria-pressed="${!!S.pr}">Prorrateadas</button></div>
-   <div class="stack" aria-hidden="true"><i style="width:${w(S_.b)}%;background:var(--nv2)"></i><i style="width:${w(S_.an_)}%;background:var(--yl)"></i>${S.px.map((x,i)=>`<i style="width:${w(x.v)}%;background:${pxCol(i)}"></i>`).join('')}${pr?`<i style="width:${w(pr)}%;background:#8e6fd8"></i>`:''}</div>
-   <div class="leg"><span><i style="background:var(--nv2)"></i>Base ${eur(S_.b)}</span><span><i style="background:var(--yl)"></i>Antigüedad ${eur(S_.an_)}</span>${S.px.map((x,i)=>`<span><i style="background:${pxCol(i)}"></i>${esc(x.n)} ${eur(x.v)}</span>`).join('')}${pr?`<span><i style="background:#8e6fd8"></i>Pagas extra ${eur(pr)}</span>`:''}</div></div>
+   <div class="stack" aria-hidden="true"><i style="width:${w(S_.b)}%;background:var(--nv2)"></i><i style="width:${w(S_.an_)}%;background:var(--yl)"></i>${K.nt?`<i style="width:${w(K.nt)}%;background:#3b3f8f"></i>`:''}${S.px.map((x,i)=>`<i style="width:${w(x.v)}%;background:${pxCol(i)}"></i>`).join('')}${pr?`<i style="width:${w(pr)}%;background:#8e6fd8"></i>`:''}</div>
+   <div class="leg"><span><i style="background:var(--nv2)"></i>Base ${eur(S_.b)}</span><span><i style="background:var(--yl)"></i>Antigüedad ${eur(S_.an_)}</span>${K.nt?`<span><i style="background:#3b3f8f"></i>Nocturnidad ${eur(K.nt)}</span>`:''}${S.px.map((x,i)=>`<span><i style="background:${pxCol(i)}"></i>${esc(x.n)} ${eur(x.v)}</span>`).join('')}${pr?`<span><i style="background:#8e6fd8"></i>Pagas extra ${eur(pr)}</span>`:''}</div></div>
    <div class="sect"><h3>Tu sueldo</h3></div>${list(salario(R))}${pxl}<div class="note">${SALNOTE}</div>`;
  }else dn+=`<div class="note" style="margin-top:0">${R.g==='C'?'Tu puesto no figura en la tabla salarial de centros especiales de empleo 2026.':'Para tu tipo de centro aún no están cargadas las tablas salariales (Anexo II, art. 26): aquí ves las reglas y las cantidades fijas del texto.'}</div>`;
  if(!R.sal)dn+=pxl+(ps?`<div class="note">Tus pluses suman ${eur(ps)} al mes.</div>`:'');
@@ -660,8 +663,9 @@ ingEl.value=S.ing||'';syncIng();
 ingEl.addEventListener('change',()=>{S.ing=pd8(ingEl.value)&&ingEl.value<=ingEl.max?ingEl.value:'';if(!S.ing)ingEl.value='';syncIng();save();render()});
 ['anos','meses'].forEach(k=>{const el=$('#'+k);el.value=S[k];el.addEventListener('input',()=>{let v=Math.max(0,Math.min(k==='anos'?50:11,parseInt(el.value)||0));S[k]=v;S.ing='';ingEl.value='';save();render()})});
 /* Hoja de perfil */
-$('#noche').addEventListener('change',e=>{S.noche=e.target.checked;save();render()});
-const openPS=(first)=>{$('#noche').checked=!!S.noche;$('#pst').textContent=first?'¡Bienvenido/a!':'Tus datos';$('#psp').textContent=first?'Dinos dónde trabajas, tu puesto y cuándo entraste. Con eso te calculamos vacaciones, sueldo y permisos. Se guarda solo en tu móvil.':'Con esto calculamos tus vacaciones, sueldo y permisos.';$('#ps').classList.add('on')};
+$('#noche').addEventListener('change',e=>{S.noche=e.target.checked;$('#nhl').hidden=!S.noche;save();render()});
+$('#nh').addEventListener('input',e=>{const v=parseInt(e.target.value,10);S.nh=v>0&&v<=250?v:0;save();render()});
+const openPS=(first)=>{$('#noche').checked=!!S.noche;$('#nhl').hidden=!S.noche;$('#nh').value=S.nh>0?S.nh:'';$('#pst').textContent=first?'¡Bienvenido/a!':'Tus datos';$('#psp').textContent=first?'Dinos dónde trabajas, tu puesto y cuándo entraste. Con eso te calculamos vacaciones, sueldo y permisos. Se guarda solo en tu móvil.':'Con esto calculamos tus vacaciones, sueldo y permisos.';$('#ps').classList.add('on')};
 const closePS=()=>{$('#ps').classList.remove('on');save()};
 document.addEventListener('click',e=>{if(e.target.closest('#pbtn,[data-ps]'))openPS(false);if(e.target.id==='ps'||e.target.closest('#psx,#psok'))closePS()});
 
