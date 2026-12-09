@@ -760,6 +760,12 @@ const CLAR=()=>`<p>¿Para qué necesitas el permiso? Elige lo que más se parezc
 const TEMAS=()=>qa(['¿Cuánto cobro?','¿Cuántas vacaciones tengo?','Pluses','Necesito un permiso','Baja por enfermedad','Excedencia','Reducción de jornada']);
 
 const INT=[
+ ['erte',/\berte\b|expediente de regulacion|regulacion temporal|regulacion de empleo/,()=>`<p><b>Si estás en un ERTE</b> (expediente de regulación temporal de empleo), tu contrato sigue vivo pero queda en pausa o con menos horas. El convenio no lo regula: se aplica el Estatuto de los Trabajadores (art. 47).</p><ul>
+<li><b>ERTE de suspensión</b> (no trabajas esos días): la empresa no te paga el sueldo y cobras la prestación por desempleo del SEPE. Como no tienes que ir a trabajar, esos días no hay permisos retribuidos (por ejemplo, por hospitalización de un familiar): no hay jornada de la que ausentarse.</li>
+<li><b>ERTE de reducción de jornada</b> (trabajas menos horas): los días que trabajas tienes tus permisos como siempre. Cobras la parte de sueldo de las horas que trabajas y el SEPE te paga el resto en proporción.</li>
+<li><b>Vacaciones y pagas extra</b>: el tiempo en suspensión puede reducir en proporción los días de vacaciones y la parte de las pagas extra que paga la empresa.</li>
+<li>Al terminar el ERTE vuelves a tu puesto en las mismas condiciones.</li></ul>
+<p>Cada ERTE tiene sus condiciones (fechas, porcentaje de reducción, quién queda afectado). Pide a la empresa la comunicación por escrito y consulta con tu delegado o delegada.</p>`],
  ['vac',/vacacion|verano|agosto|vacas/,()=>`<p>Con tu perfil (${esc(R.p.n)}, ${esc(R.t.n)}):</p><ul>${R.V.slice(0,2).map(v=>`<li><b>${v.t}:</b> ${v.v}. ${v.d} ${v.c}</li>`).join('')}</ul>${/baja|enferm|it\b|coincid/.test(lastQ)?ans(R.V[2]):''}`],
  ['ss',/semana santa|navidad|pascua/,()=>{const v=R.V.find(x=>/Semana|adicionales/.test(x.t));return v?ans(v):''}],
  ['ap',/asuntos propios|dias propios|libre disposicion|moscoso/,()=>R.g==='C'?ans(pick(permisos(R),'ap')):`<p>El convenio no recoge días de asuntos propios para tu tipo de centro: solo los centros especiales de empleo tienen 3 días ${C(117)}. Tienes los permisos retribuidos del ${C(49)} y el descanso de Semana Santa y Navidad.</p>`],
@@ -831,9 +837,9 @@ function reply(q){
  if(hits.length>1)hits=hits.filter(([id])=>id!=='perm');
  let out=hits.map(([id,,f])=>[id,f(c)]).filter(([,h])=>h).slice(0,2);
  // seguimiento: "¿y si es mi abuelo?" reutiliza el último tema
- if(!out.length&&lastInt&&words(q).length<=8&&(/^y\b/.test(lastQ)||(c.kin&&/^(hosp|bfam|med|red|exc)$/.test(lastInt))||((c.ue||c.prov||c.km||c.otra)&&/^(hosp|bfam|mud|km|die)$/.test(lastInt)))){const it=INT.find(([id])=>id===lastInt);if(it)out=[[it[0],it[2](c)]]}
+ if(!out.length&&lastInt&&words(q).length<=8&&((/^y\b/.test(lastQ)&&(c.kin||c.ue||c.prov||c.km||c.otra||words(q).length<=4))||(c.kin&&/^(hosp|bfam|med|red|exc)$/.test(lastInt))||((c.ue||c.prov||c.km||c.otra)&&/^(hosp|bfam|mud|km|die)$/.test(lastInt)))){const it=INT.find(([id])=>id===lastInt);if(it)out=[[it[0],it[2](c)]]}
  const fx=fixed.length?`<p style="font-size:13px;opacity:.75">He entendido ${fixed.map(([a,b])=>`«${esc(b)}» (escribiste «${esc(a)}»)`).join(', ')}</p>`:'';
- if(out.length){lastInt=out[0][0];return fx+out.map(([,h])=>h).join('')}
+ if(out.length){if(out[0][0]!=='erte')lastInt=out[0][0];return fx+out.map(([,h])=>h).join('')}
  FB=true;lastInt=null;const r=search(toks(lastQ));
  if(!r.length)return fx+`<p>No encuentro nada sobre eso en el convenio. Prueba a decirlo de otra forma o elige un tema:</p>`+TEMAS()+contactoTxt()+avisa(q);
  const qs=toks(lastQ);
