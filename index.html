@@ -410,14 +410,16 @@ function calc(){
   V.push({t:'Semana Santa y Navidad',v:'Como el alumnado',d:'Las mismas vacaciones que el calendario escolar fije cada año para el alumnado.',c:C(a2)});
   big='Escolar';bigs='vacaciones según calendario escolar';
  }else{
-  const mes=t.id==='aat'?'1 mes y 15 días':'1 mes';
+  const mes=t.id==='aat'?'1 mes y 15 días':'1 mes',nv=t.id==='aat'?45:30;
+  /* días laborables pasados a naturales: 22 laborables ≈ 30 naturales (5 de cada 7 días) */
+  const lab2nat=n=>Math.round(n*30/22);
   const av=g==='A'?106:g==='B'?112:g==='C'?116:122;
-  V.push({t:'Vacaciones de verano',v:mes,d:`Retribuidas, preferentemente en verano.${t.id==='aat'?' En los centros ambulatorios de atención temprana son un mes y quince días para todo el personal.':''}`,c:C(av)});
-  if(g==='C'){V.push({t:'Días adicionales',v:'6 días laborables',d:'Además del mes, seis días laborables más repartidos a lo largo del año.',c:C(116)});big='1 mes + 6';bigs='días laborables de vacaciones'}
+  V.push({t:'Vacaciones de verano',v:nv+' días naturales',d:`${mes==='1 mes'?'Un mes':'Un mes y quince días'} (${nv} días naturales), retribuidas y preferentemente en verano.${t.id==='aat'?' En los centros ambulatorios de atención temprana son un mes y quince días para todo el personal.':''}`,c:C(av)});
+  if(g==='C'){V.push({t:'Días adicionales',v:'≈ '+lab2nat(6)+' días naturales',d:`Además del mes, seis días laborables más repartidos a lo largo del año. En días naturales son unos ${lab2nat(6)} (6 días de trabajo de lunes a viernes, contando los fines de semana que quedan en medio). Si los coges sueltos, son 6 días que no trabajas.`,c:C(116)});big=(nv+lab2nat(6))+' días';bigs=`naturales al año (${nv} de verano + ${lab2nat(6)} adicionales)`}
   else{
    const a2=g==='A'?107:g==='B'?113:123;
-   V.push({t:'Semana Santa y Navidad',v:'13 días laborables',d:t.id==='res'?'Trece días laborables de descanso, preferentemente en Semana Santa y Navidad. Si no es posible, en otros periodos fijados en el calendario laboral, respetando las 1.612 h anuales.':'Trece días laborables de descanso durante Semana Santa y Navidad, respetando el cómputo anual de horas.',c:C(a2)});
-   big=mes==='1 mes'?'1 mes + 13':'1,5 meses + 13';bigs='días laborables de descanso';
+   V.push({t:'Semana Santa y Navidad',v:'≈ '+lab2nat(13)+' días naturales',d:`En días naturales son unos ${lab2nat(13)} (13 días de trabajo, contando los fines de semana que quedan en medio). `+(t.id==='res'?'Trece días laborables de descanso, preferentemente en Semana Santa y Navidad. Si no es posible, en otros periodos fijados en el calendario laboral, respetando las 1.612 h anuales.':'Trece días laborables de descanso durante Semana Santa y Navidad, respetando el cómputo anual de horas.'),c:C(a2)});
+   big=(nv+lab2nat(13))+' días';bigs=`naturales al año (${nv} de verano + ${lab2nat(13)} en Semana Santa y Navidad)`;
   }
  }
  V.push({t:'Si coincide con una baja o un permiso',v:'Se recuperan',d:'Si la IT, el permiso por nacimiento, cuidado del menor, adopción, lactancia acumulada o riesgo en el embarazo coinciden con las vacaciones de verano, se disfrutan después, aunque pase el año natural.',c:C(47)+(g==='C'?C(118):'')});
