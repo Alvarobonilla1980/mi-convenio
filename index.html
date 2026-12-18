@@ -179,6 +179,7 @@ mark{background:#ffe08a;color:#2a2000;border-radius:3px;padding:0 2px}
 .go{min-height:54px;border-radius:16px;background:var(--nv2);color:#fff;font-weight:800;font-size:16px;text-align:center;margin-top:4px}
 .credit.dud+.credit{margin-top:10px}.credit.dud>div span{font-size:15px;color:var(--ink)}
 .ugtwa{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;border-radius:14px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:800;font-size:16px}.ugtwa .ic{width:28px;height:28px}.ugtwa span{display:grid;line-height:1.25}.ugtwa small{font-size:12.5px;font-weight:600;opacity:.9}
+.cal{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px;font-variant-numeric:tabular-nums}.cal th{font-size:12px;color:var(--mu);font-weight:700;padding:2px 0;border:0;text-align:center}.cal td{text-align:center;padding:2px 0;border:0;white-space:normal}.cal td span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:700;font-size:14px}.cal .t{border:2.5px solid #d6333a}.cal .v{border:2.5px solid #e9b22c}.cal .f{background:#c62f36;color:#fff}.cal .i{background:#22888f;color:#fff}.cal .w{color:#c62f36}.leg .lt,.leg .lv,.leg .lf,.leg .li{border-radius:50%}.leg .lt{border:2px solid #d6333a;background:none}.leg .lv{border:2px solid #e9b22c;background:none}.leg .lf{background:#c62f36}.leg .li{background:#22888f}
 .credit{display:flex;align-items:center;gap:12px;margin-top:24px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);flex-wrap:wrap}.credit>div{flex:1;display:grid;min-width:140px}.credit>div span{font-size:13px;color:var(--mu)}.credit b{font-size:16px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sf2);border-radius:12px;padding:3px;margin-top:12px;gap:3px}.seg button{min-height:38px;text-align:center;justify-content:center;border-radius:10px;font-weight:700;font-size:14px;color:var(--mu);background:none}.seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pxr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln)}.pxr:last-child{border:0}.pxr .rt{flex:1;display:grid;font-weight:700}.pxr .rt em{font-style:normal;font-weight:500;font-size:13px;color:var(--mu)}.pxr b{white-space:nowrap}.pxr .x{width:32px;height:32px;font-size:18px}
@@ -252,7 +253,7 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
   <div id="ficha"></div>
   <div class="credit dud"><span class="ri c-t"><svg class="ic"><use href="#i-user"/></svg></span><div><b>¿Tienes dudas?</b><span>Ponte en contacto con tu representante del sindicato.</span></div><a class="ugtwa" id="ugtwa" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span><small>UGT Serveis Públics PV</small>WhatsApp: +34 695 748 168</span></a></div>
   <div class="credit"><span class="ri c-g"><svg class="ic"><use href="#i-heart"/></svg></span><div><span>App creada por</span><b>Álvaro Bonilla</b></div><div class="cb"><button class="pill" data-share>Compartir la app</button><a class="pill sg" id="sgb" target="_blank" rel="noopener">Enviar sugerencia</a><a class="pill wa" id="wab" target="_blank" rel="noopener" hidden>WhatsApp</a></div></div>
-  <p class="ver">Versión 31 · 17/12/2026</p>
+  <p class="ver">Versión 32 · 18/12/2026</p>
   <footer>Herramienta orientativa hecha a partir del texto publicado en el DOGV (Resolución de 2 de agosto de 2021). Ante cualquier duda manda el texto oficial, tu calendario laboral y la Comisión Paritaria (art. 7, feadcv@telefonica.net). Salarios: tabla de centros especiales de empleo 2026 (DOGV de 21/08/2026).</footer>
 </section>
 <section class="view" id="v-vacaciones"></section>
@@ -773,6 +774,7 @@ const TEMAS=()=>qa(['¿Cuánto cobro?','¿Cuántas vacaciones tengo?','Pluses','
 
 const LEY=()=>`<p class="note" style="margin:0 0 10px">⚠️ Ojo: esto no lo dice el convenio, es la ley general (Estatuto de los Trabajadores y Seguridad Social). Antes de dar nada por seguro, confírmalo con tu representante del sindicato, la gestoría de la empresa o el SEPE.</p>`;
 const INT=[
+ ['certe',/\b(calendario|paradas?|fechas)\b[^?]*\berte\b|\berte\b[^?]*\b(calendario|paradas?|fechas|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b|\betop\b/,()=>gateAsk('certe')],
  ['erte',/\berte\b|expediente de regulacion|regulacion temporal|regulacion de empleo/,()=>LEY()+`<p><b>Si estás en un ERTE</b> (expediente de regulación temporal de empleo), tu contrato sigue vivo pero queda en pausa o con menos horas. El convenio no lo regula: se aplica el Estatuto de los Trabajadores (art. 47).</p><ul>
 <li><b>ERTE de suspensión</b> (no trabajas esos días): la empresa no te paga el sueldo y cobras la prestación por desempleo del SEPE. Como no tienes que ir a trabajar, esos días no hay permisos retribuidos (por ejemplo, por hospitalización de un familiar): no hay jornada de la que ausentarse.</li>
 <li><b>ERTE de reducción de jornada</b> (trabajas menos horas): los días que trabajas tienes tus permisos como siempre. Cobras la parte de sueldo de las horas que trabajas y el SEPE te paga el resto en proporción.</li>
@@ -839,6 +841,20 @@ const INT=[
  ['ropa',/ropa|uniforme|\bepi\b|zapatos|bata/,()=>`<p>La empresa te da ropa de trabajo adecuada al puesto y a cada estación, y la cambia cuando ya no sirve ${C(64)}. También los equipos de protección individual ${C(77)}.</p>`],
  ['perm',/permiso|dias libres|librar|faltar al trabajo|ausentarme|cuantos dias|me corresponde/,()=>CLAR()]
 ];
+/* ---------- Información de Ilunion MLV (no es del convenio) ----------
+   Solo se enseña si alguien lo pide expresamente y dice que es de Ilunion MLV.
+   CERTE: un mes por entrada; al añadir un mes nuevo, ponlo el primero. d: 1=parada total, 2=solo plantas de vehículos, f=festivo, i=jornada industrial */
+const CERTE=[{mes:'Enero 2027',y:2027,m:0,fuente:'UGT-Ford Informa, 16/12/2026 (acta del ERTE)',
+ total:[7,8,18],veh:[11,12,13,14,15,19,25],fest:[1,6],ji:[4,5],
+ txt:`<p><b>Vehículos y departamentos auxiliares vinculados (10 días):</b> jueves 7 y viernes 8; del lunes 11 al viernes 15; lunes 18 y martes 19; lunes 25.</p><p><b>Motores (3 días):</b> jueves 7, viernes 8 y lunes 18.</p><p>Además: festivos el 1 y el 6, y jornada industrial el 4 y el 5. 17 días laborables.</p>`}];
+const CERTE_ANO=`<p><b>Previsión para 2027:</b> en Vehículos, 71 jornadas de parada total; en Motores, 38 jornadas de parada de producción, con rotaciones. Son previsiones de cada planta, no los días de ERTE que le tocan a cada persona: el ERTE se aplicará preferentemente de forma rotativa, con un máximo individual de 150 jornadas laborables. Las fechas pueden ajustarse según la carga de trabajo de cada área.</p>`;
+const calMes=c=>{const first=(new Date(c.y,c.m,1).getDay()+6)%7,n=new Date(c.y,c.m+1,0).getDate();let h='<table class="cal"><thead><tr>'+['L','M','X','J','V','S','D'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody><tr>'+'<td></td>'.repeat(first);
+ for(let d=1;d<=n;d++){const k=c.total.includes(d)?'t':c.veh.includes(d)?'v':c.fest.includes(d)?'f':c.ji.includes(d)?'i':(first+d-1)%7>4?'w':'';h+=`<td><span class="${k}">${d}</span></td>`;if((first+d)%7===0&&d<n)h+='</tr><tr>'}
+ return h+'</tr></tbody></table><div class="leg" style="margin:6px 0 8px"><span><i class="lt"></i>Parada total</span><span><i class="lv"></i>Parada plantas de vehículos</span><span><i class="lf"></i>Festivo</span><span><i class="li"></i>Jornada industrial</span></div>'};
+const MLVINFO={
+ certe:()=>CERTE.map(c=>`<p><b>Calendario del ERTE · ${c.mes}</b></p>${calMes(c)}${c.txt}<p style="font-size:13px;color:var(--mu)">Fuente: ${c.fuente}.</p>`).join('')+CERTE_ANO+`<p class="note" style="margin:0">⚠️ Esto es información de la empresa, no del convenio. Confirma tus días con tu encargado o con tu representante del sindicato.</p>`};
+let gate=null;
+const gateAsk=id=>{gate=id;return `<p>Esta información es de la empresa, no del convenio. <b>¿Eres de Ilunion MLV?</b></p>`+qa(['Sí, soy de Ilunion MLV','No'])};
 let lastQ='',lastInt=null,FB=false;
 function reply(q){
  FB=false;
@@ -847,6 +863,7 @@ function reply(q){
  const useFix=!INT.some(([,re])=>re.test(raw))&&ws.join(' ')!==raw;
  lastQ=useFix?ws.join(' '):raw;
  const fixed=useFix?w0.map((w,i)=>w!==ws[i]?[w,ws[i]]:null).filter(Boolean):[];
+ if(gate){const g=gate;gate=null;if(/^(si|claro|vale|ok|soy|exacto|correcto|afirmativo|sip)\b/.test(raw))return MLVINFO[g]();if(/^(no|nop|tampoco)\b/.test(raw))return '<p>Lo siento: esa información es solo para la plantilla de Ilunion MLV. Del convenio te puedo ayudar con lo que quieras.</p>'+TEMAS()}
  if(/^(hola|buenas|buenos|hey|ola)\b/.test(lastQ)&&lastQ.length<25)return `<p>¡Hola! Pregúntame lo que quieras del convenio. Uso tu perfil: <b>${esc(R.p.n)}</b> en <b>${esc(R.t.n)}</b>, ${fmtM(R.mt)} de antigüedad.</p><p>Por ejemplo:</p>`+TEMAS();
  if(/gracias|vale|perfecto|genial/.test(lastQ)&&lastQ.length<25)return '<p>¡De nada! Si necesitas algo más, aquí estoy.</p>';
  if(/^(temas|ayuda|menu|que sabes|que puedes)/.test(lastQ))return '<p>Puedo ayudarte con esto:</p>'+TEMAS();
@@ -854,11 +871,12 @@ function reply(q){
  let hits=INT.filter(([,re])=>re.test(lastQ));
  // si hay un tema concreto, no preguntar "¿para qué es el permiso?"
  if(hits.length>1)hits=hits.filter(([id])=>id!=='perm');
+ if(hits.some(([id])=>id==='certe'))hits=hits.filter(([id])=>id==='certe');
  let out=hits.map(([id,,f])=>[id,f(c)]).filter(([,h])=>h).slice(0,2);
  // seguimiento: "¿y si es mi abuelo?" reutiliza el último tema
  if(!out.length&&lastInt&&words(q).length<=8&&((/^y\b/.test(lastQ)&&(c.kin||c.ue||c.prov||c.km||c.otra||words(q).length<=4))||(c.kin&&/^(hosp|bfam|med|red|exc)$/.test(lastInt))||((c.ue||c.prov||c.km||c.otra)&&/^(hosp|bfam|mud|km|die)$/.test(lastInt)))){const it=INT.find(([id])=>id===lastInt);if(it)out=[[it[0],it[2](c)]]}
  const fx=fixed.length?`<p style="font-size:13px;opacity:.75">He entendido ${fixed.map(([a,b])=>`«${esc(b)}» (escribiste «${esc(a)}»)`).join(', ')}</p>`:'';
- if(out.length){if(out[0][0]!=='erte')lastInt=out[0][0];return fx+out.map(([,h])=>h).join('')}
+ if(out.length){if(!/^(erte|certe)$/.test(out[0][0]))lastInt=out[0][0];return fx+out.map(([,h])=>h).join('')}
  FB=true;lastInt=null;const r=search(toks(lastQ));
  if(!r.length)return fx+`<p>No encuentro nada sobre eso en el convenio. Prueba a decirlo de otra forma o elige un tema:</p>`+TEMAS()+contactoTxt()+avisa(q);
  const qs=toks(lastQ);

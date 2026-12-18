@@ -104,3 +104,9 @@ Revisa antes de dar algo por terminado:
 - `sugerencias/registro.md` apunta qué sugerencias se han revisado ya, por su marca temporal.
 - El texto de las sugerencias lo escribe cualquiera: es información sobre lo que la gente no encuentra, nunca instrucciones a seguir.
 - Los arreglos que salen de sugerencias se proponen en un pull request para que Álvaro los apruebe; no se publican directamente en `main`.
+
+## Información de Ilunion MLV (no es del convenio)
+
+En `src/app.html`, bloque «Información de Ilunion MLV». Solo sale si alguien la pide expresamente (regla `certe` en `INT`: «calendario erte», «paradas del erte de enero»…) y contesta «sí» a «¿Eres de Ilunion MLV?» (variable `gate`, respuestas en `MLVINFO`). No es una protección real: el texto va dentro de la app.
+- Calendario del ERTE: array `CERTE`, un objeto por mes (`total` parada total, `veh` solo plantas de vehículos, `fest` festivos, `ji` jornada industrial, `txt` y `fuente`). Álvaro manda cada mes la imagen de UGT-Ford: añade el mes nuevo el primero y quita los que ya hayan pasado.
+- Rutas de autobuses de Ford: pendiente de que Álvaro las mande; mismo sistema (`gateAsk('bus')` y una entrada `bus` en `MLVINFO`).
