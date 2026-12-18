@@ -180,6 +180,7 @@ mark{background:#ffe08a;color:#2a2000;border-radius:3px;padding:0 2px}
 .credit.dud+.credit{margin-top:10px}.credit.dud>div span{font-size:15px;color:var(--ink)}
 .ugtwa{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;border-radius:14px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:800;font-size:16px}.ugtwa .ic{width:28px;height:28px}.ugtwa span{display:grid;line-height:1.25}.ugtwa small{font-size:12.5px;font-weight:600;opacity:.9}
 .cal{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px;font-variant-numeric:tabular-nums}.cal th{font-size:12px;color:var(--mu);font-weight:700;padding:2px 0;border:0;text-align:center}.cal td{text-align:center;padding:2px 0;border:0;white-space:normal}.cal td span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:700;font-size:14px}.cal .t{border:2.5px solid #d6333a}.cal .v{border:2.5px solid #e9b22c}.cal .f{background:#c62f36;color:#fff}.cal .i{background:#22888f;color:#fff}.cal .w{color:#c62f36}.leg .lt,.leg .lv,.leg .lf,.leg .li{border-radius:50%}.leg .lt{border:2px solid #d6333a;background:none}.leg .lv{border:2px solid #e9b22c;background:none}.leg .lf{background:#c62f36}.leg .li{background:#22888f}
+.credit.mlv+.credit{margin-top:10px}.credit.mlv>div span{font-size:15px;color:var(--ink)}.pill.sec{background:var(--sf2);color:var(--ink)}.mlvb .lnk{color:var(--ac);font-weight:700;text-decoration:underline;display:inline;font-size:inherit}
 .credit{display:flex;align-items:center;gap:12px;margin-top:24px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);flex-wrap:wrap}.credit>div{flex:1;display:grid;min-width:140px}.credit>div span{font-size:13px;color:var(--mu)}.credit b{font-size:16px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sf2);border-radius:12px;padding:3px;margin-top:12px;gap:3px}.seg button{min-height:38px;text-align:center;justify-content:center;border-radius:10px;font-weight:700;font-size:14px;color:var(--mu);background:none}.seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pxr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln)}.pxr:last-child{border:0}.pxr .rt{flex:1;display:grid;font-weight:700}.pxr .rt em{font-style:normal;font-weight:500;font-size:13px;color:var(--mu)}.pxr b{white-space:nowrap}.pxr .x{width:32px;height:32px;font-size:18px}
@@ -251,6 +252,7 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
   </div>
   <div class="sect"><h3>Tu ficha</h3></div>
   <div id="ficha"></div>
+  <div class="credit mlv"><span class="ri c-o"><svg class="ic"><use href="#i-cal"/></svg></span><div><b>¿Eres de Ilunion MLV?</b><span>Tienes disponibles las rutas de autobuses de Ford y el calendario del ERTE preguntando al asistente.</span></div><div class="cb"><button class="pill sec" data-mlvq="Rutas autobuses Ford">🚌 Rutas de autobuses</button><button class="pill sec" data-mlvq="Calendario ERTE">📅 Calendario del ERTE</button></div></div>
   <div class="credit dud"><span class="ri c-t"><svg class="ic"><use href="#i-user"/></svg></span><div><b>¿Tienes dudas?</b><span>Ponte en contacto con tu representante del sindicato.</span></div><a class="ugtwa" id="ugtwa" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span><small>UGT Serveis Públics PV</small>WhatsApp: +34 695 748 168</span></a></div>
   <div class="credit"><span class="ri c-g"><svg class="ic"><use href="#i-heart"/></svg></span><div><span>App creada por</span><b>Álvaro Bonilla</b></div><div class="cb"><button class="pill" data-share>Compartir la app</button><a class="pill sg" id="sgb" target="_blank" rel="noopener">Enviar sugerencia</a><a class="pill wa" id="wab" target="_blank" rel="noopener" hidden>WhatsApp</a></div></div>
   <p class="ver">Versión __VER__</p>
@@ -266,6 +268,7 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
 </section>
 <section class="view" id="v-chat">
   <div class="botb"><span class="ri"><svg class="ic"><use href="#i-chat"/></svg></span><span>Asistente del convenio · responde con tus datos y cita el artículo. Funciona sin conexión.</span></div>
+  <div class="botb mlvb"><span>¿Eres de Ilunion MLV? Pregúntame por las <button class="lnk" data-mlvq="Rutas autobuses Ford">rutas de autobuses de Ford</button> o el <button class="lnk" data-mlvq="Calendario ERTE">calendario del ERTE</button>.</span></div>
   <div class="log" id="log" aria-live="polite"></div>
 </section>
 <section class="view" id="v-convenio">
@@ -910,6 +913,7 @@ const SUG=['Necesito un permiso','¿Cuánto cobro?','¿Cuántas vacaciones tengo
 log.addEventListener('click',e=>{const b=e.target.closest('.qa');if(!b)return;if(b.dataset.t){say(TOPL[b.dataset.t],'u');const h=topicAns(b.dataset.t,'');setTimeout(()=>say(h||reply(TOPL[b.dataset.t]),'b'),200)}else ask(b.dataset.q)});
 $('#sug').innerHTML=SUG.map(s=>`<button type="button">${esc(s)}</button>`).join('');
 $('#sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mlvq]');if(!b)return;const q=b.dataset.mlvq;if(location.hash!=='#chat')location.hash='chat';setTimeout(()=>ask(q),250)});
 async function ask(q){q=q.trim();if(!q)return;say(q,'u');let h=reply(q);
  if(FB&&SEM.st==='on'){const t=say(`<p class="aih">${IC('spark')}Pensando…</p>`,'b');try{const s=await semReply(q);if(s)h=s}catch(e){console.warn(e)}t.remove();say(h,'b')}
  else setTimeout(()=>say(h,'b'),220)}
