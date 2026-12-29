@@ -10,3 +10,4 @@ Formato: `- <marca temporal exacta de la hoja> · <decisión> · <resumen corto>
 - 17/12/2026 15:40:36 · resuelta por Álvaro · Botón de calendario del ERTE: hecho, el asistente enseña el calendario mensual del ERTE a quien diga que es de Ilunion MLV, con botón en Inicio (versiones 32 y 34)
 - 17/12/2026 15:41:42 · resuelta por Álvaro · Botón de rutas de autobuses: hecho, rutas de Ford en el asistente para Ilunion MLV, con botón en Inicio (versiones 33 y 34)
 - 17/12/2026 18:18:39 · arreglo propuesto (PR #1) · Usar «horas supletorias» en vez de «horas extras»: el asistente ahora entiende «horas supletorias»; el nombre oficial del convenio se mantiene
+- 29/12/2026 18:14:42 · arreglo propuesto (PR #1 de propuestas-mejora) · Mi nómina fácil: calculaba con una nómina de 2024; ahora los importes salen de la tabla de 2026 o de una nómina reciente, el puesto, la antigüedad y los pluses de Mi Convenio, y la pantalla dice de dónde sale cada dato
