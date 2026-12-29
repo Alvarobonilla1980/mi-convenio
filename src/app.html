@@ -180,6 +180,7 @@ mark{background:#ffe08a;color:#2a2000;border-radius:3px;padding:0 2px}
 .credit.dud+.credit{margin-top:10px}.credit.dud>div span{font-size:15px;color:var(--ink)}
 .ugtwa{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;border-radius:14px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:800;font-size:16px}.ugtwa .ic{width:28px;height:28px}.ugtwa span{display:grid;line-height:1.25}.ugtwa small{font-size:12.5px;font-weight:600;opacity:.9}
 .cal{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px;font-variant-numeric:tabular-nums}.cal th{font-size:12px;color:var(--mu);font-weight:700;padding:2px 0;border:0;text-align:center}.cal td{text-align:center;padding:2px 0;border:0;white-space:normal}.cal td span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:700;font-size:14px}.cal .t{border:2.5px solid #d6333a}.cal .v{border:2.5px solid #e9b22c}.cal .f{background:#c62f36;color:#fff}.cal .i{background:#22888f;color:#fff}.cal .w{color:#c62f36}.leg .lt,.leg .lv,.leg .lf,.leg .li{border-radius:50%}.leg .lt{border:2px solid #d6333a;background:none}.leg .lv{border:2px solid #e9b22c;background:none}.leg .lf{background:#c62f36}.leg .li{background:#22888f}
+#nomv{position:fixed;inset:0;z-index:40;background:#f1f5f4}#nomv[hidden]{display:none}#nomv iframe{border:0;width:100%;height:100%;display:block}
 .credit.mlv+.credit{margin-top:10px}.credit.mlv>div span{font-size:15px;color:var(--ink)}.pill.sec{background:var(--sf2);color:var(--ink)}.mlvb .lnk{color:var(--ac);font-weight:700;text-decoration:underline;display:inline;font-size:inherit}
 .credit{display:flex;align-items:center;gap:12px;margin-top:24px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);flex-wrap:wrap}.credit>div{flex:1;display:grid;min-width:140px}.credit>div span{font-size:13px;color:var(--mu)}.credit b{font-size:16px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sf2);border-radius:12px;padding:3px;margin-top:12px;gap:3px}.seg button{min-height:38px;text-align:center;justify-content:center;border-radius:10px;font-weight:700;font-size:14px;color:var(--mu);background:none}.seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -252,7 +253,7 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
   </div>
   <div class="sect"><h3>Tu ficha</h3></div>
   <div id="ficha"></div>
-  <div class="credit mlv"><span class="ri c-o"><svg class="ic"><use href="#i-cal"/></svg></span><div><b>¿Eres de Ilunion MLV?</b><span>Tienes disponibles las rutas de autobuses de Ford y el calendario del ERTE preguntando al asistente.</span></div><div class="cb"><button class="pill sec" data-mlvq="Rutas autobuses Ford">🚌 Rutas de autobuses</button><button class="pill sec" data-mlvq="Calendario ERTE">📅 Calendario del ERTE</button></div></div>
+  <div class="credit mlv"><span class="ri c-o"><svg class="ic"><use href="#i-cal"/></svg></span><div><b>¿Eres de Ilunion MLV?</b><span>Entiende tu nómina, calcula lo que cobrarás con el ERTE y mira las rutas de autobuses de Ford.</span></div><div class="cb"><button class="pill" data-nom>🧾 Mi nómina fácil</button><button class="pill sec" data-mlvq="Rutas autobuses Ford">🚌 Rutas de autobuses</button><button class="pill sec" data-mlvq="Calendario ERTE">📅 Calendario del ERTE</button></div></div>
   <div class="credit dud"><span class="ri c-t"><svg class="ic"><use href="#i-user"/></svg></span><div><b>¿Tienes dudas?</b><span>Ponte en contacto con tu representante del sindicato.</span></div><a class="ugtwa" id="ugtwa" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span><small>UGT Serveis Públics PV</small>WhatsApp: +34 695 748 168</span></a></div>
   <div class="credit"><span class="ri c-g"><svg class="ic"><use href="#i-heart"/></svg></span><div><span>App creada por</span><b>Álvaro Bonilla</b></div><div class="cb"><button class="pill" data-share>Compartir la app</button><a class="pill sg" id="sgb" target="_blank" rel="noopener">Enviar sugerencia</a><a class="pill wa" id="wab" target="_blank" rel="noopener" hidden>WhatsApp</a></div></div>
   <p class="ver">Versión __VER__</p>
@@ -281,6 +282,7 @@ footer{color:var(--mu);font-size:13px;padding:18px 4px 6px}
 </section>
 </main>
 
+<div id="nomv" role="dialog" aria-modal="true" aria-label="Mi nómina fácil" hidden></div>
 <div class="upd" id="upd" role="status"><span>Hay una versión nueva de la app.</span><button class="pill" id="updb">Actualizar</button></div>
 <div class="compose"><div class="wrap">
   <div class="chips" id="sug"></div>
@@ -778,6 +780,7 @@ const TEMAS=()=>qa(['¿Cuánto cobro?','¿Cuántas vacaciones tengo?','Pluses','
 const LEY=()=>`<p class="note" style="margin:0 0 10px">⚠️ Ojo: esto no lo dice el convenio, es la ley general (Estatuto de los Trabajadores y Seguridad Social). Antes de dar nada por seguro, confírmalo con tu representante del sindicato, la gestoría de la empresa o el SEPE.</p>`;
 const INT=[
  ['certe',/\b(calendario|paradas?|fechas)\b[^?]*\berte\b|\berte\b[^?]*\b(calendario|paradas?|fechas|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b|\betop\b/,c=>gateAsk('certe',c.q)],
+ ['nom',/\b(entender|entiendo|explica\w*|leer|calcula\w*|abrir)\b[^?]*\bnominas?\b|\bnomina facil\b|\bcobrare\b[^?]*\berte\b|\berte\b[^?]*\bcobrare\b/,c=>gateAsk('nom',c.q)],
  ['bus',/\b(autobus|autobuses|bus|buses|rutas?)\b[^?]*\bford\b|\bford\b[^?]*\b(autobus|autobuses|bus|buses|rutas?)\b/,c=>gateAsk('bus',c.q)],
  ['busq',/\b(rutas?|autobus|autobuses|bus)\b/,c=>esMLV()&&/\bruta\s+\S+|\b(autobus|autobuses|bus)\b.*\b(en|de|desde|para)\s+\S{3,}/.test(c.q)?busAns(c.q):''],
  ['erte',/\berte\b|expediente de regulacion|regulacion temporal|regulacion de empleo/,()=>LEY()+`<p><b>Si estás en un ERTE</b> (expediente de regulación temporal de empleo), tu contrato sigue vivo pero queda en pausa o con menos horas. El convenio no lo regula: se aplica el Estatuto de los Trabajadores (art. 47).</p><ul>
@@ -875,9 +878,18 @@ const busAns=q=>{const nq=norm(q),num=(nq.match(/\bruta\s*(\d{1,2})\b/)||[])[1],
  return `<p><b>Autobuses de Ford</b>: hay ${RUTAS.tmt.length} rutas para los turnos de mañana y tarde y ${RUTAS.tc.length} para el turno central. ${tk.length?'No encuentro ninguna parada con ese nombre. ':''}Escribe <b>«ruta» y tu pueblo o barrio</b> (por ejemplo «ruta Torrente») o el número («ruta 12») y te enseño las paradas y las horas.</p><p style="font-size:14px"><b>Pueblos con parada:</b> ${pueblos.map(esc).join(', ')}.</p>`+RAVISO};
 const MLVINFO={
  bus:q=>busAns(q),
+ nom:()=>`<p><b>Mi nómina fácil</b> es una app para la plantilla de Ilunion MLV: abre el PDF de tu nómina, te explica cada línea y calcula lo que cobrarás con los días de ERTE. Todo se queda en tu móvil.</p><button class="pill" data-nom>🧾 Abrir Mi nómina fácil</button>`,
  certe:()=>CERTE.map(c=>`<p><b>Calendario del ERTE · ${c.mes}</b></p>${calMes(c)}${c.txt}<p style="font-size:13px;color:var(--mu)">Fuente: ${c.fuente}.</p>`).join('')+CERTE_ANO+`<p class="note" style="margin:0">⚠️ Esto es información de la empresa, no del convenio. Confirma tus días con tu encargado o con tu representante del sindicato.</p>`};
 let gate=null;
 const esMLV=()=>!!S.mlv;
+/* «Mi nómina fácil»: otra app de Álvaro (repositorio propuestas-mejora, carpeta nominas), se abre encima a pantalla completa.
+   Misma dirección web, así que lee de «miconvenio» el puesto y la antigüedad; su flecha avisa con «cerrar-nomina». */
+const NOMINA='/propuestas-mejora/nominas/?de=convenio';
+const nomCerrar=()=>{const v=$('#nomv');if(v.hidden)return;v.hidden=true;v.replaceChildren();document.body.style.overflow=''};
+const nomAbrir=()=>{const v=$('#nomv');if(!v.hidden)return;const f=document.createElement('iframe');f.src=NOMINA;f.title='Mi nómina fácil';f.allow='screen-wake-lock';v.replaceChildren(f);v.hidden=false;document.body.style.overflow='hidden';S.mlv=true;save();history.pushState({nom:1},'')};
+addEventListener('popstate',nomCerrar);
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='cerrar-nomina'&&!$('#nomv').hidden)history.back()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-nom]'))nomAbrir()});
 const gateAsk=(id,q)=>{if(esMLV())return MLVINFO[id](q);gate=[id,q];return `<p>Esta información es de la empresa, no del convenio. <b>¿Eres de Ilunion MLV?</b></p>`+qa(['Sí, soy de Ilunion MLV','No'])};
 let lastQ='',lastInt=null,FB=false;
 function reply(q){
@@ -895,7 +907,7 @@ function reply(q){
  let hits=INT.filter(([,re])=>re.test(lastQ));
  // si hay un tema concreto, no preguntar "¿para qué es el permiso?"
  if(hits.length>1)hits=hits.filter(([id])=>id!=='perm');
- for(const g of ['certe','bus'])if(hits.some(([id])=>id===g)){hits=hits.filter(([id])=>id===g);break}
+ for(const g of ['nom','certe','bus'])if(hits.some(([id])=>id===g)){hits=hits.filter(([id])=>id===g);break}
  let out=hits.map(([id,,f])=>[id,f(c)]).filter(([,h])=>h).slice(0,2);
  if(out.length&&out[0][0]==='busq')out=out.slice(0,1);
  // seguimiento: "¿y si es mi abuelo?" reutiliza el último tema
